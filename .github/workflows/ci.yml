@@ -1,0 +1,132 @@
+#
+# Runs on every pull request and on every push to main.
+# No real keys are needed: every outside service is mocked in tests.
+# Until task T01 adds package-lock.json, the steps are skipped and the run passes.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Dummy values so the app can build and tests can run. Never put real keys here.
+  SHOPIFY_STORE_DOMAIN: test-store.myshopify.com
+  SHOPIFY_STOREFRONT_TOKEN: test-storefront-token
+  SHOPIFY_ADMIN_TOKEN: test-admin-token
+  SHOPIFY_WEBHOOK_SECRET: test-webhook-secret
+  ANTHROPIC_API_KEY: test-anthropic-key
+  CRON_SECRET: test-cron-secret
+  COMMISSION_RATE: "0.14"
+  GUARANTEE_DAYS: "90"
+  AUTO_SIGNOFF_HOURS: "48"
+
+jobs:
+  checks:
+    name: Lint, types, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        if: hashFiles('package-lock.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install
+        if: hashFiles('package-lock.json') != ''
+        run: npm ci
+
+      - name: Lint
+        if: hashFiles('package-lock.json') != ''
+        run: npm run lint
+
+      - name: Typecheck
+        if: hashFiles('package-lock.json') != ''
+        run: npm run typecheck
+
+      - name: Unit tests
+        if: hashFiles('package-lock.json') != ''
+        run: npm test
+
+      - name: Build
+        if: hashFiles('package-lock.json') != ''
+        run: npm run build
+
+  e2e:
+    name: Browser tests
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        if: hashFiles('playwright.config.*') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install
+        if: hashFiles('playwright.config.*') != ''
+        run: npm ci
+
+      - name: Set up Supabase CLI
+        if: hashFiles('supabase/config.toml') != ''
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Install browser
+        if: hashFiles('playwright.config.*') != ''
+        run: npx playwright install --with-deps chromium
+
+      # The test:e2e script is self-contained (task T02): it starts local
+      # Supabase, loads its keys, resets the database and runs Playwright.
+      - name: Browser tests
+        if: hashFiles('playwright.config.*') != ''
+        run: npm run test:e2e
+
+      - name: Upload test report
+        if: failure() && hashFiles('playwright.config.*') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  secrets-scan:
+    name: No secrets committed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fail if an env file with real values is committed
+        run: |
+          if git ls-files | grep -E '(^|/)\.env(\.local|\.production|\.development)?$'; then
+            echo "An env file is committed. Remove it and rotate any keys it held."
+            exit 1
+          fi
+
+      - name: Fail on common live-key patterns
+        run: |
+          if git grep -nIE '(shpat_[a-f0-9]{32}|shpss_[a-f0-9]{32}|sk_live_[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9_-]{20,})' -- . ':!*.md' ':!.github/workflows/ci.yml'; then
+            echo "Something that looks like a live key is committed. Remove it and rotate the key."
+            exit 1
+          fi
