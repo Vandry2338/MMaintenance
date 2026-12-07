@@ -28,3 +28,30 @@ insert into public.credentials (contractor_id, technician_id, estate_id, type, r
 insert into public.homes (id, estate_id, address, stand_number, access_notes, customer_name, customer_phone, customer_email, member_until) values
   ('00000000-0000-4000-8000-0000000000b1', '00000000-0000-4000-8000-000000000001', '1 Test Street, Midlands', '1001', 'Dogs in the back garden', 'Test Resident One', '+27 82 000 2001', 'resident1@example.test', current_date + 200),
   ('00000000-0000-4000-8000-0000000000b2', '00000000-0000-4000-8000-000000000001', '2 Test Street, Midlands', '1002', null, 'Test Resident Two', '+27 82 000 2002', 'resident2@example.test', null);
+
+-- Sign-in users for development and tests only. Password for all: "local-dev-only-password".
+-- These exist only in local databases; production users are created by the owner (TASKS.md H5).
+insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+  confirmation_token, recovery_token, email_change_token_new, email_change)
+select '00000000-0000-0000-0000-000000000000', u.id, 'authenticated', 'authenticated', u.email,
+  extensions.crypt('local-dev-only-password', extensions.gen_salt('bf')), now(),
+  '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''
+from (values
+  ('00000000-0000-4000-8000-0000000000e0'::uuid, 'staff@example.test'),
+  ('00000000-0000-4000-8000-0000000000e1'::uuid, 'contractor1@example.test'),
+  ('00000000-0000-4000-8000-0000000000e2'::uuid, 'contractor2@example.test'),
+  ('00000000-0000-4000-8000-0000000000e3'::uuid, 'contractor3@example.test')
+) as u(id, email);
+
+insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+select gen_random_uuid(), u.id, u.id::text,
+  jsonb_build_object('sub', u.id::text, 'email', u.email, 'email_verified', true),
+  'email', now(), now(), now()
+from auth.users u where u.email like '%@example.test';
+
+insert into public.profiles (user_id, role, contractor_id) values
+  ('00000000-0000-4000-8000-0000000000e0', 'staff', null),
+  ('00000000-0000-4000-8000-0000000000e1', 'contractor', '00000000-0000-4000-8000-0000000000c1'),
+  ('00000000-0000-4000-8000-0000000000e2', 'contractor', '00000000-0000-4000-8000-0000000000c2'),
+  ('00000000-0000-4000-8000-0000000000e3', 'contractor', '00000000-0000-4000-8000-0000000000c3');

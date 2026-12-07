@@ -23,3 +23,6 @@ run supabase/tests-shim/supabase-shim.sql
 for f in supabase/migrations/*.sql; do run "$f"; done
 run supabase/seed.sql
 echo "export DATABASE_URL=$URL"
+# No auth server in this mode: point the app at an address where nothing listens, so everyone is signed out.
+echo "export NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:59999"
+echo "export NEXT_PUBLIC_SUPABASE_ANON_KEY=dummy-anon-key"

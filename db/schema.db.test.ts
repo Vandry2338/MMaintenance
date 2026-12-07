@@ -106,6 +106,7 @@ describe("database schema", () => {
       Number((await client.query<{ n: string }>(sql)).rows[0]!.n);
     expect(await count("select count(*) as n from public.estates where name = 'Midlands'")).toBe(1);
     expect(await count("select count(*) as n from public.contractors")).toBe(3);
+    expect(await count("select count(*) as n from public.profiles")).toBe(4);
     expect(await count("select count(*) as n from public.homes")).toBe(2);
     expect(
       await count(

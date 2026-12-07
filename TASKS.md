@@ -27,7 +27,7 @@ These need accounts and decisions only the owner can make.
   - Build: local Supabase (`supabase init`), one migration creating every table in `SPEC.md` section 4 with enums, foreign keys and the unique constraints. Seed data: one estate ("Midlands"), three contractors with technicians and credentials (one fully valid, one with expired insurance, one with no gate registration), two homes. Make `npm run test:e2e` self-contained: it starts local Supabase, loads its keys into the environment, resets the database with seed data, then runs Playwright.
   - Done when: `supabase db reset` succeeds from a clean checkout; a test asserts every table and unique constraint exists; `npm run test:e2e` passes in CI with no manual steps.
 
-- [ ] **T03 Sign-in, roles and base security**
+- [x] **T03 Sign-in, roles and base security** (signed-in browser tests run only in CI with local Supabase; owner to review)
   - Build: Supabase Auth sign-in page. `profiles` drives the role. `/staff/*` requires `staff`; `/contractor/*` requires `contractor`. Row Level Security enabled on every table with policies for staff (all rows) and contractor (own company only). Seed one staff user and one contractor user per seeded contractor.
   - Done when: browser tests show a signed-out visitor is redirected from `/staff` and `/contractor`; a contractor is refused at `/staff`; a database test shows contractor A cannot read contractor B's jobs, payouts or credentials.
 
