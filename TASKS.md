@@ -35,7 +35,7 @@ These need accounts and decisions only the owner can make.
   - Build: everything in `DESIGN.md` sections 3, 4 and 9 as code: CSS variables and Tailwind theme for colour, type, spacing, radius, shadow and easing; the three fonts through `next/font`; shadcn/ui installed and restyled with the tokens; light and dark glass as two reusable classes with their fallback. A `/styleguide` page, staff-only, showing every token and component in every state.
   - Done when: the style guide renders at 375px and 1440px with screenshots in the pull request; a test fails the build if a component file contains a raw hex colour; contrast of text on both glass styles is checked and listed in the pull request.
 
-- [ ] **T04 Public website pages**
+- [x] **T04 Public website pages** (photos show placeholders until H4c; screenshots and Lighthouse report in docs/)
   - Build: `/`, `/how-it-works`, `/membership`, `/contact` with shared header and footer, phone-first, following `DESIGN.md`. The home page has the six signature moments in `DESIGN.md` section 1, built with GSAP ScrollTrigger and Lenis as section 5 describes, using the images and video in `ASSETS.md`. All wording lives in one content file so the owner can edit it. Use plain placeholder wording; do not invent prices, guarantees or claims.
   - Done when: a browser test loads each page at phone and desktop width and finds its main heading and the navigation; a browser test with reduced motion on shows every section's content without scrolling animations; all page content is present with JavaScript turned off; Lighthouse on the home page, phone profile, meets the scores in `DESIGN.md` section 11, with the report in the pull request.
 
