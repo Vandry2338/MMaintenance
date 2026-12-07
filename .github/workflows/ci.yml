@@ -84,7 +84,7 @@ jobs:
         run: npm ci
 
       - name: Set up Supabase CLI
-        if: hashFiles('supabase/config.toml') != ''
+        if: hashFiles('supabase/config.jsonc') != ''
         uses: supabase/setup-cli@v1
         with:
           version: latest
