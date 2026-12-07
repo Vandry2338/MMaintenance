@@ -23,7 +23,7 @@ These need accounts and decisions only the owner can make.
   - Build: Next.js (App Router, TypeScript strict), Tailwind, ESLint, Prettier, Vitest, Playwright, zod. npm scripts: `lint`, `typecheck`, `test`, `test:e2e`, `build`. `.env.example` with every variable from `SPEC.md` section 12 and dummy values. A short `README.md` with how to run and test. Exclude `.cursor/` from TypeScript (`tsconfig.json` `exclude`), ESLint, Prettier and Vitest, because the skills folder contains example code that is not part of the app.
   - Done when: all five scripts pass locally and in CI; one sample unit test and one sample browser test exist and pass; `npm run typecheck` does not read any file under `.cursor/`.
 
-- [ ] **T02 Database schema**
+- [x] **T02 Database schema**
   - Build: local Supabase (`supabase init`), one migration creating every table in `SPEC.md` section 4 with enums, foreign keys and the unique constraints. Seed data: one estate ("Midlands"), three contractors with technicians and credentials (one fully valid, one with expired insurance, one with no gate registration), two homes. Make `npm run test:e2e` self-contained: it starts local Supabase, loads its keys into the environment, resets the database with seed data, then runs Playwright.
   - Done when: `supabase db reset` succeeds from a clean checkout; a test asserts every table and unique constraint exists; `npm run test:e2e` passes in CI with no manual steps.
 
