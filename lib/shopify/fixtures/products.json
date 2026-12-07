@@ -1,0 +1,78 @@
+{
+  "products": {
+    "nodes": [
+      {
+        "id": "gid://shopify/Product/9000000001",
+        "handle": "geyser-valve-replacement",
+        "title": "Geyser valve replacement",
+        "description": "Replace a leaking or faulty geyser safety valve. Includes the valve, labour and a pressure test.",
+        "productType": "Plumbing",
+        "tags": ["service"],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000001",
+              "availableForSale": true,
+              "price": { "amount": "1450.0", "currencyCode": "ZAR" }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000002",
+        "handle": "plug-point-repair",
+        "title": "Plug point repair",
+        "description": "Find and fix a faulty plug point. Includes testing the circuit.",
+        "productType": "Electrical",
+        "tags": ["service"],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000002",
+              "availableForSale": true,
+              "price": { "amount": "850.0", "currencyCode": "ZAR" }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000003",
+        "handle": "gate-motor-service",
+        "title": "Gate motor service",
+        "description": "Service a sliding-gate motor: clean, check the battery, safety beams and limits.",
+        "productType": "Gate and garage motors",
+        "tags": ["service"],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000003",
+              "availableForSale": true,
+              "price": { "amount": "950.0", "currencyCode": "ZAR" }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000004",
+        "handle": "home-care-membership",
+        "title": "Home Care membership",
+        "description": "Yearly membership.",
+        "productType": "Membership",
+        "tags": ["membership"],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000004",
+              "availableForSale": true,
+              "price": { "amount": "1990.0", "currencyCode": "ZAR" }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

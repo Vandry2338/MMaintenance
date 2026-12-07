@@ -202,3 +202,16 @@ export const footer = {
     { href: "/sign-in", label: "Staff and contractor sign-in" },
   ],
 } as const;
+
+export const services = {
+  label: "Services",
+  title: "Fixed-price services.",
+  intro: "Pick a service, pay on a secure checkout, and a cleared contractor is booked for you.",
+  empty: "No services are listed yet. Please WhatsApp us and we will help.",
+  unavailable: "Services cannot be loaded right now. Please try again shortly.",
+  book: "Book this service",
+  notForSale: "Not available to book right now",
+  included: "What is included",
+  afterBooking: "After you pay, you get a private link to add photos and a preferred time.",
+  back: "All services",
+} as const;
