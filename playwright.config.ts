@@ -26,5 +26,7 @@ export default defineConfig({
     port,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
+    // Tests never call Shopify: the app serves the fixture catalogue (lib/shopify).
+    env: { SHOPIFY_USE_FIXTURES: "1", SHOPIFY_STORE_DOMAIN: "test-store.myshopify.com" },
   },
 });

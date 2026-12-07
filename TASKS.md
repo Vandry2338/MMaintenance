@@ -41,7 +41,7 @@ These need accounts and decisions only the owner can make.
 
 ## Phase 2: orders become jobs
 
-- [ ] **T05 Services from Shopify**
+- [x] **T05 Services from Shopify**
   - Build: `lib/shopify` with a Storefront client. `/services` lists products tagged `service`; `/services/[handle]` shows one with a Book button linking to the Shopify checkout for that product. Tests use fixtures in place of the network.
   - Done when: a unit test maps a Storefront product fixture to the card data; a browser test shows the fixture services and a Book link with the expected checkout URL.
 

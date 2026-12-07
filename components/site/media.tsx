@@ -44,7 +44,7 @@ export function MediaImage({
       aria-label={alt}
       className={cn("media-placeholder absolute inset-0", className)}
     >
-      <span className="t-label absolute right-4 top-4 opacity-50">Photo to come: {file}</span>
+      <span className="t-label absolute left-4 right-4 top-4 text-right opacity-50">Photo to come: {file}</span>
     </div>
   );
 }
