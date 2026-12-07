@@ -49,7 +49,7 @@ If a skill conflicts with this file, `SPEC.md` or `DESIGN.md`, those files win. 
 
 - `DESIGN.md` is the source of truth for look and motion. Never edit it; propose changes in the pull request.
 - Use only the tokens it defines. No raw colours, sizes or shadows in components.
-- Never use stock or generated photographs. Use the placeholder blocks `DESIGN.md` section 6 describes.
+- Never use stock photographs, and never generate new images. Use only the files listed in `ASSETS.md`; until a file is in `public/media`, `components/site/media.tsx` shows a placeholder.
 - For tasks that change screens, attach screenshots at 375px, 768px and 1440px to the pull request.
 
 ## When something is unclear or blocked
