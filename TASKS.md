@@ -31,7 +31,7 @@ These need accounts and decisions only the owner can make.
   - Build: Supabase Auth sign-in page. `profiles` drives the role. `/staff/*` requires `staff`; `/contractor/*` requires `contractor`. Row Level Security enabled on every table with policies for staff (all rows) and contractor (own company only). Seed one staff user and one contractor user per seeded contractor.
   - Done when: browser tests show a signed-out visitor is redirected from `/staff` and `/contractor`; a contractor is refused at `/staff`; a database test shows contractor A cannot read contractor B's jobs, payouts or credentials.
 
-- [ ] **T04a Design system**
+- [x] **T04a Design system** (staff-only screenshot test runs in CI; local screenshots in docs/screenshots/T04a)
   - Build: everything in `DESIGN.md` sections 3, 4 and 9 as code: CSS variables and Tailwind theme for colour, type, spacing, radius, shadow and easing; the three fonts through `next/font`; shadcn/ui installed and restyled with the tokens; light and dark glass as two reusable classes with their fallback. A `/styleguide` page, staff-only, showing every token and component in every state.
   - Done when: the style guide renders at 375px and 1440px with screenshots in the pull request; a test fails the build if a component file contains a raw hex colour; contrast of text on both glass styles is checked and listed in the pull request.
 
