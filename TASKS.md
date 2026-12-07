@@ -19,7 +19,7 @@ These need accounts and decisions only the owner can make.
 
 ## Phase 1: project and tables
 
-- [ ] **T01 Scaffold the project**
+- [x] **T01 Scaffold the project**
   - Build: Next.js (App Router, TypeScript strict), Tailwind, ESLint, Prettier, Vitest, Playwright, zod. npm scripts: `lint`, `typecheck`, `test`, `test:e2e`, `build`. `.env.example` with every variable from `SPEC.md` section 12 and dummy values. A short `README.md` with how to run and test. Exclude `.cursor/` from TypeScript (`tsconfig.json` `exclude`), ESLint, Prettier and Vitest, because the skills folder contains example code that is not part of the app.
   - Done when: all five scripts pass locally and in CI; one sample unit test and one sample browser test exist and pass; `npm run typecheck` does not read any file under `.cursor/`.
 
