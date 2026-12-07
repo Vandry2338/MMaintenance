@@ -1,0 +1,50 @@
+import "server-only";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+
+/** True when the owner has added the file to public/media (TASKS.md H4c). Checked at build time. */
+export function hasMedia(file: string): boolean {
+  return existsSync(join(process.cwd(), "public", "media", file));
+}
+
+/**
+ * A photograph from ASSETS.md. Until the file is in public/media, a dark placeholder with the
+ * same alt text is shown, so the layout and accessibility are final before the photos arrive.
+ */
+export function MediaImage({
+  file,
+  alt,
+  sizes,
+  priority = false,
+  className,
+}: {
+  file: string;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  if (hasMedia(file)) {
+    return (
+      <Image
+        src={`/media/${file}`}
+        alt={alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className={cn("object-cover", className)}
+      />
+    );
+  }
+  return (
+    <div
+      role="img"
+      aria-label={alt}
+      className={cn("media-placeholder absolute inset-0", className)}
+    >
+      <span className="t-label absolute right-4 top-4 opacity-50">Photo to come: {file}</span>
+    </div>
+  );
+}

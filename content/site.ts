@@ -1,0 +1,204 @@
+/**
+ * Every word shown on the public website lives here, so the owner can edit it in one place.
+ *
+ * PLACEHOLDER WORDING. The owner approves the final copy (TASKS.md H4b).
+ * Do not add prices, guarantee lengths, response times, ratings or endorsements here
+ * until the owner has written them. Fields set to null show a "to be confirmed" note.
+ */
+
+export const site = {
+  brand: "Estate Home Care",
+  estate: "Midstream",
+  contact: {
+    whatsappNumber: null as string | null, // international format without +, e.g. "27820000000"
+    email: null as string | null,
+    hours: null as string | null,
+  },
+  nav: [
+    { href: "/how-it-works", label: "How it works" },
+    { href: "/membership", label: "Membership" },
+    { href: "/contact", label: "Contact" },
+  ],
+  actions: {
+    book: { href: "/services", label: "Book a service" },
+    whatsapp: { label: "WhatsApp us" },
+  },
+  toBeConfirmed: "To be confirmed",
+} as const;
+
+export const home = {
+  hero: {
+    label: "Home maintenance for Midstream",
+    headline: ["Your home,", "looked after."],
+    intro:
+      "Report a problem on WhatsApp. A contractor cleared for your estate comes to fix it, and you pay only when it is done.",
+    links: [
+      { href: "/services", label: "Book a service" },
+      { href: "/how-it-works", label: "See how it works" },
+    ],
+    image: {
+      file: "hero.png",
+      alt: "A plumber's hands tightening a valve under a geyser by the light of a work lamp",
+    },
+    video: { mp4: "hero-loop.mp4", webm: "hero-loop.webm" },
+  },
+  story: {
+    label: "01 / How it works",
+    title: "Four steps, one person to call.",
+    steps: [
+      {
+        title: "Report it on WhatsApp",
+        body: "Send a photo and a line about the problem. That is all we need to start.",
+        image: {
+          file: "step-1-report.png",
+          alt: "Someone photographing a dripping kitchen tap with a phone",
+        },
+      },
+      {
+        title: "A cleared contractor arrives",
+        body: "We only send contractors whose insurance, trade registration and estate access we have checked.",
+        image: {
+          file: "step-2-arrive.png",
+          alt: "A technician lifting a toolbox from a bakkie in the driveway of a modern home",
+        },
+      },
+      {
+        title: "The work, recorded",
+        body: "Before and after photos go on your home's record, so you always know what was done.",
+        image: {
+          file: "step-3-work.png",
+          alt: "A technician testing a sliding-gate motor with a multimeter",
+        },
+      },
+      {
+        title: "Done, and guaranteed",
+        body: "You sign off when you are happy. Only then is the contractor paid, and the work is guaranteed.",
+        image: {
+          file: "step-4-done.png",
+          alt: "A tidy kitchen with a new tap in late afternoon sun",
+        },
+      },
+    ],
+  },
+  statement: "Pay when it's done.",
+  promises: {
+    label: "02 / Our promises",
+    title: "What you can count on.",
+    items: [
+      {
+        key: "gate",
+        title: "Gate-ready",
+        body: "Every contractor is checked and registered for your estate before they are sent.",
+      },
+      {
+        key: "pay",
+        title: "Pay when it's done",
+        body: "You pay up front on a secure checkout. The contractor is paid only after you sign off.",
+      },
+      {
+        key: "guarantee",
+        title: "Guaranteed",
+        body: "If the same fault comes back, the same contractor returns at no cost.",
+      },
+      {
+        key: "record",
+        title: "Your home record",
+        body: "Every job, photo and guarantee date in one place, ready when you sell.",
+      },
+      {
+        key: "whatsapp",
+        title: "One WhatsApp",
+        body: "One number for everything. No chasing, no call centre.",
+      },
+    ],
+  },
+  membershipTeaser: {
+    label: "03 / Membership",
+    title: "Looked after all year.",
+    body: "A yearly plan with a home check and no service fee on jobs.",
+    link: { href: "/membership", label: "Compare plans" },
+  },
+} as const;
+
+export const membership = {
+  label: "Membership",
+  title: "Plans for every kind of home.",
+  intro: "Paid once a year. Prices are being finalised.",
+  plans: [
+    {
+      name: "Home Care",
+      for: "Most households, and anyone who wants one accountable person for the house.",
+      price: null as string | null,
+      features: [
+        "A yearly home check",
+        "Your home record",
+        "No service fee on jobs",
+        "Priority booking",
+      ],
+    },
+    {
+      name: "Family",
+      for: "Homes with young children.",
+      price: null as string | null,
+      features: [
+        "Everything in Home Care",
+        "A yearly child-safe home check",
+        "A family emergency plan",
+        "Workshop seats, including Junior Fixers",
+      ],
+    },
+    {
+      name: "Premium",
+      for: "Owners who travel, and larger homes with solar, a pool and air conditioning.",
+      price: null as string | null,
+      features: [
+        "Everything in Family",
+        "Two home checks a year",
+        "Two service plans included",
+        "Holiday home watch",
+      ],
+    },
+  ],
+  cta: { href: "/services", label: "Book a service" },
+} as const;
+
+export const howItWorks = {
+  label: "How it works",
+  title: "From a WhatsApp to a finished job.",
+  intro:
+    "You deal with one person and one number. Behind that, every step is checked, recorded and paid for only when you are happy.",
+  faq: [
+    {
+      q: "Who are the contractors?",
+      a: "Local trade businesses we have checked: insurance, trade registration and estate access for every technician we send.",
+    },
+    {
+      q: "When do I pay?",
+      a: "You pay on a secure checkout when you book. The contractor is paid only after you sign off the work.",
+    },
+    {
+      q: "What if something goes wrong later?",
+      a: "Report it from your job link. If it is the same fault inside the guarantee period, the same contractor comes back at no cost.",
+    },
+    {
+      q: "Do I need an account?",
+      a: "No. Each job has its own private link where you add details, follow progress and sign off.",
+    },
+  ],
+} as const;
+
+export const contact = {
+  label: "Contact",
+  title: "Talk to us.",
+  intro: "The quickest way is WhatsApp. Send a photo and a line about the problem.",
+} as const;
+
+export const footer = {
+  note: "Home maintenance for estate residents.",
+  links: [
+    { href: "/how-it-works", label: "How it works" },
+    { href: "/membership", label: "Membership" },
+    { href: "/contact", label: "Contact" },
+    { href: "/sign-in", label: "Staff and contractor sign-in" },
+  ],
+} as const;

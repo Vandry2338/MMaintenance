@@ -274,3 +274,181 @@
     opacity: 0;
   }
 }
+
+/* ---------- Public website (T04) ---------- */
+@layer components {
+  /* Stand-in for a photograph until the owner adds the file to public/media. */
+  .media-placeholder {
+    color: var(--night-ink);
+    background:
+      radial-gradient(
+        80% 60% at 70% 30%,
+        color-mix(in srgb, var(--accent) 35%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        60% 50% at 20% 80%,
+        color-mix(in srgb, var(--warn) 18%, transparent),
+        transparent 70%
+      ),
+      var(--night);
+  }
+
+  /* Keeps the hero headline readable over any photograph. */
+  .hero-scrim {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--night) 85%, transparent) 0%,
+      color-mix(in srgb, var(--night) 35%, transparent) 55%,
+      transparent 100%
+    );
+  }
+
+  /* Light sheen across primary buttons on hover. */
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--accent-ink) 25%, transparent) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform var(--dur-hero) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .btn-sheen:hover::after {
+      transform: translateX(120%);
+    }
+  }
+
+  /* Four-step story. Plain list by default; the motion controller adds .story--cinematic. */
+  .story-stage {
+    position: relative;
+  }
+  .story-rail {
+    display: none;
+  }
+  .story--cinematic .story-stage {
+    height: 100svh;
+    overflow: hidden;
+  }
+  .story--cinematic .story-steps {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    padding: 0;
+  }
+  .story--cinematic .story-step {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .story--cinematic .story-frame {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  .story--cinematic .story-caption {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 6.5rem;
+    margin: 0;
+  }
+  .story--cinematic .story-rail {
+    display: block;
+    position: absolute;
+    right: 1.5rem;
+    top: 25%;
+    height: 50%;
+    width: 2px;
+    border-radius: var(--r-pill);
+    background: color-mix(in srgb, var(--night-ink) 25%, transparent);
+  }
+  .story-rail-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: var(--night-ink);
+    transform-origin: top;
+  }
+  @media (min-width: 768px) {
+    .story--cinematic .story-caption {
+      left: max(2rem, calc((100vw - 72rem) / 2 + 1.5rem));
+      right: auto;
+      bottom: 3rem;
+      width: 28rem;
+    }
+    .story--cinematic .story-rail {
+      right: 2.5rem;
+    }
+  }
+
+  /* Bento details: loop only while on screen. */
+  .bento-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    opacity: 0;
+  }
+  .is-live .bento-pulse::after {
+    animation: bento-pulse 1.8s var(--ease-out) infinite;
+  }
+  .bento-tick path {
+    stroke-dasharray: 20;
+    stroke-dashoffset: 0;
+  }
+  .is-live .bento-tick path {
+    animation: bento-tick 2.4s var(--ease-in-out) infinite;
+  }
+  .is-live .bento-stack > span:first-child {
+    animation: bento-grow 2.4s var(--ease-in-out) infinite;
+    transform-origin: left;
+  }
+}
+@keyframes bento-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+@keyframes bento-tick {
+  0% {
+    stroke-dashoffset: 20;
+  }
+  40%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes bento-grow {
+  0% {
+    transform: scaleX(0.3);
+  }
+  50%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Soft crossfade on full page loads where the browser supports it. */
+@view-transition {
+  navigation: auto;
+}
