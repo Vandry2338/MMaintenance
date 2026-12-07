@@ -1,1 +1,276 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens from DESIGN.md section 3. Components use these through Tailwind classes
+ * (bg-surface, text-ink, rounded-md, shadow-lg ...) and never raw values.
+ */
+
+:root {
+  --bg: #f5f5f4;
+  --surface: #ffffff;
+  --surface-warm: #f0eee8;
+  --ink: #1a1c1e;
+  --ink-muted: #66686d;
+  --night: #111315;
+  --night-ink: #f5f5f4;
+  --line: rgba(26, 28, 30, 0.13);
+  --accent: #0f6e5a;
+  --accent-ink: #ffffff;
+  --good: #1b7a48;
+  --warn: #b45309;
+  --bad: #b3261e;
+
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 12px 32px -24px rgba(26, 28, 30, 0.12);
+  --shadow-lg: 0 24px 60px -36px rgba(26, 28, 30, 0.18);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-press: 150ms;
+  --dur-app: 250ms;
+  --dur-reveal: 600ms;
+  --dur-hero: 800ms;
+
+  /* Liquid glass (DESIGN.md section 4). Dark glass is 0.62, not 0.5: at 0.5 white text over a
+     white background measures 3.5:1, below AA. 0.62 gives 5.2:1 in the worst case. */
+  --glass-light-bg: rgba(255, 255, 255, 0.55);
+  --glass-light-border: rgba(255, 255, 255, 0.6);
+  --glass-dark-bg: rgba(17, 19, 21, 0.62);
+  --glass-dark-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(24px) saturate(180%);
+}
+
+/* App screens follow the device setting. The public website's dark sections are fixed. */
+@media (prefers-color-scheme: dark) {
+  [data-app] {
+    --bg: #111315;
+    --surface: #1a1c1e;
+    --surface-warm: #202326;
+    --ink: #f5f5f4;
+    --ink-muted: #a3a5aa;
+    --line: rgba(245, 245, 244, 0.14);
+    --accent: #3fb79a;
+    --accent-ink: #0b0d0e;
+    --good: #4cc38a;
+    --warn: #f0a04b;
+    --bad: #f2867f;
+    --shadow-sm: 0 12px 32px -24px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 24px 60px -36px rgba(0, 0, 0, 0.7);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-warm: var(--surface-warm);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-night: var(--night);
+  --color-night-ink: var(--night-ink);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-pill: var(--r-pill);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-lg: var(--shadow-lg);
+
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (min-width: 768px) {
+    body {
+      font-size: 17px;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Type scale (DESIGN.md section 3). Phone size first, desktop from 768px. */
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 44px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .t-h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .t-small {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .t-label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .t-num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  @media (min-width: 768px) {
+    .t-display {
+      font-size: 72px;
+    }
+    .t-h1 {
+      font-size: 48px;
+    }
+    .t-h2 {
+      font-size: 36px;
+    }
+  }
+  .measure {
+    max-width: 68ch;
+  }
+
+  /* Liquid glass: only for things floating over photography or moving content. */
+  .glass-light,
+  .glass-dark {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--shadow-sm);
+  }
+  .glass-light {
+    background: var(--glass-light-bg);
+    border: 1px solid var(--glass-light-border);
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+      var(--shadow-sm);
+  }
+  .glass-dark {
+    background: var(--glass-dark-bg);
+    border: 1px solid var(--glass-dark-border);
+    color: var(--night-ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      var(--shadow-sm);
+  }
+  /* Specular highlight in the top third; --spec-x moves it with the pointer on desktop. */
+  .glass-light::before,
+  .glass-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(
+      120% 60% at calc(50% + var(--spec-x, 0px)) 0%,
+      rgba(255, 255, 255, 0.18),
+      transparent 60%
+    );
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-light {
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+    }
+    .glass-dark {
+      background: color-mix(in srgb, var(--night) 95%, transparent);
+    }
+  }
+
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("/textures/grain.png");
+    opacity: 0.03;
+    mix-blend-mode: overlay;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Sheets slide up on phones and fade in on desktop. */
+  .sheet-motion[data-state="open"] {
+    animation: sheet-up var(--dur-app) var(--ease-out);
+  }
+  @media (min-width: 768px) {
+    .sheet-motion[data-state="open"] {
+      animation: fade-in var(--dur-app) var(--ease-out);
+    }
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
