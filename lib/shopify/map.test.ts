@@ -10,16 +10,16 @@ describe("toServiceCard", () => {
     const card = toServiceCard(products[0]!, "test-store.myshopify.com");
     expect(card).toEqual({
       handle: "geyser-valve-replacement",
-      title: "Geyser valve replacement",
-      trade: "Plumbing",
+      title: "Geyser valve replaced",
+      trade: "Plumbing and geysers",
       description:
-        "Replace a leaking or faulty geyser safety valve. Includes the valve, labour and a pressure test.",
+        "A leaking pressure-control, safety or vacuum valve replaced on your geyser. Includes: One valve, supplied; Pressure test; Before and after photos.",
       priceCents: 145000,
       priceLabel: "R 1 450",
       checkoutUrl: "https://test-store.myshopify.com/cart/4900000001:1",
       image: {
         src: "services/plumbing-geysers.png",
-        alt: "Geyser valve replacement",
+        alt: "Geyser valve replaced",
         remote: false,
       },
     });

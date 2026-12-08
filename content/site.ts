@@ -15,8 +15,11 @@ export const site = {
     hours: null as string | null,
   },
   nav: [
+    { href: "/services", label: "Services" },
     { href: "/how-it-works", label: "How it works" },
     { href: "/membership", label: "Membership" },
+    { href: "/families", label: "Families" },
+    { href: "/contractors", label: "Contractors" },
     { href: "/contact", label: "Contact" },
   ],
   actions: {
@@ -104,7 +107,7 @@ export const home = {
     job: {
       ref: "Example job",
       status: "Ready to sign off",
-      title: "Geyser valve replacement",
+      title: "Geyser valve replaced",
       price: "R 1 450",
       note: "Paid at booking. Released to the contractor only when you sign off.",
       before: "Before",
@@ -121,7 +124,7 @@ export const home = {
         title: "Report it on WhatsApp",
         body: "Send a photo and a line about the problem. That is all we need to start.",
         image: {
-          file: "step-1-report.png",
+          file: "film-2-message.png",
           alt: "Someone photographing a dripping kitchen tap with a phone",
         },
       },
@@ -145,7 +148,7 @@ export const home = {
         title: "Done, and guaranteed",
         body: "You sign off when you are happy. Only then is the contractor paid, and the work is guaranteed.",
         image: {
-          file: "step-4-done.png",
+          file: "film-5-done.png",
           alt: "A tidy kitchen with a new tap in late afternoon sun",
         },
       },
@@ -194,12 +197,14 @@ export const home = {
 export const membership = {
   label: "Membership",
   title: "Plans for every kind of home.",
-  intro: "Paid once a year. Prices are being finalised.",
+  intro:
+    "Paid once a year, two months free compared with monthly. Every plan includes your home record and no service fee on jobs.",
   plans: [
     {
       name: "Home Care",
       for: "Most households, and anyone who wants one accountable person for the house.",
-      price: null as string | null,
+      price: "R 1 990 a year" as string | null,
+      handle: "home-care-membership",
       features: [
         "A yearly home check",
         "Your home record",
@@ -210,7 +215,8 @@ export const membership = {
     {
       name: "Family",
       for: "Homes with young children.",
-      price: null as string | null,
+      price: "R 3 490 a year" as string | null,
+      handle: "family-membership",
       features: [
         "Everything in Home Care",
         "A yearly child-safe home check",
@@ -221,7 +227,8 @@ export const membership = {
     {
       name: "Premium",
       for: "Owners who travel, and larger homes with solar, a pool and air conditioning.",
-      price: null as string | null,
+      price: "R 5 990 a year" as string | null,
+      handle: "premium-membership",
       features: [
         "Everything in Family",
         "Two home checks a year",
@@ -266,6 +273,34 @@ export const contact = {
 
 export const footer = {
   note: "Home maintenance for estate residents.",
+  columns: [
+    {
+      title: "Residents",
+      links: [
+        { href: "/services", label: "All services" },
+        { href: "/membership", label: "Membership" },
+        { href: "/families", label: "Families and kids" },
+        { href: "/workshops", label: "Workshops" },
+        { href: "/my-home", label: "My home record" },
+      ],
+    },
+    {
+      title: "Partners",
+      links: [
+        { href: "/contractors", label: "Join as a contractor" },
+        { href: "/estates", label: "For estates and HOAs" },
+        { href: "/how-it-works", label: "How it works" },
+        { href: "/contact", label: "Contact" },
+      ],
+    },
+    {
+      title: "Sign in",
+      links: [
+        { href: "/sign-in?next=/contractor", label: "Contractor app" },
+        { href: "/sign-in?next=/staff", label: "Staff console" },
+      ],
+    },
+  ],
   links: [
     { href: "/how-it-works", label: "How it works" },
     { href: "/membership", label: "Membership" },
@@ -276,11 +311,14 @@ export const footer = {
 
 export const services = {
   label: "Services",
-  title: "Fixed-price services.",
-  intro: "Pick a service, pay on a secure checkout, and a cleared contractor is booked for you.",
+  title: "Everything your home needs.",
+  intro:
+    "Fixed prices you see before you book. Pay on a secure checkout and a cleared, insured contractor is booked for you. Bigger jobs are quoted in writing.",
   empty: "No services are listed yet. Please WhatsApp us and we will help.",
   unavailable: "Services cannot be loaded right now. Please try again shortly.",
   book: "Book this service",
+  quote: "Ask for a quote",
+  join: "Join this plan",
   notForSale: "Not available to book right now",
   included: "What is included",
   afterBooking: "After you pay, you get a private link to add photos and a preferred time.",

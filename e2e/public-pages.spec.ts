@@ -38,7 +38,10 @@ const HOME_SECTIONS = [
   "What you can count on.",
   "Gate-ready",
   "Your home record",
-  "Looked after all year.",
+  "A home that is looked after, not just fixed.",
+  "Six ways to start.",
+  "Twenty repairs. One price each.",
+  "One platform, three doors.",
   "Home Care",
   "Premium",
 ];
@@ -95,7 +98,14 @@ test("with motion on, the film pins, shows the hook first and reaches the last s
   await expect(page.getByRole("link", { name: "WhatsApp a photo" })).toBeVisible();
   await expect(page.getByText("Done.", { exact: true })).toBeHidden();
   await expect(page.locator("[data-film-scene]")).toHaveCount(5);
-  // Scroll through the pinned film; the last scene and its card become visible.
+  // A little way in, the stage is held at the top of the screen and the second scene shows.
+  for (let i = 0; i < 3; i++) {
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(150);
+  }
+  const stage = await page.locator("[data-film-stage]").boundingBox();
+  expect(Math.abs(stage?.y ?? 99)).toBeLessThan(2);
+  // Scroll through the rest of the film; the last scene and its card become visible.
   for (let i = 0; i < 14; i++) {
     await page.mouse.wheel(0, 500);
     await page.waitForTimeout(150);

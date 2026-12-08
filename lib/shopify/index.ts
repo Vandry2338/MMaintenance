@@ -69,3 +69,28 @@ export async function getService(handle: string): Promise<ServiceCard | null> {
   if (!product || !isService(product)) return null;
   return toServiceCard(product, storeDomain() || "test-store.myshopify.com");
 }
+
+export type CheckoutLink = { checkoutUrl: string | null; priceCents: number };
+
+/**
+ * Checkout links for every product we sell (services, memberships and seats), by handle.
+ * The website's wording and photos come from content/catalogue.ts; Shopify supplies the
+ * live price and the checkout. A product missing from Shopify simply has no Book button.
+ */
+export async function listCheckoutLinks(): Promise<Map<string, CheckoutLink>> {
+  const products = fixturesEnabled()
+    ? fixtureProducts()
+    : ProductsResponseSchema.parse(
+        await storefront(
+          `query Sellable { products(first: 250, query: "tag:service OR tag:membership OR tag:event") { nodes { ${PRODUCT_FIELDS} } } }`,
+          {},
+        ),
+      ).products.nodes;
+  const domain = storeDomain() || "test-store.myshopify.com";
+  return new Map(
+    products.map((p) => {
+      const card = toServiceCard(p, domain);
+      return [p.handle, { checkoutUrl: card.checkoutUrl, priceCents: card.priceCents }];
+    }),
+  );
+}

@@ -506,7 +506,13 @@
   }
 }
 
+/* Cinematic: a tall track, a sticky stage, scenes stacked. FilmController sets opacity per scene. */
+.film--cinematic {
+  height: calc(var(--film-n, 5) * 90svh + 10svh);
+}
 .film--cinematic .film-stage {
+  position: sticky;
+  top: 0;
   height: 100svh;
   overflow: hidden;
 }
@@ -514,10 +520,50 @@
   position: absolute;
   inset: 0;
   min-height: 0;
+  opacity: 0;
+  will-change: opacity;
+}
+.film--cinematic .film-scene:first-child {
+  opacity: 1;
+}
+.film--cinematic [data-film-media],
+.film--cinematic .film-word,
+.film--cinematic .film-card,
+.film--cinematic .film-hook {
+  will-change: transform;
+}
+.film-count,
+.film-hint {
+  display: none;
+}
+.film--cinematic .film-count {
+  display: block;
+  position: absolute;
+  right: 1.5rem;
+  top: 5.5rem;
+  z-index: 3;
+  color: var(--night-ink);
+  opacity: 0.75;
+}
+.film--cinematic .film-hint {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 3;
+  transform: translateX(-50%);
+  color: var(--night-ink);
+  opacity: 0.6;
+  animation: film-hint 2.4s var(--ease-out, ease-out) infinite;
+}
+@keyframes film-hint {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
 }
 .film--cinematic .film-rail {
   display: block;
   position: absolute;
+  z-index: 3;
   right: 1rem;
   top: 30%;
   height: 40%;

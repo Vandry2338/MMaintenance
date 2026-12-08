@@ -49,57 +49,57 @@ These need accounts and decisions only the owner can make.
   - Build: `POST /api/webhooks/shopify/orders-paid` as described in `SPEC.md` section 9: signature check on the raw body, one job per `service` line item, find-or-create home, membership handling, idempotency.
   - Done when: unit tests cover a wrong signature (401, nothing written), a valid order with two service lines (two jobs, one home), the same order sent twice (still two jobs), a membership line (`member_until` set), and a missing `estate` attribute (job created and flagged for staff, not dropped).
 
-- [ ] **T07 Job transitions, staff board and job detail**
+- [x] **T07 Job transitions, staff board and job detail**
   - Build: `transitionJob` implementing the table in `SPEC.md` section 5, writing `job_events`. `/staff` board grouped by status with estate and trade filters. `/staff/jobs/[id]` with order details, customer notes, photos and the event timeline. Cancel action.
   - Done when: unit tests check every allowed transition succeeds and a sample of forbidden ones fail without writing; a browser test sends a webhook fixture and sees the new job on the board and its timeline.
 
 ## Phase 3: contractor register
 
-- [ ] **T08 Contractors and technicians**
+- [x] **T08 Contractors and technicians**
   - Build: `/staff/contractors` list and `/staff/contractors/[id]` to create and edit contractors and their technicians, including status changes.
   - Done when: a browser test creates a contractor with one technician and suspends it.
 
-- [ ] **T09 Credentials with expiry**
+- [x] **T09 Credentials with expiry**
   - Build: add, edit and remove credentials on the contractor page, with document upload to private storage. `credentialStatus` as in `SPEC.md` section 7. Each contractor shows an overall colour: the worst of its credentials.
   - Done when: unit tests cover `credentialStatus` at the boundaries (expired yesterday, expires today, in 30 days, in 31 days, missing); a browser test shows a red contractor from the seed data.
 
-- [ ] **T10 Eligibility function**
+- [x] **T10 Eligibility function**
   - Build: `isEligible` exactly as `SPEC.md` section 7, pure and fully typed.
   - Done when: unit tests cover one passing case and one failing case for each of the six checks, plus a case with several failures that returns every reason.
 
 ## Phase 4: assign
 
-- [ ] **T11 Assign a contractor**
+- [x] **T11 Assign a contractor**
   - Build: on the job detail page, list every contractor of the job's trade with eligible ones selectable and ineligible ones disabled with their reasons. Pick a technician and a time slot. Slot validation against the estate's working days and hours. Moves the job to `offered`. Unassign action. The server re-checks eligibility; the user interface is not trusted.
   - Done when: unit tests cover slot validation (inside hours, outside hours, wrong day); a browser test shows the seeded ineligible contractors disabled with reasons and assigns the eligible one; a server test shows a forged request for an ineligible contractor is refused.
 
 ## Phase 5: contractor app
 
-- [ ] **T12 Contractor job list**
+- [x] **T12 Contractor job list**
   - Build: `/contractor` showing the signed-in contractor's jobs grouped as offered, upcoming, in progress and done. `/contractor/earnings` listing payouts due and paid.
   - Done when: a browser test signs in as a seeded contractor and sees only their own job.
 
-- [ ] **T13 Do the job**
+- [x] **T13 Do the job**
   - Build: `/contractor/jobs/[id]` with accept, decline, check in, before and after photo upload to private storage, and complete. Completion requires at least one after-photo.
   - Done when: a browser test runs offered to completed with photo uploads; a unit test shows completion without an after-photo is refused.
 
 ## Phase 6: customer pages
 
-- [ ] **T14 Job page by secret link**
+- [x] **T14 Job page by secret link**
   - Build: `/job/[token]` with a details form (photos, preferred time, access notes) while the job is `new`, and a status view afterwards showing the contractor's name and time slot once accepted. An unknown token shows a plain not-found page.
   - Done when: a browser test submits details with a photo and later sees the status change; a test confirms a wrong token reveals nothing.
 
-- [ ] **T15 Sign-off, dispute, rating and payout creation**
+- [x] **T15 Sign-off, dispute, rating and payout creation**
   - Build: on `/job/[token]`, Sign off and Report a problem when `completed`; a 1 to 5 rating after sign-off. Side effects of rule 6 and rule 7. `POST /api/cron/auto-signoff` for rule 9, protected by `CRON_SECRET`. Staff action to resolve a dispute.
   - Done when: unit tests cover payout arithmetic including rounding and the zero-price case, the guarantee date, and automatic sign-off using a fixed clock (47 hours: nothing; 49 hours: signed off, one payout); a browser test signs off and sees the payout appear for staff.
 
 ## Phase 7: payments owed and home record
 
-- [ ] **T16 Payouts**
+- [x] **T16 Payouts**
   - Build: `/staff/payouts` with due and paid tabs, totals per contractor, select-and-mark-paid with a batch reference, and CSV export of the selected rows (contractor, bank details, amount, job references).
   - Done when: a unit test checks the CSV content and escaping; a browser test marks a payout paid and sees it move tabs and appear in the contractor's earnings.
 
-- [ ] **T17 Home record**
+- [x] **T17 Home record**
   - Build: `/home/[token]` and `/staff/homes/[id]` showing past jobs with dates, contractor, photos, guarantee end dates and membership status. `/staff/homes` list with search.
   - Done when: a browser test completes a job and finds it on the home record with the correct guarantee date.
 

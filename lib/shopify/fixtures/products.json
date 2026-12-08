@@ -4,17 +4,22 @@
       {
         "id": "gid://shopify/Product/9000000001",
         "handle": "geyser-valve-replacement",
-        "title": "Geyser valve replacement",
-        "description": "Replace a leaking or faulty geyser safety valve. Includes the valve, labour and a pressure test.",
-        "productType": "Plumbing",
-        "tags": ["service"],
+        "title": "Geyser valve replaced",
+        "description": "A leaking pressure-control, safety or vacuum valve replaced on your geyser. Includes: One valve, supplied; Pressure test; Before and after photos.",
+        "productType": "Plumbing and geysers",
+        "tags": [
+          "service"
+        ],
         "featuredImage": null,
         "variants": {
           "nodes": [
             {
               "id": "gid://shopify/ProductVariant/4900000001",
               "availableForSale": true,
-              "price": { "amount": "1450.0", "currencyCode": "ZAR" }
+              "price": {
+                "amount": "1450.00",
+                "currencyCode": "ZAR"
+              }
             }
           ]
         }
@@ -22,17 +27,22 @@
       {
         "id": "gid://shopify/Product/9000000002",
         "handle": "plug-point-repair",
-        "title": "Plug point repair",
-        "description": "Find and fix a faulty plug point. Includes testing the circuit.",
+        "title": "Plug point fixed or added",
+        "description": "A dead or damaged plug point replaced, or one new point added on an existing circuit. Includes: One double plug point; Circuit test; Certificate note if needed.",
         "productType": "Electrical",
-        "tags": ["service"],
+        "tags": [
+          "service"
+        ],
         "featuredImage": null,
         "variants": {
           "nodes": [
             {
               "id": "gid://shopify/ProductVariant/4900000002",
               "availableForSale": true,
-              "price": { "amount": "850.0", "currencyCode": "ZAR" }
+              "price": {
+                "amount": "950.00",
+                "currencyCode": "ZAR"
+              }
             }
           ]
         }
@@ -40,35 +50,1103 @@
       {
         "id": "gid://shopify/Product/9000000003",
         "handle": "gate-motor-service",
-        "title": "Gate motor service",
-        "description": "Service a sliding-gate motor: clean, check the battery, safety beams and limits.",
+        "title": "Gate motor serviced",
+        "description": "Your gate motor cleaned, adjusted and tested, with the safety beams checked. Includes: Motor and rack service; Battery test; Safety beams checked.",
         "productType": "Gate and garage motors",
-        "tags": ["service"],
+        "tags": [
+          "service"
+        ],
         "featuredImage": null,
         "variants": {
           "nodes": [
             {
               "id": "gid://shopify/ProductVariant/4900000003",
               "availableForSale": true,
-              "price": { "amount": "950.0", "currencyCode": "ZAR" }
+              "price": {
+                "amount": "750.00",
+                "currencyCode": "ZAR"
+              }
             }
           ]
         }
       },
       {
         "id": "gid://shopify/Product/9000000004",
-        "handle": "home-care-membership",
-        "title": "Home Care membership",
-        "description": "Yearly membership.",
-        "productType": "Membership",
-        "tags": ["membership"],
+        "handle": "leaking-tap-repair",
+        "title": "Leaking tap or mixer fixed",
+        "description": "A dripping tap, shower mixer or outside tap repaired or its cartridge replaced. Includes: Call-out and first hour; Washers, seals or cartridge; Leak test after.",
+        "productType": "Plumbing and geysers",
+        "tags": [
+          "service"
+        ],
         "featuredImage": null,
         "variants": {
           "nodes": [
             {
               "id": "gid://shopify/ProductVariant/4900000004",
               "availableForSale": true,
-              "price": { "amount": "1990.0", "currencyCode": "ZAR" }
+              "price": {
+                "amount": "650.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000005",
+        "handle": "blocked-drain-cleared",
+        "title": "Blocked drain cleared",
+        "description": "A blocked basin, shower, kitchen sink or outside gully cleared by rod or machine. Includes: Call-out; Clearing one blockage; Flow test and photo.",
+        "productType": "Plumbing and geysers",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000005",
+              "availableForSale": true,
+              "price": {
+                "amount": "1150.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000006",
+        "handle": "geyser-element-thermostat",
+        "title": "Geyser element and thermostat replaced",
+        "description": "No hot water? The element and thermostat replaced on a standard electric geyser. Includes: Element and thermostat; Drain and refill; Electrical safety test.",
+        "productType": "Plumbing and geysers",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000006",
+              "availableForSale": true,
+              "price": {
+                "amount": "1950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000007",
+        "handle": "toilet-cistern-repair",
+        "title": "Running toilet fixed",
+        "description": "A cistern that runs, leaks or won't flush repaired with new internal parts. Includes: Inlet and outlet valve; Seals; Leak test.",
+        "productType": "Plumbing and geysers",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000007",
+              "availableForSale": true,
+              "price": {
+                "amount": "850.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000008",
+        "handle": "tripping-fault-finding",
+        "title": "Tripping power found and fixed",
+        "description": "The earth leakage keeps tripping. We find the fault and fix it if it takes under an hour. Includes: Call-out and first hour; Insulation test; Written finding.",
+        "productType": "Electrical",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000008",
+              "availableForSale": true,
+              "price": {
+                "amount": "950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000009",
+        "handle": "electrical-coc",
+        "title": "Electrical certificate of compliance",
+        "description": "The certificate a sale or new work needs, by a registered electrician. Includes: Full installation test; Certificate issued if compliant; Priced list of fixes if not.",
+        "productType": "Compliance certificates",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000009",
+              "availableForSale": true,
+              "price": {
+                "amount": "2950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000010",
+        "handle": "electric-fence-certificate",
+        "title": "Electric fence certificate",
+        "description": "The electric fence system certificate required on transfer. Includes: Energiser and earth test; Warning signs check; Certificate issued if compliant.",
+        "productType": "Compliance certificates",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000010",
+              "availableForSale": true,
+              "price": {
+                "amount": "1650.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000011",
+        "handle": "gas-certificate",
+        "title": "Gas certificate of conformity",
+        "description": "A gas installation checked and certified by a registered gas installer. Includes: Leak and pressure test; Placement and ventilation check; Certificate issued if compliant.",
+        "productType": "Compliance certificates",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000011",
+              "availableForSale": true,
+              "price": {
+                "amount": "1350.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000012",
+        "handle": "handyman-hour",
+        "title": "Handyman, by the hour",
+        "description": "Doors that stick, shelves, curtain rails, mounting and the small list you've been saving. Includes: One hour on site; Basic fixings; Further hours at the same rate.",
+        "productType": "Handyman",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000012",
+              "availableForSale": true,
+              "price": {
+                "amount": "450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000013",
+        "handle": "door-lock-replaced",
+        "title": "Door lock replaced",
+        "description": "A worn or lost-key lock replaced with a new cylinder or lockset. Includes: Standard lock, supplied; Two keys; Fitted and tested.",
+        "productType": "Handyman",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000013",
+              "availableForSale": true,
+              "price": {
+                "amount": "850.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000014",
+        "handle": "gutter-clean-inspect",
+        "title": "Gutters cleaned and inspected",
+        "description": "Gutters and downpipes cleared on a single-storey home, with a photo report of the roof edge. Includes: Gutters and downpipes cleared; Joints checked; Photo report.",
+        "productType": "Roof, gutters and waterproofing",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000014",
+              "availableForSale": true,
+              "price": {
+                "amount": "1450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000015",
+        "handle": "roof-leak-inspection",
+        "title": "Roof leak found",
+        "description": "Water coming in? We find where, patch it if small, and quote if not. Includes: Roof and ceiling inspection; Small patch repair; Photo report and quote.",
+        "productType": "Roof, gutters and waterproofing",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000015",
+              "availableForSale": true,
+              "price": {
+                "amount": "950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000016",
+        "handle": "gate-motor-battery",
+        "title": "Gate or garage motor battery replaced",
+        "description": "Gate dead in a power cut? A new backup battery fitted and the charger tested. Includes: 12V 7Ah battery, supplied; Charger test; Old battery taken away.",
+        "productType": "Gate and garage motors",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000016",
+              "availableForSale": true,
+              "price": {
+                "amount": "950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000017",
+        "handle": "pool-pump-filter-service",
+        "title": "Pool pump and filter serviced",
+        "description": "Pump, filter and valves serviced before summer, with a written state of the equipment. Includes: Pump and basket service; Filter backwash and check; Leak check.",
+        "productType": "Pool equipment",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000017",
+              "availableForSale": true,
+              "price": {
+                "amount": "950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000018",
+        "handle": "solar-health-check",
+        "title": "Solar health check and panel clean",
+        "description": "Panels cleaned and the inverter and battery checked, with what your system can carry. Includes: Up to 12 panels cleaned; Inverter and battery health; Load review.",
+        "productType": "Solar, inverters and batteries",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000018",
+              "availableForSale": true,
+              "price": {
+                "amount": "1450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000019",
+        "handle": "aircon-service",
+        "title": "Air conditioner serviced",
+        "description": "One split unit cleaned and serviced inside and out, with gas pressure checked. Includes: Filters and coils cleaned; Drain cleared; Gas pressure check.",
+        "productType": "Air conditioning",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000019",
+              "availableForSale": true,
+              "price": {
+                "amount": "850.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000020",
+        "handle": "irrigation-repair",
+        "title": "Irrigation repaired",
+        "description": "Broken sprinklers, leaking lines or a controller that won't run, found and fixed. Includes: Call-out and first hour; Up to three sprinkler heads; Zone test.",
+        "productType": "Water",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000020",
+              "availableForSale": true,
+              "price": {
+                "amount": "750.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000021",
+        "handle": "appliance-diagnosis",
+        "title": "Appliance fault diagnosis",
+        "description": "Oven, dishwasher, washing machine or fridge: the fault found, then a fixed quote to repair. Includes: Diagnosis on site; Written repair quote; Fee credited if you go ahead.",
+        "productType": "Appliances",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000021",
+              "availableForSale": true,
+              "price": {
+                "amount": "550.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000022",
+        "handle": "gutter-plan",
+        "title": "Gutter plan",
+        "description": "Gutters cleaned and inspected twice a year, before and after the rains. Includes: Two visits a year; Photo report each visit.",
+        "productType": "Roof, gutters and waterproofing",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000022",
+              "availableForSale": true,
+              "price": {
+                "amount": "2490.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000023",
+        "handle": "gate-garage-plan",
+        "title": "Gate and garage plan",
+        "description": "Motors serviced, battery and safety beams checked once a year. Includes: One visit a year; Gate and garage motor.",
+        "productType": "Gate and garage motors",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000023",
+              "availableForSale": true,
+              "price": {
+                "amount": "1190.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000024",
+        "handle": "pool-plan",
+        "title": "Pool equipment plan",
+        "description": "Pump and filter serviced once a year, before summer. Includes: One visit a year; Written equipment report.",
+        "productType": "Pool equipment",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000024",
+              "availableForSale": true,
+              "price": {
+                "amount": "890.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000025",
+        "handle": "solar-plan",
+        "title": "Solar plan",
+        "description": "Panels cleaned and inverter and battery health checked twice a year. Includes: Two visits a year; Health report each visit.",
+        "productType": "Solar, inverters and batteries",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000025",
+              "availableForSale": true,
+              "price": {
+                "amount": "2590.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000026",
+        "handle": "aircon-plan",
+        "title": "Air conditioning plan",
+        "description": "Each unit serviced once a year. Includes: One visit a year; Per unit.",
+        "productType": "Air conditioning",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000026",
+              "availableForSale": true,
+              "price": {
+                "amount": "790.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000027",
+        "handle": "geyser-plan",
+        "title": "Geyser plan",
+        "description": "Valves, thermostat and drip tray checked once a year, before they fail. Includes: One visit a year; Photo report.",
+        "productType": "Plumbing and geysers",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000027",
+              "availableForSale": true,
+              "price": {
+                "amount": "890.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000028",
+        "handle": "home-care-membership",
+        "title": "Home Care membership",
+        "description": "For most households: a yearly home check, your home record and no service fee. Includes: One home check a year; Home record; No service fee on jobs; 6-month workmanship guarantee; Priority booking; Two workshop seats.",
+        "productType": "Membership",
+        "tags": [
+          "membership"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000028",
+              "availableForSale": true,
+              "price": {
+                "amount": "1990.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000029",
+        "handle": "family-membership",
+        "title": "Family membership",
+        "description": "For homes with children under about twelve: everything in Home Care, plus safety. Includes: Everything in Home Care; Child-safe home check every year; Family emergency plan; Home manual; Six workshop seats, one Junior Fixers seat.",
+        "productType": "Membership",
+        "tags": [
+          "membership"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000029",
+              "availableForSale": true,
+              "price": {
+                "amount": "3490.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000030",
+        "handle": "premium-membership",
+        "title": "Premium membership",
+        "description": "For owners who travel and larger homes: looked after without you thinking about it. Includes: Two home checks a year; Any two service plans; 12-month workmanship guarantee; Same-day booking where possible; Two weeks of holiday home watch; Home manual.",
+        "productType": "Membership",
+        "tags": [
+          "membership"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000030",
+              "availableForSale": true,
+              "price": {
+                "amount": "5990.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000031",
+        "handle": "landlord-plan",
+        "title": "Landlord plan",
+        "description": "The tenant reports faults, you approve and pay, and the home is inspected with photos at every move. Includes: Tenant fault reporting; Owner approves every job; Move-in and move-out photo inspection.",
+        "productType": "Membership",
+        "tags": [
+          "membership"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000031",
+              "availableForSale": true,
+              "price": {
+                "amount": "2490.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000032",
+        "handle": "child-safe-home-check",
+        "title": "Child-safe home check",
+        "description": "A 60-minute walk-through against a written checklist, ending in a report with priced fixes. Includes: Pool barrier and gate beams; Sockets, cupboards and medicines; Stairs, windows and furniture that can tip; Hot-water temperature; Written report with priced fixes.",
+        "productType": "Home checks",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000032",
+              "availableForSale": true,
+              "price": {
+                "amount": "650.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000033",
+        "handle": "child-safe-fit-out",
+        "title": "Child-safe fit-out",
+        "description": "Everything the check found, installed: locks, covers, gates, stops and anchors. Includes: Cupboard and drawer locks; Socket covers; Stair gates and window stops; Furniture anchors.",
+        "productType": "Family fit-out",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000033",
+              "availableForSale": true,
+              "price": {
+                "amount": "1950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000034",
+        "handle": "study-corner",
+        "title": "Back-to-school study corner",
+        "description": "A homework space built in a day: desk, shelving, a good light and plug points. Includes: Desk and two shelves; Task light; Plug and charging point; Built in one day.",
+        "productType": "Family fit-out",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000034",
+              "availableForSale": true,
+              "price": {
+                "amount": "6950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000035",
+        "handle": "play-equipment-check",
+        "title": "Play equipment yearly check",
+        "description": "Jungle gyms, swings and trampolines: bolts, anchors and surfaces checked and tightened. Includes: Bolts and anchors; Chains, ropes and nets; Ground surface; Written result.",
+        "productType": "Family fit-out",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000035",
+              "availableForSale": true,
+              "price": {
+                "amount": "450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000036",
+        "handle": "family-emergency-plan",
+        "title": "Family emergency plan",
+        "description": "Shut-offs labelled, an emergency card for the fridge and a 20-minute walk-through with the family. Includes: Water, power and gas shut-offs labelled; Emergency card; Family walk-through.",
+        "productType": "Home checks",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000036",
+              "availableForSale": true,
+              "price": {
+                "amount": "450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000037",
+        "handle": "junior-fixers",
+        "title": "Junior Fixers holiday half-day",
+        "description": "Children of 8 to 14 learn safe basics from vetted tradespeople: hand tools, how a tap works, what to do when the power trips. Includes: Hand tools only; Two screened adults at all times; Signed parental consent; HOA-approved venue.",
+        "productType": "Education",
+        "tags": [
+          "event"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000037",
+              "availableForSale": true,
+              "price": {
+                "amount": "450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000038",
+        "handle": "home-manual",
+        "title": "Your home manual",
+        "description": "A short guide to your house: where the mains and shut-offs are, how to open the gate in a power cut, and what is due for service when. Includes: Water, power and gas shut-offs; Gate and garage by hand; Service calendar; Printed and digital copy.",
+        "productType": "Home checks",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000038",
+              "availableForSale": true,
+              "price": {
+                "amount": "950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000039",
+        "handle": "homeowner-workshop",
+        "title": "Homeowner workshop seat",
+        "description": "A monthly 60 to 90 minute session at the clubhouse. Explains and advises; never teaches electrical or gas work. Includes: One seat; Notes to take home; Free seats for members.",
+        "productType": "Education",
+        "tags": [
+          "event"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000039",
+              "availableForSale": true,
+              "price": {
+                "amount": "150.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000040",
+        "handle": "home-staff-safety-training",
+        "title": "Home staff safety training",
+        "description": "A half-day for domestic workers, au pairs and gardeners: shut-offs, gas safety, leaks, power trips and fire. Safety awareness, not accredited first aid. Includes: Half-day session; Certificate of attendance.",
+        "productType": "Education",
+        "tags": [
+          "event"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000040",
+              "availableForSale": true,
+              "price": {
+                "amount": "350.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000041",
+        "handle": "storm-ready-pack",
+        "title": "Storm-ready pack",
+        "description": "Before the rains: gutters cleaned, roof inspected, surge protection checked, photo report. Includes: Gutters cleaned; Roof inspection; Surge protection check; Photo report.",
+        "productType": "Roof, gutters and waterproofing",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000041",
+              "availableForSale": true,
+              "price": {
+                "amount": "2450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000042",
+        "handle": "winter-ready-pack",
+        "title": "Winter-ready pack",
+        "description": "Geyser check, gas heater check by a registered installer, and a damp and draught check. Includes: Geyser valves and thermostat; Gas heater check; Damp and draught check.",
+        "productType": "Plumbing and geysers",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000042",
+              "availableForSale": true,
+              "price": {
+                "amount": "1950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000043",
+        "handle": "holiday-home-watch",
+        "title": "Holiday home watch",
+        "description": "A weekly visit while you're away: walk-through, geyser, pool and alarm, with a photo report. Includes: Weekly walk-through; Geyser, pool and alarm checked; Photo report on WhatsApp.",
+        "productType": "Home checks",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000043",
+              "availableForSale": true,
+              "price": {
+                "amount": "450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000044",
+        "handle": "move-in-pack",
+        "title": "Move-in pack",
+        "description": "For buyers: snag list, locks changed, safety check, your home manual and a welcome visit. Includes: Snag list; Locks changed; Safety check; Home manual; 45-minute welcome visit.",
+        "productType": "Home checks",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000044",
+              "availableForSale": true,
+              "price": {
+                "amount": "4950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000045",
+        "handle": "pre-sale-pack",
+        "title": "Pre-sale pack",
+        "description": "Every certificate a transfer needs, minor repairs, on a fixed turnaround. Includes: Electrical, fence and gas certificates; Minor compliance repairs; Fixed turnaround.",
+        "productType": "Compliance certificates",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000045",
+              "availableForSale": true,
+              "price": {
+                "amount": "5450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000046",
+        "handle": "home-report",
+        "title": "Home report for buyers",
+        "description": "Your home record as a report for buyers: equipment, ages, certificates and work done. Includes: Equipment and ages; Certificates on file; Work history with photos.",
+        "productType": "Home checks",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000046",
+              "availableForSale": true,
+              "price": {
+                "amount": "450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000047",
+        "handle": "power-health-check",
+        "title": "Power health check",
+        "description": "Inverter and battery test, panel clean, and a review of what your system can carry in load-shedding. Includes: Battery capacity test; Panel clean; Load review.",
+        "productType": "Solar, inverters and batteries",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000047",
+              "availableForSale": true,
+              "price": {
+                "amount": "1650.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000048",
+        "handle": "tenant-changeover-pack",
+        "title": "Tenant changeover pack",
+        "description": "Between tenants: inspection with photos, repairs and paint touch-ups. Includes: Photo inspection; Small repairs; Paint touch-ups.",
+        "productType": "Handyman",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000048",
+              "availableForSale": true,
+              "price": {
+                "amount": "2950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000049",
+        "handle": "ageing-in-place-assessment",
+        "title": "Ageing-in-place assessment",
+        "description": "An assessment, then grab rails, ramps, non-slip surfaces, brighter lighting and lever taps by quote. Includes: Home assessment; Written priced plan; Fit-out by quote.",
+        "productType": "Home checks",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000049",
+              "availableForSale": true,
+              "price": {
+                "amount": "650.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000050",
+        "handle": "design-consult",
+        "title": "Design consult with an architect",
+        "description": "A one-hour visit with an architect to scope your idea and what the HOA will allow. Credited against the project. Includes: One hour on site; HOA constraints explained; Fee credited if you go ahead.",
+        "productType": "Projects",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000050",
+              "availableForSale": true,
+              "price": {
+                "amount": "1500.00",
+                "currencyCode": "ZAR"
+              }
             }
           ]
         }

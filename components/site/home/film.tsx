@@ -3,6 +3,7 @@ import Link from "next/link";
 import { home } from "@/content/site";
 import { hasMedia, MediaImage } from "../media";
 import { whatsappHref } from "../whatsapp";
+import { FilmController } from "./film-controller";
 import { HeroVideo } from "./hero-video";
 
 const f = home.film;
@@ -11,8 +12,9 @@ const f = home.film;
  * The home page scroll film (DESIGN.md section 1).
  *
  * Without JavaScript, or with reduced motion, it is a plain column of full-screen scenes:
- * the hook, then one scene per step, each with its word and its card. With motion, the
- * controller (site-motion.tsx) pins it and cuts between the scenes as you scroll.
+ * the hook, then one scene per step, each with its word and its card. With motion,
+ * FilmController turns the section into a tall track with a sticky stage, and scroll
+ * position alone picks the scene (the SiteScape CinematicHero approach).
  * The chat, checks and job card are real HTML over the photographs, so their text stays
  * sharp, translatable and readable by screen readers. Each scene can take a video clip
  * later: put public/media/film/<key>.mp4 next to the still.
@@ -105,7 +107,14 @@ export function Film() {
         <div aria-hidden className="film-rail">
           <span data-film-rail className="film-rail-fill" />
         </div>
+        <p aria-hidden data-film-count className="film-count t-label">
+          01 / 05
+        </p>
+        <p aria-hidden className="film-hint t-label">
+          Scroll
+        </p>
       </div>
+      <FilmController />
     </section>
   );
 }
