@@ -113,7 +113,7 @@ export const categories: Record<
     title: "Power, water and smart home",
     short: "Power and water",
     intro:
-      "Backup water, backup power and smart-home kit, installed properly and looked after every year, so the house keeps working through an outage.",
+      "Backup water, backup power and smart-home kit, installed properly and looked after every year, so the house copes better when the power or water goes off.",
     image: "services/water.png",
   },
   projects: {
@@ -649,10 +649,11 @@ export const offers: Offer[] = [
     category: "family",
     trade: "Pool equipment",
     kind: "info",
-    summary: "A net or fence from a specialist supplier, installed, with a yearly check.",
+    summary:
+      "A net or fence from a specialist supplier, installed, with a yearly check. No barrier replaces adult supervision at the pool.",
     includes: ["Measure and quote", "Specialist install", "Yearly check"],
     price: { kind: "quote" },
-    image: "services/pool-equipment.png",
+    image: "services/holiday-watch.png",
     wave: 2,
   },
   {
@@ -762,7 +763,7 @@ export const offers: Offer[] = [
       "60-second videos on WhatsApp: reset a tripped switch, open the gate by hand, turn off the water.",
     includes: ["Free starter videos", "Full library for members"],
     price: { kind: "free" },
-    image: "services/electrical.png",
+    image: "services/workshops.png",
     wave: 1,
   },
 
@@ -977,7 +978,7 @@ export const offers: Offer[] = [
       "Charging shelf and school-bag hooks",
     ],
     price: { kind: "from", cents: R(1450) },
-    image: "services/home-manual.png",
+    image: "services/move-in.png",
     wave: 1,
   },
   {
@@ -1059,7 +1060,7 @@ export const offers: Offer[] = [
       "App and voice assistant set up",
     ],
     price: { kind: "fixed", cents: R(2450) },
-    image: "services/electrical.png",
+    image: "services/move-in.png",
     wave: 1,
   },
   {
@@ -1076,7 +1077,7 @@ export const offers: Offer[] = [
       "Cables concealed and app set up",
     ],
     price: { kind: "fixed", cents: R(3650) },
-    image: "services/electrical.png",
+    image: "services/move-in.png",
     wave: 1,
   },
   {
@@ -1089,7 +1090,7 @@ export const offers: Offer[] = [
       "Warm LED strips under kitchen cabinets or in a ceiling cove, wired to a switch, with the compliance certificate.",
     includes: ["LED strip and driver", "Wired to a switch", "Electrical compliance certificate"],
     price: { kind: "from", cents: R(1800), unit: "a run" },
-    image: "services/electrical.png",
+    image: "film-5-done.png",
     wave: 1,
   },
   {
@@ -1099,7 +1100,7 @@ export const offers: Offer[] = [
     trade: "Electrical",
     kind: "service",
     summary:
-      "Fluorescent tubes and old downlights replaced with efficient LED fittings, so the lights cost less to run on MES's tariff.",
+      "Fluorescent tubes and old downlights replaced with LED fittings, which use less electricity.",
     includes: ["Six LED fittings supplied", "Old fittings removed", "Extra fittings R 350 each"],
     price: { kind: "fixed", cents: R(2100), unit: "for six fittings" },
     image: "services/electrical.png",
@@ -1115,11 +1116,11 @@ export const offers: Offer[] = [
       "A motion-sensor LED light at a gate, garage or dark corner, wired in with the compliance certificate.",
     includes: [
       "LED motion light supplied",
-      "Wired and aimed away from neighbours",
+      "Wired and aimed away from neighbours (a deterrent, not an alarm system)",
       "Electrical compliance certificate",
     ],
     price: { kind: "fixed", cents: R(1450), unit: "a point" },
-    image: "services/electrical.png",
+    image: "home-exterior.png",
     wave: 1,
   },
   {
@@ -1136,7 +1137,7 @@ export const offers: Offer[] = [
       "Placed to avoid light spill onto neighbours",
     ],
     price: { kind: "from", cents: R(6500) },
-    image: "home-exterior.png",
+    image: "services/standard-designs.png",
     wave: 2,
   },
   {
@@ -1146,10 +1147,10 @@ export const offers: Offer[] = [
     trade: "Family fit-out",
     kind: "service",
     summary:
-      "A calm place for homework: an eye-care desk lamp, a backup unit that keeps the Wi-Fi up, tidy cables and a shelf or pegboard.",
+      "A calm place for homework: an eye-care desk lamp, a small backup unit for the router during short outages, tidy cables and a shelf or pegboard.",
     includes: [
       "Eye-care LED desk lamp",
-      "Router backup unit set up",
+      "Router backup unit set up (short outages)",
       "Cables tidied, shelf or pegboard fitted",
     ],
     price: { kind: "fixed", cents: R(2950) },
@@ -1163,10 +1164,10 @@ export const offers: Offer[] = [
     trade: "Plumbing and geysers",
     kind: "service",
     summary:
-      "Clean drinking water from the kitchen tap: a filter fitted under the sink, so there is no need to buy bottled water after every outage.",
+      "Filtered drinking water from the kitchen tap. The filter reduces sediment, chlorine taste and odour; it does not make unsafe water safe to drink.",
     includes: ["Under-sink filter supplied", "Fitted and leak-tested", "First cartridges included"],
     price: { kind: "fixed", cents: R(3950) },
-    image: "services/water.png",
+    image: "film-5-done.png",
     wave: 1,
   },
   {
@@ -1176,7 +1177,7 @@ export const offers: Offer[] = [
     trade: "Plumbing and geysers",
     kind: "service",
     summary:
-      "A three-stage filter where the water enters the house, so sediment from outages and pressure changes stays out of every tap and appliance.",
+      "A three-stage filter where the water enters the house, to catch sediment stirred up by outages and pressure changes before it reaches taps and appliances.",
     includes: [
       "Three-stage filter and bypass valve",
       "Fitted on the main line",
@@ -1255,7 +1256,7 @@ export const offers: Offer[] = [
       "For a door that sticks, grinds or stops halfway: lubricated, tensioned, rollers checked and the safety reverse tested.",
     includes: ["Lubrication and tensioning", "Rollers and hinges checked", "Safety reverse test"],
     price: { kind: "fixed", cents: R(750) },
-    image: "services/gate-garage-motors.png",
+    image: "step-2-arrive.png",
     wave: 1,
   },
   {
@@ -1264,10 +1265,10 @@ export const offers: Offer[] = [
     category: "outdoor",
     trade: "Gate and garage motors",
     kind: "service",
-    summary: "Worn rollers replaced so the door runs quietly and stops sticking.",
+    summary: "Worn rollers replaced so the door runs smoothly and quietly again.",
     includes: ["Set of rollers supplied", "Fitted and aligned", "Door tuned after"],
     price: { kind: "fixed", cents: R(1250) },
-    image: "services/gate-garage-motors.png",
+    image: "step-2-arrive.png",
     wave: 1,
   },
   {
@@ -1279,7 +1280,7 @@ export const offers: Offer[] = [
     summary: "A broken or tired spring pair replaced and the door balanced.",
     includes: ["Spring pair supplied", "Fitted and tensioned", "Balance and safety test"],
     price: { kind: "fixed", cents: R(1950) },
-    image: "services/gate-garage-motors.png",
+    image: "step-2-arrive.png",
     wave: 1,
   },
   {
@@ -1320,10 +1321,10 @@ export const offers: Offer[] = [
     includes: [
       "Degreased and wire-brushed",
       "Two coats of heat-resistant paint",
-      "Grid and grate cleaned",
+      "Grid and grate cleaned, curing instructions left with you",
     ],
     price: { kind: "fixed", cents: R(795) },
-    image: "services/painting.png",
+    image: "services/standard-designs.png",
     wave: 1,
   },
   {
@@ -1336,7 +1337,7 @@ export const offers: Offer[] = [
       "The full braai restoration: firebox re-cemented, chimney cap seen to, then cleaned and painted.",
     includes: ["Firebox re-cemented", "Chimney cap checked or replaced", "Cleaned and painted"],
     price: { kind: "from", cents: R(1450) },
-    image: "services/painting.png",
+    image: "services/standard-designs.png",
     wave: 2,
   },
   {
@@ -1361,7 +1362,7 @@ export const offers: Offer[] = [
     summary: "Your garage doors tuned once a year, before they start sticking.",
     includes: ["One tune-up a year", "All doors at the home", "Photo report"],
     price: { kind: "fixed", cents: R(650), unit: "a year" },
-    image: "services/gate-garage-motors.png",
+    image: "step-2-arrive.png",
     wave: 1,
   },
   {
@@ -1382,7 +1383,8 @@ export const offers: Offer[] = [
     category: "plans",
     trade: "Cleaning",
     kind: "service",
-    summary: "One bin washed and disinfected every second collection day, so it never smells.",
+    summary:
+      "One bin washed and disinfected every second collection day, to keep smells and flies down.",
     includes: ["Twenty-four cleans a year", "One bin", "Extra bins R 80 a clean"],
     price: { kind: "fixed", cents: R(2280), unit: "a year" },
     image: "home-exterior.png",

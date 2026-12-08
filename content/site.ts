@@ -91,7 +91,7 @@ export const home = {
       photoAlt: "Photo of water dripping from a ceiling light",
       me: "Water coming through the kitchen light 😩",
       meTime: "06:12",
-      them: "On it. Thabo from Reliable Plumbing is insured and registered at your gate. He'll be there at 07:30.",
+      them: "On it. Your plumber is insured and registered at your gate, and will be there at 07:30.",
       themTime: "06:14",
     },
     checks: {
@@ -273,6 +273,8 @@ export const contact = {
 
 export const footer = {
   note: "Home maintenance for estate residents.",
+  disclaimer:
+    "Photos show typical work and may differ from your job. Prices are in rand and confirmed at checkout. Information on this site is general guidance, not professional, legal or safety advice. Contractors are independent businesses that hold public liability insurance. Our terms limit our liability as far as the law allows.",
   columns: [
     {
       title: "Residents",
@@ -283,6 +285,7 @@ export const footer = {
         { href: "/workshops", label: "Workshops" },
         { href: "/my-home", label: "My home record" },
         { href: "/terms", label: "Terms" },
+        { href: "/privacy", label: "Privacy" },
       ],
     },
     {

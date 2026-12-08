@@ -142,7 +142,7 @@ export const workshopsPage = {
   label: "Workshops",
   title: "Learn how your home works.",
   intro:
-    "A 60 to 90 minute session at the clubhouse once a month. We explain and advise; we never teach anyone to do electrical or gas work themselves. Seats are free for members.",
+    "A 60 to 90 minute session at the clubhouse once a month. We explain and advise; we never teach anyone to do electrical or gas work themselves. Members get seats included with their plan.",
 } as const;
 
 export const contractorsPage = {

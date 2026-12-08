@@ -26,6 +26,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = f
 
 const LEGAL = [
   { label: "Terms", href: "/terms" },
+  { label: "Privacy", href: "/privacy" },
   { label: "Contact", href: "/contact" },
   { label: "Staff sign-in", href: "/sign-in?next=/staff" },
 ];
@@ -226,7 +227,8 @@ export function Footer(): ReactNode {
             </nav>
           </div>
 
-          <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 pb-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:pb-0">
+          <p className="mt-14 max-w-3xl text-xs leading-5 text-muted-foreground">{footerCopy.disclaimer}</p>
+          <div className="mt-6 flex flex-col gap-4 border-t border-border pt-6 pb-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:pb-0">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <span className="inline-flex items-center gap-2">
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />

@@ -19,6 +19,7 @@ export const checkoutTerms = {
     "Cancel more than 24 hours before the visit for a full refund. Later than that, we keep R 350 to cover the contractor's trip.",
     "By booking, you ask us to start within the 7-day cooling-off period for online purchases.",
     "Every job carries a 3-month workmanship guarantee, 6 months for members. Misuse and normal wear and tear are not covered.",
+    "If something goes wrong, we put the work right or refund what you paid for the job. We are not liable for indirect losses or for faults that were already there, except where the law says otherwise.",
   ],
   agree: "I have read these points and the full terms, and I agree to them.",
   termsLink: "Read the full terms",
@@ -31,7 +32,12 @@ export const membershipCheckoutPoints = [
   "Members pay no booking fee on jobs and get a 6-month workmanship guarantee on every job.",
 ] as const;
 
-export const customerTerms: { title: string; updated: string; intro: string; sections: TermsSection[] } = {
+export const customerTerms: {
+  title: string;
+  updated: string;
+  intro: string;
+  sections: TermsSection[];
+} = {
   title: "Terms for residents",
   updated: "9 December 2026",
   intro:
@@ -87,10 +93,60 @@ export const customerTerms: { title: string; updated: string; intro: string; sec
       ],
     },
     {
-      title: "Damage and responsibility",
+      title: "What we need from you",
       body: [
-        "We are responsible for damage our contractors cause while working in your home, and for work that is not done properly. We are not responsible for faults that were already there and that you did not ask us to fix, or for damage caused after the job by misuse.",
-        "Nothing in these terms takes away your rights under the Consumer Protection Act.",
+        "Tell us about anything we should know before the visit: known faults, previous repairs, asbestos, weak roofs, aggressive pets or anything that makes the work unsafe.",
+        "Give the contractor safe access at the booked time, with power and water on where the job needs them. Put away valuables and keep pets and children away from the work area.",
+        "Approvals for your own property are yours to get, such as HOA approval for a tank, solar panels or outdoor lights, unless the service says we prepare the application for you.",
+      ],
+    },
+    {
+      title: "Our responsibility and its limits",
+      body: [
+        "Please read this section carefully: it limits what we are responsible for.",
+        "If our work is faulty or a contractor damages your property while working, we will put it right, or refund what you paid for that job if it cannot reasonably be put right. That is the limit of our responsibility for the job.",
+        "We are not responsible for: losses that are indirect or that follow on from a fault, such as lost income, spoilt food or the cost of alternative accommodation; faults and damage that were already there, or hidden inside walls, roofs, pipes or wiring where we could not reasonably see them; parts or products you supplied; work done by anyone else before or after us; damage caused by misuse, neglect or normal wear and tear; or delays and failures caused by things outside our control, such as power or water outages, storms, strikes, supplier shortages, MES or municipal decisions, or HOA access rules.",
+        "These limits do not apply where the law does not allow them, including loss or harm caused by gross negligence, and harm caused by unsafe goods we supplied. Nothing in these terms takes away your rights under the Consumer Protection Act.",
+        "Every contractor holds public liability insurance. We may pass a damage claim to the contractor's insurer and will help you with it.",
+      ],
+    },
+    {
+      title: "Reporting damage",
+      body: [
+        "Report any damage within 7 days of the visit, with photos, on your job link or on WhatsApp. Please let us inspect it before anyone else repairs it, so we can assess it fairly.",
+      ],
+    },
+    {
+      title: "Products we supply",
+      body: [
+        "Products we supply and fit, such as filters, lights, motors and backlight kits, carry the maker's warranty and the 6-month warranty the Consumer Protection Act gives on goods. We handle warranty claims for you while our workmanship guarantee runs.",
+        "Smart devices rely on the maker's app and cloud service. We are not responsible for changes to, or the privacy terms of, those apps.",
+      ],
+    },
+    {
+      title: "Checks, advice and safety products",
+      body: [
+        "Home checks, reports and workshops tell you what we found and what we advise on the day. They are not a structural, engineering or legal opinion, and they are not a guarantee that nothing else is wrong.",
+        "Child-safety fittings, pool nets and fences reduce risks; no fitting makes a home or pool safe without adult supervision. Security lights deter; they are not an alarm or guarding service.",
+        "Water filters reduce sediment, taste and odour. They do not make contaminated water safe to drink.",
+      ],
+    },
+    {
+      title: "Children's activities",
+      body: [
+        "Junior Fixers and any other activity for children needs a parent's signed consent. Children use hand tools only, with two screened adults present at all times. A parent or guardian collects the child at the agreed time.",
+      ],
+    },
+    {
+      title: "Partners",
+      body: [
+        "Some work, such as new solar systems and pool nets, is done by a specialist partner. Where that happens, we tell you before you agree, and the partner's quote and terms apply to their work.",
+      ],
+    },
+    {
+      title: "This website",
+      body: [
+        "Photos show typical work and may differ from your job. Information on this site is general guidance, not professional, legal or safety advice. We may change prices and services; the price at checkout is the price you pay.",
       ],
     },
     {
@@ -108,7 +164,12 @@ export const customerTerms: { title: string; updated: string; intro: string; sec
   ],
 };
 
-export const contractorAgreement: { title: string; updated: string; intro: string; sections: TermsSection[] } = {
+export const contractorAgreement: {
+  title: string;
+  updated: string;
+  intro: string;
+  sections: TermsSection[];
+} = {
   title: "Contractor agreement",
   updated: "9 December 2026",
   intro:
@@ -141,9 +202,19 @@ export const contractorAgreement: { title: string; updated: string; intro: strin
       ],
     },
     {
+      title: "Insurance and responsibility",
+      body: [
+        "You keep public liability insurance of at least R 2 million, and any workers' compensation registration the law requires, for the whole time you work through us.",
+        "You are responsible for the work you and your technicians do, for the safety of your people on site (including working at height), and for any damage they cause. You will cover Estate Home Care for claims, costs and refunds that result from your work, your people or your breach of this agreement.",
+        "Electrical, gas and plumbing work is done only by people registered to do it, and you issue every certificate the law requires.",
+        "Estate Home Care is not responsible for your tools, vehicles or materials, or for your lost income if jobs are fewer than you hoped.",
+      ],
+    },
+    {
       title: "Getting paid",
       body: [
         "You are paid once a week for every job signed off that week: the job price less our commission, shown on each job in your earnings before you are paid. A guarantee return visit is not paid again.",
+        "We may deduct from your payments any refund, repair cost or HOA penalty caused by your work or your people, after telling you why.",
       ],
     },
     {
@@ -170,6 +241,52 @@ export const contractorAgreement: { title: string; updated: string; intro: strin
       title: "Ending the agreement",
       body: [
         "Either side can end this agreement with 14 days' notice. Jobs already accepted are finished and paid as normal. The section on not working directly with our residents continues for its 12 months.",
+      ],
+    },
+  ],
+};
+
+/** Privacy notice under POPIA, linked from the footer and the terms. DRAFT FOR ATTORNEY REVIEW. */
+export const privacyNotice: {
+  title: string;
+  updated: string;
+  intro: string;
+  sections: TermsSection[];
+} = {
+  title: "Privacy notice",
+  updated: "9 December 2026",
+  intro:
+    "How Estate Home Care collects, uses and protects your personal information, under the Protection of Personal Information Act (POPIA).",
+  sections: [
+    {
+      title: "What we collect",
+      body: [
+        "Your name, phone number, email, address, stand number and access notes; what you book and pay for (card details are handled by the payment provider, never by us); photos taken before and after work in your home; and messages you send us.",
+        "For contractors: business and contact details, trades, insurance and registration documents, technicians' names and gate registrations, and bank details for payment.",
+      ],
+    },
+    {
+      title: "Why we use it",
+      body: [
+        "To book, carry out and guarantee your jobs, keep your home record, take payment, pay contractors, handle problems, and meet our legal duties. We send marketing only if you agree, and you can stop it at any time.",
+      ],
+    },
+    {
+      title: "Who sees it",
+      body: [
+        "Our staff; the contractor on your job, who sees your first name, address and access notes but not your phone number or email; and the services we use to run the platform, such as our payment provider and hosting, under contracts that protect your information. We never sell personal information.",
+      ],
+    },
+    {
+      title: "How long we keep it",
+      body: [
+        "Job records and photos stay on your home record while you use the service, and are kept for as long as the law and the guarantee require after that. Ask us to delete what we no longer need to keep.",
+      ],
+    },
+    {
+      title: "Your rights",
+      body: [
+        "You can ask what we hold about you, ask us to correct or delete it, or object to how we use it. Contact us through the contact page. If you are not satisfied with our answer, you can complain to the Information Regulator.",
       ],
     },
   ],
