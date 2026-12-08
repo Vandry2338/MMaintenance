@@ -13,7 +13,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 md:px-6">
           <Link
             href="/staff"
-            className="font-display text-[17px] font-extrabold tracking-[-0.02em]"
+            className="font-display text-[22px] tracking-[-0.01em]"
           >
             Estate Home Care{" "}
             <span className="font-sans text-sm font-medium text-ink-muted">Staff</span>

@@ -11,7 +11,7 @@ export default function ContactPage() {
   const email = site.contact.email;
   return (
     <>
-      <PageIntro label={contact.label} title={contact.title} intro={contact.intro} />
+      <PageIntro label={contact.label} title={contact.title} intro={contact.intro} image={{ file: "film-5-done.png", alt: "A resident smiling at her phone in a sunlit kitchen" }} />
       <section aria-labelledby="ways-title" className="bg-bg px-6 py-[72px] md:py-[120px]">
         <div className="mx-auto max-w-6xl">
           <h2 id="ways-title" className="t-h2">

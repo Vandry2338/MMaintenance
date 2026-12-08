@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Families and kids", description: f.i
 export default function FamiliesPage() {
   return (
     <>
-      <PageIntro label={f.label} title={f.title} intro={f.intro} />
+      <PageIntro label={f.label} title={f.title} intro={f.intro} image={{ file: "services/study-corner.png", alt: "A built-in study corner with a desk lamp and shelves" }} />
       <section className="bg-bg px-6 py-[72px] md:py-[120px]">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-night">

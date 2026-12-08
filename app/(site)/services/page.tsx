@@ -10,10 +10,10 @@ export const metadata: Metadata = { title: "Services" };
 export default function ServicesPage() {
   return (
     <>
-      <PageIntro label={copy.label} title={copy.title} intro={copy.intro} />
+      <PageIntro label={copy.label} title={copy.title} intro={copy.intro} image={{ file: "services/plumbing-geysers.png", alt: "A plumber replacing a valve on a geyser" }} />
       <nav
         aria-label="Service categories"
-        className="sticky top-0 z-20 border-b border-line bg-bg/90 px-6 py-3 backdrop-blur md:top-0"
+        className="sticky top-[4.5rem] z-20 border-b border-line bg-bg/90 px-4 py-3 backdrop-blur sm:top-[5rem] sm:px-6"
       >
         <ul className="mx-auto flex max-w-6xl gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
           {categoryOrder.map((key) => (

@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "For estates and HOAs", description: 
 export default function EstatesPage() {
   return (
     <>
-      <PageIntro label={e.label} title={e.title} intro={e.intro} />
+      <PageIntro label={e.label} title={e.title} intro={e.intro} image={{ file: "services/standard-designs.png", alt: "A covered patio on a modern estate home" }} />
       <section className="bg-bg px-6 py-[72px] md:py-[120px]">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
           <ul className="grid gap-4 sm:grid-cols-2">

@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Workshops", description: w.intro };
 export default function WorkshopsPage() {
   return (
     <>
-      <PageIntro label={w.label} title={w.title} intro={w.intro} />
+      <PageIntro label={w.label} title={w.title} intro={w.intro} image={{ file: "services/workshops.png", alt: "Residents at a homeowner workshop" }} />
       <section className="bg-bg px-6 py-[72px] md:py-[120px]">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2">
           <div>

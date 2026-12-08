@@ -76,7 +76,7 @@ export default async function ServicePage({ params }: Props) {
                 <a
                   href={offer.checkoutUrl}
                   data-magnetic
-                  className="btn-sheen inline-flex h-12 w-full items-center justify-center rounded-pill bg-accent px-6 font-medium text-accent-ink sm:w-auto"
+                  className="ember-cta inline-flex h-12 w-full items-center justify-center rounded-xl px-6 font-medium sm:w-auto"
                 >
                   {isMembership ? copy.join : copy.book}
                 </a>

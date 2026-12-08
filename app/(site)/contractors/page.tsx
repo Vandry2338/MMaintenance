@@ -23,7 +23,7 @@ export default async function ContractorsPage({ searchParams }: Props) {
   const error = typeof sp.error === "string" ? sp.error : null;
   return (
     <>
-      <PageIntro label={c.label} title={c.title} intro={c.intro} />
+      <PageIntro label={c.label} title={c.title} intro={c.intro} image={{ file: "step-3-work.png", alt: "A technician at work in a Midstream home" }} />
       <section className="bg-bg px-6 py-[72px] md:py-[120px]">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
           <ul className="grid gap-4 sm:grid-cols-2">

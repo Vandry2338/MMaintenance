@@ -11,7 +11,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
     <div data-app className="min-h-dvh bg-bg text-ink">
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-2xl items-center justify-between px-4 py-3">
-          <Link href="/" className="font-display text-[17px] font-extrabold tracking-[-0.02em]">
+          <Link href="/" className="font-display text-[22px] tracking-[-0.01em]">
             {site.brand}
           </Link>
           <span className="text-sm text-ink-muted">Private page</span>

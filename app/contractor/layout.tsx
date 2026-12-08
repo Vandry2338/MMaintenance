@@ -21,7 +21,7 @@ export default async function ContractorLayout({ children }: { children: React.R
       <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
         <div className="mx-auto flex max-w-xl items-center justify-between px-4 py-3">
           <div>
-            <p className="font-display text-[17px] font-extrabold tracking-[-0.02em]">My work</p>
+            <p className="font-display text-[22px] tracking-[-0.01em]">My work</p>
             <p className="text-sm text-ink-muted">{(c?.company_name as string) ?? viewer.email}</p>
           </div>
           <form action={signOut}>

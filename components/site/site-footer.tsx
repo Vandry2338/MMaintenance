@@ -6,7 +6,7 @@ export function SiteFooter() {
     <footer className="bg-night pb-28 pt-16 text-night-ink md:pb-16">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[1.3fr_repeat(3,1fr)]">
         <div className="flex flex-col gap-2">
-          <span className="font-display text-2xl font-extrabold tracking-[-0.02em]">
+          <span className="font-display text-3xl tracking-[-0.01em]">
             {site.brand}
           </span>
           <span className="opacity-75">{footer.note}</span>

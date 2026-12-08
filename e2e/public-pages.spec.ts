@@ -28,23 +28,20 @@ for (const p of PAGES) {
 }
 
 const HOME_SECTIONS = [
-  "Water coming through the kitchen light 😩",
-  "One message.",
-  "Cleared.",
-  "Fixed.",
-  "Done.",
-  "Public liability insurance checked",
-  "Sign off the work",
-  "What you can count on.",
-  "Gate-ready",
-  "Your home record",
-  "A home that is looked after, not just fixed.",
-  "Six ways to start.",
+  "Never chase a contractor again.",
+  "One message. We handle the rest.",
+  "Twelve trades. One number.",
+  "Checked before anyone is sent.",
+  "Public liability insurance",
+  "From photo to signed off.",
   "Twenty repairs. One price each.",
-  "One platform, three doors.",
+  "One visit before the moment that matters.",
+  "A home that\u2019s looked after, not just fixed.",
   "Home Care",
   "Premium",
-];
+  "One platform, four doors.",
+  "The questions that come up before the first job.",
+]
 
 test.describe("with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
@@ -53,8 +50,9 @@ test.describe("with reduced motion", () => {
     page,
   }) => {
     await page.goto("/");
-    // No pinning: the film stays a plain column of scenes.
-    await expect(page.locator("[data-film]")).not.toHaveClass(/film--cinematic/);
+    // Let hydration settle: reduced motion swaps animated wrappers for plain ones.
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(300);
     for (const text of HOME_SECTIONS) {
       const el = page.getByText(text, { exact: true }).first();
       await el.scrollIntoViewIfNeeded();
@@ -70,7 +68,6 @@ test.describe("with reduced motion", () => {
       });
       expect(opacity, text).toBe(1);
     }
-    await expect(page.locator("[data-statement] [data-word]").first()).toHaveCSS("opacity", "1");
   });
 });
 
@@ -89,27 +86,22 @@ test.describe("with JavaScript turned off", () => {
   }
 });
 
-test("with motion on, the film pins, shows the hook first and reaches the last scene", async ({
+test("with motion on, the story holds on screen while the photo grows to full size", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator("[data-film]")).toHaveClass(/film--cinematic/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("link", { name: "WhatsApp a photo" })).toBeVisible();
-  await expect(page.getByText("Done.", { exact: true })).toBeHidden();
-  await expect(page.locator("[data-film-scene]")).toHaveCount(5);
-  // A little way in, the stage is held at the top of the screen and the second scene shows.
-  for (let i = 0; i < 3; i++) {
-    await page.mouse.wheel(0, 400);
-    await page.waitForTimeout(150);
-  }
-  const stage = await page.locator("[data-film-stage]").boundingBox();
+  const story = page.getByRole("region", { name: "How it starts" });
+  await story.scrollIntoViewIfNeeded();
+  const top = await story.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  const height = await story.evaluate((el) => el.getBoundingClientRect().height);
+  // Halfway through the tall section the sticky stage is still pinned to the top of the screen.
+  await page.evaluate((y) => window.scrollTo(0, y), Math.round(top + height * 0.5));
+  await page.waitForTimeout(400);
+  const stage = await story.locator("> div").first().boundingBox();
   expect(Math.abs(stage?.y ?? 99)).toBeLessThan(2);
-  // Scroll through the rest of the film; the last scene and its card become visible.
-  for (let i = 0; i < 14; i++) {
-    await page.mouse.wheel(0, 500);
-    await page.waitForTimeout(150);
-  }
-  await expect(page.getByText("Done.", { exact: true })).toBeVisible();
-  await expect(page.getByText("Sign off the work")).toBeVisible();
+  // Near the end the photo fills the screen and its caption is shown.
+  await page.evaluate((y) => window.scrollTo(0, y), Math.round(top + height * 0.9));
+  await expect(page.getByText("One message. We handle the rest.").first()).toBeVisible();
 });

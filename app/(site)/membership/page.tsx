@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Membership" };
 export default function MembershipPage() {
   return (
     <>
-      <PageIntro label={membership.label} title={membership.title} intro={membership.intro} />
+      <PageIntro label={membership.label} title={membership.title} intro={membership.intro} image={{ file: "home-exterior.png", alt: "A modern Midstream home at dusk" }} />
       <section
         aria-labelledby="plans-title"
         className="bg-surface-warm px-6 py-[72px] md:py-[120px]"
@@ -111,7 +111,7 @@ export default function MembershipPage() {
             href={membership.cta.href}
             prefetch={false}
             data-magnetic
-            className="btn-sheen mt-10 inline-flex rounded-pill bg-accent px-6 py-3 font-medium text-accent-ink"
+            className="ember-cta mt-10 inline-flex rounded-xl px-6 py-3 font-medium"
           >
             {membership.cta.label}
           </Link>

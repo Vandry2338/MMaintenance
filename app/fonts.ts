@@ -1,47 +1,34 @@
 import localFont from "next/font/local";
 
-// Self-hosted from @fontsource packages: no request to an outside font service, no layout shift.
-export const archivo = localFont({
+// Self-hosted from npm packages: no request to an outside font service, no layout shift.
+// Instrument Serif for display, Geist for text, Geist Mono for labels (React Bits Imageworks).
+export const serif = localFont({
   src: [
     {
-      path: "../node_modules/@fontsource/archivo/files/archivo-latin-700-normal.woff2",
-      weight: "700",
-    },
-    {
-      path: "../node_modules/@fontsource/archivo/files/archivo-latin-800-normal.woff2",
-      weight: "800",
-    },
-  ],
-  variable: "--font-archivo",
-  display: "swap",
-});
-
-export const outfit = localFont({
-  src: [
-    {
-      path: "../node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2",
+      path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
       weight: "400",
+      style: "normal",
     },
     {
-      path: "../node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2",
-      weight: "500",
-    },
-    {
-      path: "../node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2",
-      weight: "600",
+      path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
     },
   ],
-  variable: "--font-outfit",
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
-export const plexMono = localFont({
-  src: [
-    {
-      path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2",
-      weight: "500",
-    },
-  ],
-  variable: "--font-plex-mono",
+export const sans = localFont({
+  src: "../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+  display: "swap",
+});
+
+export const mono = localFont({
+  src: "../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
   display: "swap",
 });

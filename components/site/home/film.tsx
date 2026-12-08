@@ -149,7 +149,7 @@ function Chat() {
       <div className="flex items-center gap-3 border-b border-night-ink/10 pb-3">
         <span
           aria-hidden
-          className="grid size-9 place-items-center rounded-pill bg-accent font-display text-xs font-extrabold text-accent-ink"
+          className="grid size-9 place-items-center rounded-pill bg-accent font-display text-xs text-accent-ink"
         >
           EH
         </span>

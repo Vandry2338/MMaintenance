@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "How it works" };
 export default function HowItWorksPage() {
   return (
     <>
-      <PageIntro label={howItWorks.label} title={howItWorks.title} intro={howItWorks.intro} />
+      <PageIntro label={howItWorks.label} title={howItWorks.title} intro={howItWorks.intro} image={{ file: "film-2-message.png", alt: "A hand photographing a leak from a ceiling light" }} />
       <section aria-labelledby="steps-title" className="bg-bg px-6 py-[72px] md:py-[120px]">
         <div className="mx-auto max-w-6xl">
           <h2 id="steps-title" className="sr-only">

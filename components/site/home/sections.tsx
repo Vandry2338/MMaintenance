@@ -81,7 +81,7 @@ export function StartHere() {
                     {o.trade === "Membership" ? "Membership" : o.trade}
                   </span>
                   <span
-                    className={`mt-1 block font-display font-extrabold tracking-[-0.02em] ${i === 0 ? "text-3xl md:text-4xl" : "text-2xl"}`}
+                    className={`mt-1 block font-display tracking-[-0.02em] ${i === 0 ? "text-3xl md:text-4xl" : "text-2xl"}`}
                   >
                     {o.title}
                   </span>

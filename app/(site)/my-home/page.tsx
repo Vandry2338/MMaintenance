@@ -11,7 +11,7 @@ export default function MyHomePage() {
   const wa = whatsappHref();
   return (
     <>
-      <PageIntro label={m.label} title={m.title} intro={m.intro} />
+      <PageIntro label={m.label} title={m.title} intro={m.intro} image={{ file: "services/home-manual.png", alt: "An open home manual with keys and a gate remote" }} />
       <section className="bg-bg px-6 py-[72px] md:py-[120px]">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
           <ol className="flex flex-col gap-4">
