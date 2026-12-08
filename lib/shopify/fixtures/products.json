@@ -395,8 +395,8 @@
       {
         "id": "gid://shopify/Product/9000000018",
         "handle": "solar-health-check",
-        "title": "Solar health check and panel clean",
-        "description": "Panels cleaned and the inverter and battery checked, with what your system can carry. Includes: Up to 12 panels cleaned; Inverter and battery health; Load review.",
+        "title": "Solar clean and check",
+        "description": "Panels washed with purified water, the inverter and battery readings checked, and a written report on what the system is producing. Includes: Up to 12 panels (R 40 for each extra panel); Inverter and battery readings; Written output report.",
         "productType": "Solar, inverters and batteries",
         "tags": [
           "service"
@@ -408,7 +408,7 @@
               "id": "gid://shopify/ProductVariant/4900000018",
               "availableForSale": true,
               "price": {
-                "amount": "1450.00",
+                "amount": "650.00",
                 "currencyCode": "ZAR"
               }
             }
@@ -1063,7 +1063,7 @@
         "id": "gid://shopify/Product/9000000047",
         "handle": "power-health-check",
         "title": "Power health check",
-        "description": "Inverter and battery test, panel clean, and a review of what your system can carry in load-shedding. Includes: Battery capacity test; Panel clean; Load review.",
+        "description": "Inverter and battery test, panel clean, and a review of what your system can carry when the grid is down and how to cut time-of-use costs. Includes: Battery capacity test; Panel clean; Load review.",
         "productType": "Solar, inverters and batteries",
         "tags": [
           "service"
@@ -1223,8 +1223,8 @@
       {
         "id": "gid://shopify/Product/9000000054",
         "handle": "water-backup-service",
-        "title": "Water backup service",
-        "description": "Tank, pump and filter looked after once a year, so the backup works on the day you need it. Includes: Tank and inlet cleaned; Pump and pressure checked; Filter changed.",
+        "title": "Rainwater tank service",
+        "description": "Your approved tank, inlet, pump and filter looked after once a year. Includes: Tank and inlet cleaned; Pump and pressure checked; Filter changed.",
         "productType": "Water",
         "tags": [
           "service"
@@ -1245,29 +1245,6 @@
       },
       {
         "id": "gid://shopify/Product/9000000055",
-        "handle": "backup-power-check",
-        "title": "Backup power check",
-        "description": "Inverter, batteries and changeover tested, with a written finding and a price for anything that needs fixing. Includes: Battery health test; Changeover tested under load; Written finding.",
-        "productType": "Solar, inverters and batteries",
-        "tags": [
-          "service"
-        ],
-        "featuredImage": null,
-        "variants": {
-          "nodes": [
-            {
-              "id": "gid://shopify/ProductVariant/4900000055",
-              "availableForSale": true,
-              "price": {
-                "amount": "1250.00",
-                "currencyCode": "ZAR"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "id": "gid://shopify/Product/9000000056",
         "handle": "smart-home-setup",
         "title": "Smart home set-up",
         "description": "Cameras, smart plugs and Wi-Fi that reaches every room, installed, connected and explained to the whole family. Includes: Wi-Fi coverage checked room by room; Devices mounted and connected; Shown how to use them.",
@@ -1279,7 +1256,7 @@
         "variants": {
           "nodes": [
             {
-              "id": "gid://shopify/ProductVariant/4900000056",
+              "id": "gid://shopify/ProductVariant/4900000055",
               "availableForSale": true,
               "price": {
                 "amount": "1450.00",
@@ -1290,7 +1267,559 @@
         }
       },
       {
+        "id": "gid://shopify/Product/9000000056",
+        "handle": "cinema-glow",
+        "title": "Cinema Glow TV backlight",
+        "description": "A light strip behind the TV that follows the picture, sized to your screen, with every cable hidden and the app set up on your phone. Includes: Govee-type kit for 55 to 65 inch TVs; Cables concealed; App and voice assistant set up.",
+        "productType": "Handyman",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000056",
+              "availableForSale": true,
+              "price": {
+                "amount": "2450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
         "id": "gid://shopify/Product/9000000057",
+        "handle": "cinema-glow-pro",
+        "title": "Cinema Glow Pro",
+        "description": "The brighter, smoother backlight for large screens, with matching light bars beside the TV. Includes: Pro kit for 55 to 85 inch TVs; Two light bars; Cables concealed and app set up.",
+        "productType": "Handyman",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000057",
+              "availableForSale": true,
+              "price": {
+                "amount": "3650.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000058",
+        "handle": "cabinet-light-strip",
+        "title": "Under-cabinet and cove lighting",
+        "description": "Warm LED strips under kitchen cabinets or in a ceiling cove, wired to a switch, with the compliance certificate. Includes: LED strip and driver; Wired to a switch; Electrical compliance certificate.",
+        "productType": "Electrical",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000058",
+              "availableForSale": true,
+              "price": {
+                "amount": "1800.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000059",
+        "handle": "led-retrofit",
+        "title": "Six old lights swapped for LED",
+        "description": "Fluorescent tubes and old downlights replaced with efficient LED fittings, so the lights cost less to run on MES's tariff. Includes: Six LED fittings supplied; Old fittings removed; Extra fittings R 350 each.",
+        "productType": "Electrical",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000059",
+              "availableForSale": true,
+              "price": {
+                "amount": "2100.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000060",
+        "handle": "security-light",
+        "title": "Motion security light",
+        "description": "A motion-sensor LED light at a gate, garage or dark corner, wired in with the compliance certificate. Includes: LED motion light supplied; Wired and aimed away from neighbours; Electrical compliance certificate.",
+        "productType": "Electrical",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000060",
+              "availableForSale": true,
+              "price": {
+                "amount": "1450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000061",
+        "handle": "garden-glow",
+        "title": "Garden Glow lighting",
+        "description": "Six path or garden lights that make the garden usable after dark, low-voltage or solar where possible and within the HOA's rules. Includes: Six garden or path lights; Low-voltage or solar where possible; Placed to avoid light spill onto neighbours.",
+        "productType": "Electrical",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000061",
+              "availableForSale": true,
+              "price": {
+                "amount": "6500.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000062",
+        "handle": "homework-corner",
+        "title": "Homework Corner",
+        "description": "A calm place for homework: an eye-care desk lamp, a backup unit that keeps the Wi-Fi up, tidy cables and a shelf or pegboard. Includes: Eye-care LED desk lamp; Router backup unit set up; Cables tidied, shelf or pegboard fitted.",
+        "productType": "Family fit-out",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000062",
+              "availableForSale": true,
+              "price": {
+                "amount": "2950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000063",
+        "handle": "water-filter-under-sink",
+        "title": "Drinking water filter, under the sink",
+        "description": "Clean drinking water from the kitchen tap: a filter fitted under the sink, so there is no need to buy bottled water after every outage. Includes: Under-sink filter supplied; Fitted and leak-tested; First cartridges included.",
+        "productType": "Plumbing and geysers",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000063",
+              "availableForSale": true,
+              "price": {
+                "amount": "3950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000064",
+        "handle": "water-filter-whole-house",
+        "title": "Whole-house water filter",
+        "description": "A three-stage filter where the water enters the house, so sediment from outages and pressure changes stays out of every tap and appliance. Includes: Three-stage filter and bypass valve; Fitted on the main line; Housing screened where the HOA requires it.",
+        "productType": "Plumbing and geysers",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000064",
+              "availableForSale": true,
+              "price": {
+                "amount": "6950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000065",
+        "handle": "smart-geyser-controller",
+        "title": "Smart geyser controller",
+        "description": "Heat the geyser when power is cheapest and control it from your phone. Worth most on time-of-use rates. Includes: Smart controller supplied; Installed by a registered electrician; Electrical compliance certificate.",
+        "productType": "Electrical",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000065",
+              "availableForSale": true,
+              "price": {
+                "amount": "2950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000066",
+        "handle": "tank-clean",
+        "title": "Water tank clean",
+        "description": "An existing tank drained, scrubbed, disinfected and refilled, with the inlet screen cleaned. Includes: Drained and scrubbed; Disinfected and rinsed; Inlet screen cleaned.",
+        "productType": "Cleaning",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000066",
+              "availableForSale": true,
+              "price": {
+                "amount": "850.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000067",
+        "handle": "garage-door-tune-up",
+        "title": "Garage door tune-up",
+        "description": "For a door that sticks, grinds or stops halfway: lubricated, tensioned, rollers checked and the safety reverse tested. Includes: Lubrication and tensioning; Rollers and hinges checked; Safety reverse test.",
+        "productType": "Gate and garage motors",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000067",
+              "availableForSale": true,
+              "price": {
+                "amount": "750.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000068",
+        "handle": "garage-door-rollers",
+        "title": "Garage door rollers replaced",
+        "description": "Worn rollers replaced so the door runs quietly and stops sticking. Includes: Set of rollers supplied; Fitted and aligned; Door tuned after.",
+        "productType": "Gate and garage motors",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000068",
+              "availableForSale": true,
+              "price": {
+                "amount": "1250.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000069",
+        "handle": "garage-door-springs",
+        "title": "Garage door springs replaced",
+        "description": "A broken or tired spring pair replaced and the door balanced. Includes: Spring pair supplied; Fitted and tensioned; Balance and safety test.",
+        "productType": "Gate and garage motors",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000069",
+              "availableForSale": true,
+              "price": {
+                "amount": "1950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000070",
+        "handle": "bin-sanitise",
+        "title": "Wheelie bin deep clean",
+        "description": "Your bin washed, disinfected and deodorised on collection day, with our own water and the dirty water taken away. Includes: Washed with our own water; Disinfected and deodorised; Runoff captured.",
+        "productType": "Cleaning",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000070",
+              "availableForSale": true,
+              "price": {
+                "amount": "150.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000071",
+        "handle": "braai-revive",
+        "title": "Braai revive",
+        "description": "A tired built-in braai cleaned back to the brick and steel, with two coats of heat-resistant paint and the grids cleaned. Includes: Degreased and wire-brushed; Two coats of heat-resistant paint; Grid and grate cleaned.",
+        "productType": "Painting",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000071",
+              "availableForSale": true,
+              "price": {
+                "amount": "795.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000072",
+        "handle": "braai-restore",
+        "title": "Braai restore",
+        "description": "The full braai restoration: firebox re-cemented, chimney cap seen to, then cleaned and painted. Includes: Firebox re-cemented; Chimney cap checked or replaced; Cleaned and painted.",
+        "productType": "Painting",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000072",
+              "availableForSale": true,
+              "price": {
+                "amount": "1450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000073",
+        "handle": "roof-clean",
+        "title": "Roof wash",
+        "description": "Tiles washed of moss and grime, gutters cleared, and an eye kept open for cracked tiles. Includes: Roof washed; Gutters cleared; Cracked tiles reported with photos.",
+        "productType": "Cleaning",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000073",
+              "availableForSale": true,
+              "price": {
+                "amount": "1450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000074",
+        "handle": "garage-door-plan",
+        "title": "Garage door plan",
+        "description": "Your garage doors tuned once a year, before they start sticking. Includes: One tune-up a year; All doors at the home; Photo report.",
+        "productType": "Gate and garage motors",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000074",
+              "availableForSale": true,
+              "price": {
+                "amount": "650.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000075",
+        "handle": "bin-plan",
+        "title": "Bin sanitising plan",
+        "description": "One bin washed and disinfected every month on collection day. Includes: Twelve cleans a year; One bin; Extra bins R 80 a clean.",
+        "productType": "Cleaning",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000075",
+              "availableForSale": true,
+              "price": {
+                "amount": "1440.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000076",
+        "handle": "bin-plan-fortnightly",
+        "title": "Bin sanitising plan, fortnightly",
+        "description": "One bin washed and disinfected every second collection day, so it never smells. Includes: Twenty-four cleans a year; One bin; Extra bins R 80 a clean.",
+        "productType": "Cleaning",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000076",
+              "availableForSale": true,
+              "price": {
+                "amount": "2280.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000077",
+        "handle": "filter-cartridge-plan",
+        "title": "Water filter plan",
+        "description": "Filter cartridges changed every year before they clog, and the housing cleaned. Includes: Cartridges supplied and changed; Housing cleaned; Leak test.",
+        "productType": "Plumbing and geysers",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000077",
+              "availableForSale": true,
+              "price": {
+                "amount": "1150.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000078",
+        "handle": "solar-clean-plan",
+        "title": "Solar clean plan",
+        "description": "Panels cleaned and the system checked twice a year, before summer and before winter. Includes: Two clean-and-checks a year; Up to 12 panels; Written output report.",
+        "productType": "Solar, inverters and batteries",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000078",
+              "availableForSale": true,
+              "price": {
+                "amount": "1190.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000079",
+        "handle": "estate-ready-plan",
+        "title": "Estate Ready plan",
+        "description": "The outside of the house looked after all year: solar cleaned twice, the garage door tuned and a bin sanitised every second week. Includes: Two solar clean-and-checks; Garage door tune-up; Fortnightly bin sanitising.",
+        "productType": "Home checks",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000079",
+              "availableForSale": true,
+              "price": {
+                "amount": "3690.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000080",
         "handle": "booking-fee",
         "title": "Booking fee",
         "description": "Booking fee for one job. Members pay no booking fee. Includes: Booking, gate registration and scheduling; Your job on your home record.",
@@ -1302,7 +1831,7 @@
         "variants": {
           "nodes": [
             {
-              "id": "gid://shopify/ProductVariant/4900000057",
+              "id": "gid://shopify/ProductVariant/4900000080",
               "availableForSale": true,
               "price": {
                 "amount": "99.00",
