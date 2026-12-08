@@ -19,3 +19,6 @@ supabase/.branches
 # Licensed templates and other reference material (see reference/README.md)
 /reference/*
 !/reference/README.md
+
+# Editor settings and local MCP configs (may hold keys)
+.vscode/
