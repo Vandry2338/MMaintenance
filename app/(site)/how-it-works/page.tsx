@@ -26,6 +26,7 @@ export default function HowItWorksPage() {
                 >
                   <MediaImage
                     file={step.image.file}
+                    fallback={(step.image as { fallback?: string }).fallback}
                     alt={step.image.alt}
                     sizes="(min-width: 768px) 50vw, 100vw"
                   />

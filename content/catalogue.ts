@@ -42,6 +42,8 @@ export type Offer = {
   price: Price;
   /** File under public/media, as named in ASSETS.md. */
   image: string;
+  /** Its own photo, once the file is in public/media (ASSETS.md); `image` shows until then. */
+  photo?: string;
   /** Launch wave from the Services doc: 1 = first 90 days. */
   wave: 1 | 2 | 3;
   /** One of the six to sell first. */
@@ -979,6 +981,7 @@ export const offers: Offer[] = [
     ],
     price: { kind: "from", cents: R(1450) },
     image: "services/move-in.png",
+    photo: "services/family-calendar.png",
     wave: 1,
   },
   {
@@ -1061,6 +1064,7 @@ export const offers: Offer[] = [
     ],
     price: { kind: "fixed", cents: R(2450) },
     image: "services/move-in.png",
+    photo: "services/tv-backlight.png",
     wave: 1,
   },
   {
@@ -1078,6 +1082,7 @@ export const offers: Offer[] = [
     ],
     price: { kind: "fixed", cents: R(3650) },
     image: "services/move-in.png",
+    photo: "services/tv-backlight.png",
     wave: 1,
   },
   {
@@ -1138,6 +1143,7 @@ export const offers: Offer[] = [
     ],
     price: { kind: "from", cents: R(6500) },
     image: "services/standard-designs.png",
+    photo: "services/garden-lights.png",
     wave: 2,
   },
   {
@@ -1257,6 +1263,7 @@ export const offers: Offer[] = [
     includes: ["Lubrication and tensioning", "Rollers and hinges checked", "Safety reverse test"],
     price: { kind: "fixed", cents: R(750) },
     image: "step-2-arrive.png",
+    photo: "services/garage-door.png",
     wave: 1,
   },
   {
@@ -1269,6 +1276,7 @@ export const offers: Offer[] = [
     includes: ["Set of rollers supplied", "Fitted and aligned", "Door tuned after"],
     price: { kind: "fixed", cents: R(1250) },
     image: "step-2-arrive.png",
+    photo: "services/garage-door.png",
     wave: 1,
   },
   {
@@ -1281,6 +1289,7 @@ export const offers: Offer[] = [
     includes: ["Spring pair supplied", "Fitted and tensioned", "Balance and safety test"],
     price: { kind: "fixed", cents: R(1950) },
     image: "step-2-arrive.png",
+    photo: "services/garage-door.png",
     wave: 1,
   },
   {
@@ -1307,6 +1316,7 @@ export const offers: Offer[] = [
     includes: ["Washed with our own water", "Disinfected and deodorised", "Runoff captured"],
     price: { kind: "fixed", cents: R(150), unit: "a bin" },
     image: "home-exterior.png",
+    photo: "services/bin-clean.png",
     wave: 1,
     noBookingFee: true,
   },
@@ -1325,6 +1335,7 @@ export const offers: Offer[] = [
     ],
     price: { kind: "fixed", cents: R(795) },
     image: "services/standard-designs.png",
+    photo: "services/braai.png",
     wave: 1,
   },
   {
@@ -1338,6 +1349,7 @@ export const offers: Offer[] = [
     includes: ["Firebox re-cemented", "Chimney cap checked or replaced", "Cleaned and painted"],
     price: { kind: "from", cents: R(1450) },
     image: "services/standard-designs.png",
+    photo: "services/braai.png",
     wave: 2,
   },
   {
@@ -1363,6 +1375,7 @@ export const offers: Offer[] = [
     includes: ["One tune-up a year", "All doors at the home", "Photo report"],
     price: { kind: "fixed", cents: R(650), unit: "a year" },
     image: "step-2-arrive.png",
+    photo: "services/garage-door.png",
     wave: 1,
   },
   {
@@ -1375,6 +1388,7 @@ export const offers: Offer[] = [
     includes: ["Twelve cleans a year", "One bin", "Extra bins R 80 a clean"],
     price: { kind: "fixed", cents: R(1440), unit: "a year" },
     image: "home-exterior.png",
+    photo: "services/bin-clean.png",
     wave: 1,
   },
   {
@@ -1388,6 +1402,7 @@ export const offers: Offer[] = [
     includes: ["Twenty-four cleans a year", "One bin", "Extra bins R 80 a clean"],
     price: { kind: "fixed", cents: R(2280), unit: "a year" },
     image: "home-exterior.png",
+    photo: "services/bin-clean.png",
     wave: 1,
   },
   {

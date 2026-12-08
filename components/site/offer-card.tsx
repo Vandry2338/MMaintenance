@@ -30,7 +30,8 @@ export function OfferCard({
         )}
       >
         <MediaImage
-          file={offer.image}
+          file={offer.photo ?? offer.image}
+          fallback={offer.image}
           alt=""
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="transition-transform duration-700 md:group-hover:scale-[1.03]"

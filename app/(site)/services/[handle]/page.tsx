@@ -44,7 +44,7 @@ export default async function ServicePage({ params }: Props) {
       <section className="bg-bg px-6 pb-[64px] pt-28 md:pb-[96px] md:pt-36">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-start">
           <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-night md:sticky md:top-28 md:aspect-[4/5]">
-            <MediaImage file={offer.image} alt="" sizes="(min-width: 768px) 50vw, 100vw" priority />
+            <MediaImage file={offer.photo ?? offer.image} fallback={offer.image} alt="" sizes="(min-width: 768px) 50vw, 100vw" priority />
           </div>
           <div className="flex flex-col gap-5">
             <Link

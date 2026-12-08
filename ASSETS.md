@@ -72,3 +72,39 @@ One image per service line or product group. Products that share an image are li
 ## Not used
 
 Rejected drafts (less realistic, off-style, or showing estate entrances): b30d6c27, 9080ae73, 0a61a48a, fd5738a9, 9c929271, f348109a, 529f46be, 015df64a, video 96d9af1b, 47cd6576, 7da26779, a0ec6acd, 8dde402e.
+
+## New service photos (9 December 2026)
+
+Generated with Higgsfield (GPT Image 2.6, medium quality, 3:2) for the products added from the
+Midstream market research. The coding agent cannot reach Higgsfield's image host, so download
+each one from your Higgsfield library (search by job ID), save it under `public/media/` with the
+exact file name below and commit. The site switches to the new photo automatically: until the
+file is there, each product keeps the stand-in photo named in `content/catalogue.ts`
+(`photo` is the new file, `image` the stand-in).
+
+| File name | Used for | Higgsfield job ID | Alt text |
+| --- | --- | --- | --- |
+| `services/tv-backlight.png` | Cinema Glow, Cinema Glow Pro | 241b4596-3002-4523-8b42-90b00503db35 | A living room at dusk with a soft amber glow behind a wall-mounted TV |
+| `services/bin-clean.png` | Bin deep clean, both bin plans | 5ec910ae-d90d-4953-a1b1-5f77a6b95be6 | A worker pressure-washing a wheelie bin at the kerb of an estate home |
+| `services/braai.png` | Braai revive, Braai restore | 1458cbf8-6373-45d4-9ef7-9ce4d98248d2 | A built-in brick braai being painted with black heat-resistant paint |
+| `services/garage-door.png` | Garage door tune-up, rollers, springs, garage door plan | be60af2b-4494-4112-8d89-5001330cd764 | A technician lubricating the track of a sectional garage door |
+| `services/garden-lights.png` | Garden Glow | 7d8aba0f-e54e-451a-96ac-1d8c2b55b31f | Warm path lights along a garden path at dusk |
+| `services/family-calendar.png` | Family command centre | d5e47a43-82b9-4154-93b1-d8cf9fdcb25d | A mother and daughter pointing at a family calendar screen in the kitchen |
+
+The two how-it-works photos above (`step-1-report.png`, `step-4-done.png`) are wired the same
+way: they replace the film stand-ins as soon as the files are added.
+
+### Still to make (about 1 credit each)
+
+Same style as the rest: a modern Midstream home, white plaster, charcoal roof, black window frames,
+natural light, no text or logos. Add the file, then set `photo` on the products listed.
+
+| File name | For | What it shows |
+| --- | --- | --- |
+| `services/kitchen-strip-lights.png` | Under-cabinet and cove lighting | Warm LED strips glowing under kitchen cabinets in the evening |
+| `services/led-downlights.png` | Six old lights swapped for LED | An electrician fitting a slim LED downlight in a ceiling |
+| `services/security-light.png` | Motion security light | A motion light above a garage door at night |
+| `services/water-filter.png` | Both water filters, filter plan | A plumber fitting a three-stage filter on the main water line |
+| `services/smart-geyser.png` | Smart geyser controller | A smart controller beside a geyser, with a phone showing a schedule |
+| `services/roof-wash.png` | Roof wash | A cleaner washing a tiled roof with a soft-wash pole |
+| `services/kids-room.png` | Growing-up room refresh, Homework Corner | A bright child's room with a desk lamp, shelving and blinds |

@@ -32,8 +32,11 @@ export function MediaImage({
   priority = false,
   className,
   objectPosition,
+  fallback,
 }: {
   file: string;
+  /** Shown while `file` is not in public/media yet, so a planned photo can be wired in early. */
+  fallback?: string;
   alt: string;
   sizes: string;
   priority?: boolean;
@@ -41,7 +44,7 @@ export function MediaImage({
   /** Keeps the subject in frame when a wide photo is cropped for a phone, e.g. "60% 50%". */
   objectPosition?: string;
 }) {
-  const resolved = resolveMedia(file);
+  const resolved = resolveMedia(file) ?? (fallback ? resolveMedia(fallback) : null);
   if (resolved) {
     return (
       <Image

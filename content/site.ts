@@ -124,7 +124,8 @@ export const home = {
         title: "Report it on WhatsApp",
         body: "Send a photo and a line about the problem. That is all we need to start.",
         image: {
-          file: "film-2-message.png",
+          file: "step-1-report.png",
+          fallback: "film-2-message.png",
           alt: "Someone photographing a dripping kitchen tap with a phone",
         },
       },
@@ -148,7 +149,8 @@ export const home = {
         title: "Done, and guaranteed",
         body: "You sign off when you are happy. Only then is the contractor paid, and the work is guaranteed.",
         image: {
-          file: "film-5-done.png",
+          file: "step-4-done.png",
+          fallback: "film-5-done.png",
           alt: "A tidy kitchen with a new tap in late afternoon sun",
         },
       },

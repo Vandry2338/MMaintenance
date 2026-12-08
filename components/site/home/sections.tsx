@@ -67,7 +67,8 @@ export function StartHere() {
                 className="group relative flex h-full min-h-[260px] flex-col justify-end overflow-hidden rounded-lg bg-night p-5 text-night-ink"
               >
                 <MediaImage
-                  file={o.image}
+                  file={o.photo ?? o.image}
+                  fallback={o.image}
                   alt=""
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="transition-transform duration-700 group-hover:scale-[1.04]"
