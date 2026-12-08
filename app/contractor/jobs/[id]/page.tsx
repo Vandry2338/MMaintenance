@@ -163,8 +163,8 @@ export default async function ContractorJobPage({ params, searchParams }: Props)
               key={p.id}
               className="relative aspect-square overflow-hidden rounded-md bg-surface-warm"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- signed private links */}
               {p.url ? (
+                // eslint-disable-next-line @next/next/no-img-element -- signed private links
                 <img src={p.url} alt={`${p.kind} photo`} className="size-full object-cover" />
               ) : null}
               <span className="absolute bottom-1 left-1 rounded-sm bg-night/80 px-1 text-[10px] uppercase text-night-ink">
