@@ -45,7 +45,7 @@ These need accounts and decisions only the owner can make.
   - Build: `lib/shopify` with a Storefront client. `/services` lists products tagged `service`; `/services/[handle]` shows one with a Book button linking to the Shopify checkout for that product. Tests use fixtures in place of the network.
   - Done when: a unit test maps a Storefront product fixture to the card data; a browser test shows the fixture services and a Book link with the expected checkout URL.
 
-- [ ] **T06 Order-paid webhook**
+- [x] **T06 Order-paid webhook**
   - Build: `POST /api/webhooks/shopify/orders-paid` as described in `SPEC.md` section 9: signature check on the raw body, one job per `service` line item, find-or-create home, membership handling, idempotency.
   - Done when: unit tests cover a wrong signature (401, nothing written), a valid order with two service lines (two jobs, one home), the same order sent twice (still two jobs), a membership line (`member_until` set), and a missing `estate` attribute (job created and flagged for staff, not dropped).
 
