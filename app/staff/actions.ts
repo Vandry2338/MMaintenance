@@ -4,7 +4,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth/require-role";
+import { readConfig } from "@/lib/config";
+import { cancellationCharge } from "@/lib/jobs/rules";
 import { assignJob, DOC_BUCKET, openCallback, transitionJob } from "@/lib/jobs/service";
+import { formatRand } from "@/lib/shopify/map";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
@@ -80,11 +83,32 @@ export async function jobAction(form: FormData) {
       jobId: uuid,
       move: z.enum(["unassign", "cancel", "resolve", "resume"]),
       note: z.string().max(500).optional(),
+      waive: z.literal("yes").optional(),
     })
     .safeParse(Object.fromEntries(form));
   if (!p.success) back("/staff", "error", "Something was missing from that form");
-  const { jobId, move, note } = p.data!;
+  const { jobId, move, note, waive } = p.data!;
   const m = JOB_MOVES[move];
+  // A cancellation works out the trip fee before the status changes (customer terms).
+  let charge: { feeCents: number; refundCents: number } | null = null;
+  if (move === "cancel") {
+    const { data: j } = await db
+      .from("jobs")
+      .select("price_cents, slot_start")
+      .eq("id", jobId)
+      .maybeSingle();
+    if (j) {
+      const cfg = readConfig();
+      charge = cancellationCharge({
+        priceCents: j.price_cents ?? 0,
+        slotStart: j.slot_start,
+        now: new Date(),
+        waived: waive === "yes",
+        feeCents: cfg.CANCEL_FEE_CENTS,
+        freeHours: cfg.CANCEL_FREE_HOURS,
+      });
+    }
+  }
   const r = await transitionJob(
     db,
     jobId,
@@ -97,6 +121,18 @@ export async function jobAction(form: FormData) {
   );
   revalidatePath("/staff");
   if (!r.ok) back(`/staff/jobs/${jobId}`, "error", r.reason);
+  if (charge) {
+    await db
+      .from("jobs")
+      .update({ cancel_fee_cents: charge.feeCents, refund_cents: charge.refundCents })
+      .eq("id", jobId);
+    back(
+      `/staff/jobs/${jobId}`,
+      "done",
+      `Job cancelled. Refund ${formatRand(charge.refundCents)} in Shopify` +
+        (charge.feeCents ? `; ${formatRand(charge.feeCents)} is kept for the trip.` : "."),
+    );
+  }
   back(`/staff/jobs/${jobId}`, "done", m.done);
 }
 

@@ -7,6 +7,8 @@ describe("readConfig", () => {
       COMMISSION_RATE: 0.14,
       GUARANTEE_DAYS: 90,
       MEMBER_GUARANTEE_DAYS: 180,
+      CANCEL_FEE_CENTS: 35000,
+      CANCEL_FREE_HOURS: 24,
       AUTO_SIGNOFF_HOURS: 48,
     });
   });
@@ -18,6 +20,8 @@ describe("readConfig", () => {
       COMMISSION_RATE: 0.12,
       GUARANTEE_DAYS: 180,
       MEMBER_GUARANTEE_DAYS: 180,
+      CANCEL_FEE_CENTS: 35000,
+      CANCEL_FREE_HOURS: 24,
       AUTO_SIGNOFF_HOURS: 24,
     });
   });

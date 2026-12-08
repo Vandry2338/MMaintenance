@@ -147,6 +147,16 @@ export default async function StaffJobPage({ params, searchParams }: Props) {
         </div>
       </div>
       <Notice done={sp.done} error={sp.error} />
+      {job.status === "cancelled" && typeof job.refund_cents === "number" ? (
+        <p className="rounded-lg border border-line bg-surface px-4 py-3 text-sm">
+          Cancelled: refund <strong>{formatRandCents(job.refund_cents as number)}</strong> in
+          Shopify
+          {(job.cancel_fee_cents as number) > 0
+            ? `, keeping ${formatRandCents(job.cancel_fee_cents as number)} for the trip`
+            : ""}
+          .
+        </p>
+      ) : null}
 
       <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
         <div className="flex flex-col gap-6">
@@ -479,9 +489,16 @@ export default async function StaffJobPage({ params, searchParams }: Props) {
                   </form>
                 ) : null}
                 {status !== "awaiting_extra_payment" ? (
-                  <form action={jobAction}>
+                  <form action={jobAction} className="flex flex-col gap-2">
                     <input type="hidden" name="jobId" value={id} />
                     <input type="hidden" name="move" value="cancel" />
+                    <p className="text-sm text-ink-muted">
+                      Within 24 hours of the slot, the trip fee is kept and the rest refunded.
+                    </p>
+                    <label className="flex items-center gap-2 text-sm">
+                      <input type="checkbox" name="waive" value="yes" />
+                      Waive the trip fee (a death or hospital stay, or our mistake)
+                    </label>
                     <SubmitButton className={btn.danger}>Cancel job</SubmitButton>
                   </form>
                 ) : null}

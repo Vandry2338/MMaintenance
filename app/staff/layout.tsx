@@ -11,10 +11,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
     <div data-app className="min-h-dvh bg-bg text-ink">
       <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 md:px-6">
-          <Link
-            href="/staff"
-            className="font-display text-[22px] tracking-[-0.01em]"
-          >
+          <Link href="/staff" className="font-display text-[22px] tracking-[-0.01em]">
             Estate Home Care{" "}
             <span className="font-sans text-sm font-medium text-ink-muted">Staff</span>
           </Link>

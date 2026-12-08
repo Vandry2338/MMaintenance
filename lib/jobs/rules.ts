@@ -199,6 +199,43 @@ export function guaranteeUntil(signedOffAt: Date, days: number): string {
 }
 
 /**
+ * How a quoted project is paid (customer terms, "Paying"): a deposit to book and the balance
+ * before the final day on site, never after the work. The deposit is rounded to whole rands and
+ * the balance takes the rest, so the two always add up to the quote. Integer cents.
+ */
+export function projectPayments(
+  totalCents: number,
+  depositPercent = 50,
+): { depositCents: number; balanceCents: number } {
+  if (!Number.isInteger(totalCents) || totalCents <= 0)
+    throw new Error("A quote must be above zero");
+  const pct = Math.min(100, Math.max(0, depositPercent));
+  const depositCents = Math.round((totalCents * pct) / 100 / 100) * 100;
+  return { depositCents, balanceCents: totalCents - depositCents };
+}
+
+/**
+ * What a cancellation costs the resident (customer terms, "Cancelling"): nothing with more than
+ * `freeHours` notice before the booked slot, or when there is no slot yet; otherwise a fixed fee
+ * that covers the contractor's trip, never more than the job price. Staff can waive it, for
+ * example after a death or a hospital stay (CPA s17(5)). Integer cents throughout.
+ */
+export function cancellationCharge(input: {
+  priceCents: number;
+  slotStart: string | null;
+  now: Date;
+  waived: boolean;
+  feeCents: number;
+  freeHours: number;
+}): { feeCents: number; refundCents: number } {
+  const { priceCents, slotStart, now, waived, feeCents, freeHours } = input;
+  const start = slotStart ? Date.parse(slotStart) : NaN;
+  const late = Number.isFinite(start) && start - now.getTime() <= freeHours * 3_600_000;
+  const fee = waived || !late ? 0 : Math.min(feeCents, priceCents);
+  return { feeCents: fee, refundCents: priceCents - fee };
+}
+
+/**
  * Workmanship guarantee length. Every job gets the base guarantee (at least the 3 months the
  * Consumer Protection Act s57 requires); a home whose membership covers the sign-off date gets
  * the member guarantee instead (6 months on every plan, owner's decision 9 Dec 2026).

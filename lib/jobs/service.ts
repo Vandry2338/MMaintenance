@@ -72,9 +72,7 @@ export async function transitionJob(
     patch.signed_off_at = now.toISOString();
     const cfg = readConfig();
     const home = (Array.isArray(job.homes) ? job.homes[0] : job.homes) as
-      | { member_until: string | null }
-      | null
-      | undefined;
+      { member_until: string | null } | null | undefined;
     const days = guaranteeDays(home?.member_until ?? null, todaySast(now), {
       base: cfg.GUARANTEE_DAYS,
       member: cfg.MEMBER_GUARANTEE_DAYS,

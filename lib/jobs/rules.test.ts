@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  cancellationCharge,
+  projectPayments,
   guaranteeDays,
   JOB_STATUSES,
   TRANSITIONS,
@@ -225,5 +227,58 @@ describe("guaranteeDays", () => {
   });
   it("gives the base guarantee when the membership ran out before sign-off", () => {
     expect(guaranteeDays("2026-12-08", "2026-12-09", days)).toBe(90);
+  });
+});
+
+describe("cancellationCharge", () => {
+  const base = { priceCents: 195000, feeCents: 35000, freeHours: 24, waived: false };
+  const now = new Date("2026-12-09T08:00:00Z");
+  it("refunds everything with more than 24 hours' notice", () => {
+    expect(cancellationCharge({ ...base, now, slotStart: "2026-12-10T08:00:01Z" })).toEqual({
+      feeCents: 0,
+      refundCents: 195000,
+    });
+  });
+  it("keeps the trip fee inside 24 hours, and after the slot has started", () => {
+    expect(cancellationCharge({ ...base, now, slotStart: "2026-12-10T08:00:00Z" })).toEqual({
+      feeCents: 35000,
+      refundCents: 160000,
+    });
+    expect(cancellationCharge({ ...base, now, slotStart: "2026-12-09T07:00:00Z" }).feeCents).toBe(
+      35000,
+    );
+  });
+  it("charges nothing when no slot was booked yet, or when staff waive it", () => {
+    expect(cancellationCharge({ ...base, now, slotStart: null }).feeCents).toBe(0);
+    expect(
+      cancellationCharge({ ...base, now, slotStart: "2026-12-09T09:00:00Z", waived: true })
+        .feeCents,
+    ).toBe(0);
+  });
+  it("never keeps more than the job price", () => {
+    expect(
+      cancellationCharge({ ...base, priceCents: 15000, now, slotStart: "2026-12-09T09:00:00Z" }),
+    ).toEqual({ feeCents: 15000, refundCents: 0 });
+  });
+});
+
+describe("projectPayments", () => {
+  it("splits a quote into a deposit and a balance that add up to it", () => {
+    expect(projectPayments(4_850_000)).toEqual({
+      depositCents: 2_425_000,
+      balanceCents: 2_425_000,
+    });
+    const odd = projectPayments(1_234_567);
+    expect(odd.depositCents % 100).toBe(0);
+    expect(odd.depositCents + odd.balanceCents).toBe(1_234_567);
+  });
+  it("takes another deposit percentage", () => {
+    expect(projectPayments(1_000_000, 30)).toEqual({
+      depositCents: 300_000,
+      balanceCents: 700_000,
+    });
+  });
+  it("refuses an empty quote", () => {
+    expect(() => projectPayments(0)).toThrow();
   });
 });
