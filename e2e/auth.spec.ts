@@ -43,6 +43,9 @@ test.describe("signed in", () => {
     await page.getByLabel("Email").fill("staff@example.test");
     await page.getByLabel("Password").fill("wrong-password");
     await page.getByRole("button", { name: "Sign in" }).click();
-    await expect(page.getByRole("alert")).toHaveText("That email and password did not match.");
+    // Next.js adds its own empty role="alert" route announcer, so pick the alert by its text.
+    await expect(
+      page.getByRole("alert").filter({ hasText: "That email and password did not match." }),
+    ).toBeVisible();
   });
 });
