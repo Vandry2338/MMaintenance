@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { Hero } from "@/components/site/home/hero";
+import { Film } from "@/components/site/home/film";
 import { Promises } from "@/components/site/home/promises";
 import { Statement } from "@/components/site/home/statement";
-import { Story } from "@/components/site/home/story";
 import { PlanCards } from "@/components/site/plan-cards";
 import { home } from "@/content/site";
 
@@ -10,8 +9,7 @@ export default function HomePage() {
   const m = home.membershipTeaser;
   return (
     <>
-      <Hero />
-      <Story />
+      <Film />
       <Statement text={home.statement} />
       <Promises />
       <section

@@ -19,12 +19,15 @@ export function MediaImage({
   sizes,
   priority = false,
   className,
+  objectPosition,
 }: {
   file: string;
   alt: string;
   sizes: string;
   priority?: boolean;
   className?: string;
+  /** Keeps the subject in frame when a wide photo is cropped for a phone, e.g. "60% 50%". */
+  objectPosition?: string;
 }) {
   if (hasMedia(file)) {
     return (
@@ -35,6 +38,7 @@ export function MediaImage({
         sizes={sizes}
         priority={priority}
         className={cn("object-cover", className)}
+        style={objectPosition ? { objectPosition } : undefined}
       />
     );
   }
@@ -44,7 +48,9 @@ export function MediaImage({
       aria-label={alt}
       className={cn("media-placeholder absolute inset-0", className)}
     >
-      <span className="t-label absolute left-4 right-4 top-4 text-right opacity-50">Photo to come: {file}</span>
+      <span className="t-label absolute left-4 right-4 top-4 text-right opacity-50">
+        Photo to come: {file}
+      </span>
     </div>
   );
 }

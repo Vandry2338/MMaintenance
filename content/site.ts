@@ -27,20 +27,91 @@ export const site = {
 } as const;
 
 export const home = {
-  hero: {
-    label: "Home maintenance for Midstream",
-    headline: ["Your home,", "looked after."],
-    intro:
-      "Report a problem on WhatsApp. A contractor cleared for your estate comes to fix it, and you pay only when it is done.",
-    links: [
-      { href: "/services", label: "Book a service" },
-      { href: "/how-it-works", label: "See how it works" },
-    ],
-    image: {
-      file: "hero.png",
-      alt: "A plumber's hands tightening a valve under a geyser by the light of a work lamp",
+  /**
+   * The scroll film at the top of the home page (DESIGN.md section 1).
+   * Scene 0 is the hook: it must sell on its own, before anyone scrolls.
+   * Names, times and the example price in the overlays are illustrations, not claims.
+   */
+  film: {
+    hook: {
+      label: "Home maintenance · Midstream",
+      headline: "Never chase a contractor again.",
+      intro:
+        "One WhatsApp. A vetted, insured pro, cleared at your gate. You pay only when it's done.",
+      primary: { label: "WhatsApp a photo" },
+      secondary: { href: "/services", label: "Book a service" },
+      trust: ["Insured pros", "Gate-registered", "Pay on sign-off"],
+      image: {
+        file: "film-1-hook.png",
+        focus: "62% 50%",
+        alt: "A woman in her kitchen at dawn, phone in hand, looking at water spreading across the floor",
+      },
     },
-    video: { mp4: "hero-loop.mp4", webm: "hero-loop.webm" },
+    scenes: [
+      {
+        key: "message",
+        word: "One message.",
+        image: {
+          file: "film-2-message.png",
+          alt: "A hand photographing water dripping from a kitchen ceiling light into a glass bowl",
+        },
+      },
+      {
+        key: "cleared",
+        word: "Cleared.",
+        image: {
+          file: "step-2-arrive.png",
+          alt: "A technician lifting a toolbox from a bakkie in the driveway of a modern home",
+        },
+      },
+      {
+        key: "fixed",
+        word: "Fixed.",
+        image: {
+          file: "services/plumbing-geysers.png",
+          alt: "A plumber's hands replacing a valve on a geyser in a roof space",
+        },
+      },
+      {
+        key: "done",
+        word: "Done.",
+        image: {
+          file: "film-5-done.png",
+          focus: "45% 50%",
+          alt: "The same woman later that morning, dry kitchen, coffee in hand, smiling at her phone",
+        },
+      },
+    ],
+    chat: {
+      business: "Estate Home Care",
+      status: "Replies on WhatsApp",
+      photoAlt: "Photo of water dripping from a ceiling light",
+      me: "Water coming through the kitchen light 😩",
+      meTime: "06:12",
+      them: "On it. Thabo from Reliable Plumbing is insured and registered at your gate. He'll be there at 07:30.",
+      themTime: "06:14",
+    },
+    checks: {
+      title: "Before we send anyone",
+      items: [
+        "Public liability insurance checked",
+        "Trade registration on file",
+        "Registered at your estate gate",
+        "Arrives when booked",
+      ],
+    },
+    fixed: "Before and after photos go on your home record.",
+    job: {
+      ref: "Example job",
+      status: "Ready to sign off",
+      title: "Geyser valve replacement",
+      price: "R 1 450",
+      note: "Paid at booking. Released to the contractor only when you sign off.",
+      before: "Before",
+      after: "After",
+      action: "Sign off the work",
+      footer: "Guaranteed, and saved to your home record.",
+    },
   },
   story: {
     label: "01 / How it works",
@@ -80,9 +151,9 @@ export const home = {
       },
     ],
   },
-  statement: "Pay when it's done.",
+  statement: "Your home, looked after.",
   promises: {
-    label: "02 / Our promises",
+    label: "01 / Our promises",
     title: "What you can count on.",
     items: [
       {
@@ -113,7 +184,7 @@ export const home = {
     ],
   },
   membershipTeaser: {
-    label: "03 / Membership",
+    label: "02 / Membership",
     title: "Looked after all year.",
     body: "A yearly plan with a home check and no service fee on jobs.",
     link: { href: "/membership", label: "Compare plans" },

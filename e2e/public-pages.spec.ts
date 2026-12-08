@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const PAGES = [
-  { path: "/", heading: /Your home,\s*looked after\./ },
+  { path: "/", heading: "Never chase a contractor again." },
   { path: "/how-it-works", heading: "From a WhatsApp to a finished job." },
   { path: "/membership", heading: "Plans for every kind of home." },
   { path: "/contact", heading: "Talk to us." },
@@ -28,11 +28,13 @@ for (const p of PAGES) {
 }
 
 const HOME_SECTIONS = [
-  "Four steps, one person to call.",
-  "Report it on WhatsApp",
-  "A cleared contractor arrives",
-  "The work, recorded",
-  "Done, and guaranteed",
+  "Water coming through the kitchen light 😩",
+  "One message.",
+  "Cleared.",
+  "Fixed.",
+  "Done.",
+  "Public liability insurance checked",
+  "Sign off the work",
   "What you can count on.",
   "Gate-ready",
   "Your home record",
@@ -48,8 +50,8 @@ test.describe("with reduced motion", () => {
     page,
   }) => {
     await page.goto("/");
-    // No pinning: the story stays a plain list.
-    await expect(page.locator("[data-story]")).not.toHaveClass(/story--cinematic/);
+    // No pinning: the film stays a plain column of scenes.
+    await expect(page.locator("[data-film]")).not.toHaveClass(/film--cinematic/);
     for (const text of HOME_SECTIONS) {
       const el = page.getByText(text, { exact: true }).first();
       await el.scrollIntoViewIfNeeded();
@@ -84,12 +86,20 @@ test.describe("with JavaScript turned off", () => {
   }
 });
 
-test("with motion on, the story pins and the hero headline is visible", async ({
+test("with motion on, the film pins, shows the hook first and reaches the last scene", async ({
   page,
-  isMobile,
 }) => {
-  test.skip(isMobile, "checked on desktop");
   await page.goto("/");
-  await expect(page.locator("[data-story]")).toHaveClass(/story--cinematic/);
+  await expect(page.locator("[data-film]")).toHaveClass(/film--cinematic/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "WhatsApp a photo" })).toBeVisible();
+  await expect(page.getByText("Done.", { exact: true })).toBeHidden();
+  await expect(page.locator("[data-film-scene]")).toHaveCount(5);
+  // Scroll through the pinned film; the last scene and its card become visible.
+  for (let i = 0; i < 14; i++) {
+    await page.mouse.wheel(0, 500);
+    await page.waitForTimeout(150);
+  }
+  await expect(page.getByText("Done.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Sign off the work")).toBeVisible();
 });
