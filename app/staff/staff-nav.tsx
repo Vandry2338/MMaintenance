@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 const ITEMS = [
   { href: "/staff", label: "Jobs" },
   { href: "/staff/contractors", label: "Contractors" },
+  { href: "/staff/quotes", label: "Project quotes" },
   { href: "/staff/payouts", label: "Payments owed" },
   { href: "/staff/homes", label: "Homes" },
 ];

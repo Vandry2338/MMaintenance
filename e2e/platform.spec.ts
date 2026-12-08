@@ -183,3 +183,18 @@ test("the home record shows the job with its guarantee date", async ({ page }) =
   await page.goto(`/home/${r.rows[0].home_token}`);
   await expect(page.getByText(`Guaranteed until ${r.rows[0].g}`)).toBeVisible();
 });
+
+test("staff turn an accepted project quote into a deposit link and a balance link", async ({
+  page,
+}) => {
+  await signIn(page, "staff@example.test", "/staff/quotes");
+  await page.getByLabel("Project").fill("Kitchen alteration");
+  await page.getByLabel("Quote in rand").fill("48500");
+  await page.getByLabel("Resident's first name (for the message)").fill("Thandi");
+  await page.getByRole("button", { name: "Create payment links" }).click();
+  await expect(page.getByText(/Links for P-/)).toBeVisible();
+  const message = page.getByLabel("WhatsApp message, ready to send");
+  await expect(message).toHaveValue(/R\s?24\s?250/);
+  await expect(message).toHaveValue(/before the final day on site/);
+  await expect(message).toHaveValue(/test-store\.myshopify\.com\/invoices\/test-P-/);
+});
