@@ -1,22 +1,34 @@
 # Images and video
 
-Thirty assets were generated with Higgsfield on 8 December 2026 for the public website and the services pages. All homes shown are modern (white plaster, charcoal roofs, black frames, oak and light tiles), the style of Midstream today. No estate entrances or gates are shown. The images set the mood only: they are not real customers, contractors, jobs or homes, and must be replaced by real photographs as soon as a shoot is done. See `DESIGN.md` section 6.
+Thirty-three assets were generated with Higgsfield on 8 December 2026 for the public website and the services pages. All homes shown are modern (white plaster, charcoal roofs, black frames, oak and light tiles), the style of Midstream today. No estate entrances or gates are shown. The images set the mood only: they are not real customers, contractors, jobs or homes, and must be replaced by real photographs as soon as a shoot is done. See `DESIGN.md` section 6.
 
 ## Owner: put the files in the repository once
 
-The coding agent cannot reach Higgsfield. Download each file from your Higgsfield library (search by the job ID) and save it under `public/media/` with the exact file name below, then commit. Also upload each service image as the main product image of the matching product in Shopify. Task T04 checks that the launch files exist.
+The coding agent cannot reach Higgsfield. Download each file from your Higgsfield library (search by the job ID) and save it under `public/media/` with the exact file name below, then commit. Also upload each service image as the main product image of the matching product in Shopify. 
 
-### Launch set (home page and story)
+### Home page scroll film
 
 | File name | Used for | Higgsfield job ID | Alt text |
 | --- | --- | --- | --- |
-| `hero.png` | Home page hero, and poster for the hero video | efd7be5c-1e3d-4c62-bbda-45c8d4fc1df6 | A plumber's hands tightening a valve under a geyser by the light of a work lamp |
-| `hero-loop.mp4` | Silent looping hero video | 67556d45-fea2-4bef-96fa-f80e645f2e65 | Decorative; hidden from screen readers |
-| `step-1-report.png` | How it works, step 1: report it on WhatsApp | b8e0f7cd-92ff-467e-b3c6-bc8e9c0f4248 | Someone photographing a dripping kitchen tap with a phone |
-| `step-2-arrive.png` | How it works, step 2: a cleared contractor arrives | 72f0c470-aec8-4c59-a24f-8e4ea2dc1b27 | A technician lifting a toolbox from a bakkie in the driveway of a modern home |
-| `step-3-work.png` | How it works, step 3: the work | 9fbf9bf5-e246-4d6f-9936-94718ae90371 | A technician testing a sliding-gate motor with a multimeter |
-| `step-4-done.png` | How it works, step 4: done and guaranteed | 4e4a14ee-a3d8-44a3-bc0c-5f7af92a1c3c | A tidy kitchen with a new tap in late afternoon sun |
-| `home-exterior.png` | Membership and home record sections | dff4133f-10e8-4113-a2e2-e35ebe92d26f | A double-storey modern farmhouse home with a charcoal roof and stone feature at sunset |
+| `film-1-hook.png` | Film scene 0, the hook: first screen, before any scroll | 061e2a70-afbc-47f0-a449-fa8ecd3e8917 | A woman in her kitchen at dawn, phone in hand, looking at water spreading across the floor |
+| `film-2-message.png` | Film scene 1, "One message." (also the photo in the chat bubble and the "before" photo) | e8c04031-b4e4-4556-8451-a2e120542e1e | A hand photographing water dripping from a kitchen ceiling light into a glass bowl |
+| `step-2-arrive.png` | Film scene 2, "Cleared." | 72f0c470-aec8-4c59-a24f-8e4ea2dc1b27 | A technician lifting a toolbox from a bakkie in the driveway of a modern home |
+| `services/plumbing-geysers.png` | Film scene 3, "Fixed." (also the "after" photo) | 2dbd0868-a5a0-4173-bc5e-f46ba7baadf9 | A plumber's hands replacing a valve on a geyser in a roof space |
+| `film-5-done.png` | Film scene 4, "Done." | 491ffd17-4958-4cbc-b444-e29bc9ce093f | The same woman later that morning, dry kitchen, coffee in hand, smiling at her phone |
+
+**Video, later.** Each scene can play a short silent clip over its still: save it as `public/media/film/<key>.mp4` (and optionally `.webm`), where `<key>` is `hook`, `message`, `cleared`, `fixed` or `done`. Keep each under 1.5 MB, no sound, 4 to 6 seconds, 1280 px wide. The still stays as the poster and for slow connections.
+
+### How it works page
+
+| File name | Used for | Higgsfield job ID | Alt text |
+| --- | --- | --- | --- |
+| `step-1-report.png` | Step 1 | b8e0f7cd-92ff-467e-b3c6-bc8e9c0f4248 | Someone photographing a dripping kitchen tap with a phone |
+| `step-2-arrive.png` | Step 2 | 72f0c470-aec8-4c59-a24f-8e4ea2dc1b27 | A technician lifting a toolbox from a bakkie in the driveway of a modern home |
+| `step-3-work.png` | Step 3 | 9fbf9bf5-e246-4d6f-9936-94718ae90371 | A technician testing a sliding-gate motor with a multimeter |
+| `step-4-done.png` | Step 4 | 4e4a14ee-a3d8-44a3-bc0c-5f7af92a1c3c | A tidy kitchen with a new tap in late afternoon sun |
+| `home-exterior.png` | Fallback photo for a service with no photo | dff4133f-10e8-4113-a2e2-e35ebe92d26f | A double-storey modern farmhouse home with a charcoal roof and stone feature at sunset |
+
+`hero.png` (efd7be5c) and `hero-loop.mp4` (67556d45) are no longer used on the home page.
 
 ### Services and products (`public/media/services/`)
 
@@ -60,3 +72,49 @@ One image per service line or product group. Products that share an image are li
 ## Not used
 
 Rejected drafts (less realistic, off-style, or showing estate entrances): b30d6c27, 9080ae73, 0a61a48a, fd5738a9, 9c929271, f348109a, 529f46be, 015df64a, video 96d9af1b, 47cd6576, 7da26779, a0ec6acd, 8dde402e.
+
+## New service photos (9 December 2026)
+
+Generated with Higgsfield (GPT Image 2.6, medium quality, 3:2) for the products added from the
+Midstream market research. The coding agent cannot reach Higgsfield's image host, so download
+each one from your Higgsfield library (search by job ID), save it under `public/media/` with the
+exact file name below and commit. The site switches to the new photo automatically: until the
+file is there, each product keeps the stand-in photo named in `content/catalogue.ts`
+(`photo` is the new file, `image` the stand-in).
+
+| File name | Used for | Higgsfield job ID | Alt text |
+| --- | --- | --- | --- |
+| `services/tv-backlight.png` | Cinema Glow, Cinema Glow Pro | 241b4596-3002-4523-8b42-90b00503db35 | A living room at dusk with a soft amber glow behind a wall-mounted TV |
+| `services/bin-clean.png` | Bin deep clean, both bin plans | 5ec910ae-d90d-4953-a1b1-5f77a6b95be6 | A worker pressure-washing a wheelie bin at the kerb of an estate home |
+| `services/braai.png` | Braai revive, Braai restore | 1458cbf8-6373-45d4-9ef7-9ce4d98248d2 | A built-in brick braai being painted with black heat-resistant paint |
+| `services/garage-door.png` | Garage door tune-up, rollers, springs, garage door plan | be60af2b-4494-4112-8d89-5001330cd764 | A technician lubricating the track of a sectional garage door |
+| `services/garden-lights.png` | Garden Glow | 7d8aba0f-e54e-451a-96ac-1d8c2b55b31f | Warm path lights along a garden path at dusk |
+| `services/family-calendar.png` | Family command centre | d5e47a43-82b9-4154-93b1-d8cf9fdcb25d | A mother and daughter pointing at a family calendar screen in the kitchen |
+
+The two how-it-works photos above (`step-1-report.png`, `step-4-done.png`) are wired the same
+way: they replace the film stand-ins as soon as the files are added.
+
+### Still to make (about 1 credit each)
+
+Same style as the rest: a modern Midstream home, white plaster, charcoal roof, black window frames,
+natural light, no text or logos. Add the file, then set `photo` on the products listed.
+
+| File name | For | What it shows |
+| --- | --- | --- |
+| `services/kitchen-strip-lights.png` | Under-cabinet and cove lighting | Warm LED strips glowing under kitchen cabinets in the evening |
+| `services/led-downlights.png` | Six old lights swapped for LED | An electrician fitting a slim LED downlight in a ceiling |
+| `services/security-light.png` | Motion security light | A motion light above a garage door at night |
+| `services/water-filter.png` | Both water filters, filter plan | A plumber fitting a three-stage filter on the main water line |
+| `services/smart-geyser.png` | Smart geyser controller | A smart controller beside a geyser, with a phone showing a schedule |
+| `services/roof-wash.png` | Roof wash | A cleaner washing a tiled roof with a soft-wash pole |
+| `services/kids-room.png` | Growing-up room refresh, Homework Corner | A bright child's room with a desk lamp, shelving and blinds |
+
+## Home page scroll film (9 December 2026)
+
+The home hero scrubs an image sequence as you scroll (Cinematic Scroll kit, `components/cinematic-hero`).
+`public/hero/frames/` (164 WebP frames, 8.6 MB, loaded a few at a time) and `public/hero/poster.webp`
+are built by `python3 scripts/hero-frames/build.py` from the film stills above and the geyser clip
+`public/media/film/fixed.mp4` (Higgsfield video 67556d45-fea2-4bef-96fa-f80e645f2e65; a second take
+is kept as `fixed-alt.mp4`). Re-run the script after replacing any still or clip; it also rewrites
+`public/hero/manifest.json`, whose scene spans set the headline timings in `content/site.ts`
+(`heroFilm`). Clips made later for the other scenes can replace their stills in the script.

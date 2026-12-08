@@ -1,0 +1,43 @@
+{
+  "id": 5650000123456,
+  "admin_graphql_api_id": "gid://shopify/Order/5650000123456",
+  "name": "#1001",
+  "email": "resident1@example.test",
+  "phone": null,
+  "note_attributes": [{ "name": "estate", "value": "Midlands" }],
+  "customer": {
+    "id": 7710000123456,
+    "admin_graphql_api_id": "gid://shopify/Customer/7710000123456",
+    "first_name": "Test",
+    "last_name": "Resident",
+    "email": "resident1@example.test",
+    "phone": "+27 82 000 3001"
+  },
+  "shipping_address": {
+    "address1": "14 Test Avenue",
+    "address2": null,
+    "city": "Midstream",
+    "phone": null,
+    "first_name": "Test",
+    "last_name": "Resident"
+  },
+  "billing_address": null,
+  "line_items": [
+    {
+      "id": 466157049,
+      "product_id": 9000000001,
+      "title": "Geyser valve replacement",
+      "quantity": 1,
+      "price_set": { "shop_money": { "amount": "1450.00", "currency_code": "ZAR" } },
+      "total_discount_set": { "shop_money": { "amount": "0.00", "currency_code": "ZAR" } }
+    },
+    {
+      "id": 518995019,
+      "product_id": 9000000002,
+      "title": "Plug point repair",
+      "quantity": 1,
+      "price_set": { "shop_money": { "amount": "850.00", "currency_code": "ZAR" } },
+      "total_discount_set": { "shop_money": { "amount": "50.00", "currency_code": "ZAR" } }
+    }
+  ]
+}

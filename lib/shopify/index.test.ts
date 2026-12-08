@@ -15,11 +15,14 @@ describe("lib/shopify with fixtures", () => {
     vi.stubGlobal("fetch", fetchSpy);
     const { listServices } = await import("./index");
     const services = await listServices();
-    expect(services.map((s) => s.handle)).toEqual([
+    const handles = services.map((s) => s.handle);
+    expect(handles.slice(0, 3)).toEqual([
       "geyser-valve-replacement",
       "plug-point-repair",
       "gate-motor-service",
     ]);
+    expect(handles).not.toContain("home-care-membership");
+    expect(handles).not.toContain("homeowner-workshop");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 

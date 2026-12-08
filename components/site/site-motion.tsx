@@ -40,13 +40,7 @@ export function SiteMotion() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const cleanups = [
-          setupHero(),
-          setupStory(),
-          setupStatement(),
-          setupBento(),
-          setupReveals(),
-        ];
+        const cleanups = [setupStatement(), setupBento(), setupReveals()];
         return () => cleanups.forEach((fn) => fn?.());
       });
       mm.add(`${MOTION_OK} and (min-width: 768px)`, () => setupStack());
@@ -61,54 +55,6 @@ export function SiteMotion() {
 }
 
 type Cleanup = (() => void) | undefined;
-
-function setupHero(): Cleanup {
-  const hero = document.querySelector<HTMLElement>("[data-hero]");
-  if (!hero) return;
-  const lines = hero.querySelectorAll("[data-mask-line] > span");
-  gsap.from(lines, { yPercent: 100, duration: 0.9, ease: EASE_OUT, stagger: 0.08 });
-  gsap
-    .timeline({
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
-    })
-    .to("[data-hero-media]", { scale: 0.92, borderRadius: 24, ease: "none" }, 0)
-    .to("[data-hero-shade]", { opacity: 0.3, ease: "none" }, 0)
-    .to("[data-hero-copy]", { y: -60, opacity: 0, ease: "none" }, 0);
-  return undefined;
-}
-
-function setupStory(): Cleanup {
-  const story = document.querySelector<HTMLElement>("[data-story]");
-  if (!story) return;
-  const stage = story.querySelector<HTMLElement>("[data-story-stage]");
-  const steps = gsap.utils.toArray<HTMLElement>("[data-story-step]", story);
-  const rail = story.querySelector<HTMLElement>("[data-story-rail]");
-  if (!stage || steps.length === 0) return;
-
-  story.classList.add("story--cinematic");
-  gsap.set(steps.slice(1), { autoAlpha: 0 });
-  gsap.set(gsap.utils.toArray("[data-story-img]", story), { scale: 1.08 });
-  if (rail) gsap.set(rail, { scaleY: 1 / steps.length, transformOrigin: "top" });
-
-  const tl = gsap.timeline({
-    scrollTrigger: { trigger: stage, start: "top top", end: "+=300%", pin: true, scrub: 0.6 },
-  });
-  steps.forEach((step, i) => {
-    const img = step.querySelector("[data-story-img]");
-    if (img) tl.to(img, { scale: 1, duration: 1, ease: "none" }, i);
-    const prev = steps[i - 1];
-    if (prev) {
-      tl.to(prev, { autoAlpha: 0, duration: 0.25 }, i - 0.15).to(
-        step,
-        { autoAlpha: 1, duration: 0.25 },
-        i - 0.15,
-      );
-      if (rail)
-        tl.to(rail, { scaleY: (i + 1) / steps.length, duration: 0.25, ease: "none" }, i - 0.15);
-    }
-  });
-  return () => story.classList.remove("story--cinematic");
-}
 
 function setupStatement(): Cleanup {
   document.querySelectorAll<HTMLElement>("[data-statement]").forEach((el) => {

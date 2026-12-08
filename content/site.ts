@@ -15,8 +15,11 @@ export const site = {
     hours: null as string | null,
   },
   nav: [
+    { href: "/services", label: "Services" },
     { href: "/how-it-works", label: "How it works" },
     { href: "/membership", label: "Membership" },
+    { href: "/families", label: "Families" },
+    { href: "/contractors", label: "Contractors" },
     { href: "/contact", label: "Contact" },
   ],
   actions: {
@@ -27,20 +30,91 @@ export const site = {
 } as const;
 
 export const home = {
-  hero: {
-    label: "Home maintenance for Midstream",
-    headline: ["Your home,", "looked after."],
-    intro:
-      "Report a problem on WhatsApp. A contractor cleared for your estate comes to fix it, and you pay only when it is done.",
-    links: [
-      { href: "/services", label: "Book a service" },
-      { href: "/how-it-works", label: "See how it works" },
-    ],
-    image: {
-      file: "hero.png",
-      alt: "A plumber's hands tightening a valve under a geyser by the light of a work lamp",
+  /**
+   * The scroll film at the top of the home page (DESIGN.md section 1).
+   * Scene 0 is the hook: it must sell on its own, before anyone scrolls.
+   * Names, times and the example price in the overlays are illustrations, not claims.
+   */
+  film: {
+    hook: {
+      label: "Home maintenance · Midstream",
+      headline: "Never chase a contractor again.",
+      intro:
+        "One WhatsApp. A vetted, insured pro, cleared at your gate. Paid up front, held until you sign off.",
+      primary: { label: "WhatsApp a photo" },
+      secondary: { href: "/services", label: "Book a service" },
+      trust: ["Insured pros", "Gate-registered", "Held until sign-off"],
+      image: {
+        file: "film-1-hook.png",
+        focus: "62% 50%",
+        alt: "A woman in her kitchen at dawn, phone in hand, looking at water spreading across the floor",
+      },
     },
-    video: { mp4: "hero-loop.mp4", webm: "hero-loop.webm" },
+    scenes: [
+      {
+        key: "message",
+        word: "One message.",
+        image: {
+          file: "film-2-message.png",
+          alt: "A hand photographing water dripping from a kitchen ceiling light into a glass bowl",
+        },
+      },
+      {
+        key: "cleared",
+        word: "Cleared.",
+        image: {
+          file: "step-2-arrive.png",
+          alt: "A technician lifting a toolbox from a bakkie in the driveway of a modern home",
+        },
+      },
+      {
+        key: "fixed",
+        word: "Fixed.",
+        image: {
+          file: "services/plumbing-geysers.png",
+          alt: "A plumber's hands replacing a valve on a geyser in a roof space",
+        },
+      },
+      {
+        key: "done",
+        word: "Done.",
+        image: {
+          file: "film-5-done.png",
+          focus: "45% 50%",
+          alt: "The same woman later that morning, dry kitchen, coffee in hand, smiling at her phone",
+        },
+      },
+    ],
+    chat: {
+      business: "Estate Home Care",
+      status: "Replies on WhatsApp",
+      photoAlt: "Photo of water dripping from a ceiling light",
+      me: "Water coming through the kitchen light 😩",
+      meTime: "06:12",
+      them: "On it. Your plumber is insured and registered at your gate, and will be there at 07:30.",
+      themTime: "06:14",
+    },
+    checks: {
+      title: "Before we send anyone",
+      items: [
+        "Public liability insurance checked",
+        "Trade registration on file",
+        "Registered at your estate gate",
+        "Arrives when booked",
+      ],
+    },
+    fixed: "Before and after photos go on your home record.",
+    job: {
+      ref: "Example job",
+      status: "Ready to sign off",
+      title: "Geyser valve replaced",
+      price: "R 1 450",
+      note: "Paid at booking. Released to the contractor only when you sign off.",
+      before: "Before",
+      after: "After",
+      action: "Sign off the work",
+      footer: "Guaranteed, and saved to your home record.",
+    },
   },
   story: {
     label: "01 / How it works",
@@ -51,6 +125,7 @@ export const home = {
         body: "Send a photo and a line about the problem. That is all we need to start.",
         image: {
           file: "step-1-report.png",
+          fallback: "film-2-message.png",
           alt: "Someone photographing a dripping kitchen tap with a phone",
         },
       },
@@ -75,14 +150,15 @@ export const home = {
         body: "You sign off when you are happy. Only then is the contractor paid, and the work is guaranteed.",
         image: {
           file: "step-4-done.png",
+          fallback: "film-5-done.png",
           alt: "A tidy kitchen with a new tap in late afternoon sun",
         },
       },
     ],
   },
-  statement: "Pay when it's done.",
+  statement: "Your home, looked after.",
   promises: {
-    label: "02 / Our promises",
+    label: "01 / Our promises",
     title: "What you can count on.",
     items: [
       {
@@ -113,9 +189,9 @@ export const home = {
     ],
   },
   membershipTeaser: {
-    label: "03 / Membership",
+    label: "02 / Membership",
     title: "Looked after all year.",
-    body: "A yearly plan with a home check and no service fee on jobs.",
+    body: "A yearly plan with a home check and no booking fee on jobs.",
     link: { href: "/membership", label: "Compare plans" },
   },
 } as const;
@@ -123,23 +199,26 @@ export const home = {
 export const membership = {
   label: "Membership",
   title: "Plans for every kind of home.",
-  intro: "Paid once a year. Prices are being finalised.",
+  intro:
+    "Paid once a year, two months free compared with monthly. Every plan includes your home record and no booking fee on jobs.",
   plans: [
     {
       name: "Home Care",
       for: "Most households, and anyone who wants one accountable person for the house.",
-      price: null as string | null,
+      price: "R 1 990 a year" as string | null,
+      handle: "home-care-membership",
       features: [
         "A yearly home check",
         "Your home record",
-        "No service fee on jobs",
+        "No booking fee on jobs",
         "Priority booking",
       ],
     },
     {
       name: "Family",
       for: "Homes with young children.",
-      price: null as string | null,
+      price: "R 3 490 a year" as string | null,
+      handle: "family-membership",
       features: [
         "Everything in Home Care",
         "A yearly child-safe home check",
@@ -150,7 +229,8 @@ export const membership = {
     {
       name: "Premium",
       for: "Owners who travel, and larger homes with solar, a pool and air conditioning.",
-      price: null as string | null,
+      price: "R 5 990 a year" as string | null,
+      handle: "premium-membership",
       features: [
         "Everything in Family",
         "Two home checks a year",
@@ -195,6 +275,39 @@ export const contact = {
 
 export const footer = {
   note: "Home maintenance for estate residents.",
+  disclaimer:
+    "Photos show typical work and may differ from your job. Prices are in rand and confirmed at checkout. Information on this site is general guidance, not professional, legal or safety advice. Contractors are independent businesses that hold public liability insurance. Our terms limit our liability as far as the law allows.",
+  columns: [
+    {
+      title: "Residents",
+      links: [
+        { href: "/services", label: "All services" },
+        { href: "/membership", label: "Membership" },
+        { href: "/families", label: "Families and kids" },
+        { href: "/workshops", label: "Workshops" },
+        { href: "/my-home", label: "My home record" },
+        { href: "/terms", label: "Terms" },
+        { href: "/privacy", label: "Privacy" },
+      ],
+    },
+    {
+      title: "Partners",
+      links: [
+        { href: "/contractors", label: "Join as a contractor" },
+        { href: "/contractors/agreement", label: "Contractor agreement" },
+        { href: "/estates", label: "For estates and HOAs" },
+        { href: "/how-it-works", label: "How it works" },
+        { href: "/contact", label: "Contact" },
+      ],
+    },
+    {
+      title: "Sign in",
+      links: [
+        { href: "/sign-in?next=/contractor", label: "Contractor app" },
+        { href: "/sign-in?next=/staff", label: "Staff console" },
+      ],
+    },
+  ],
   links: [
     { href: "/how-it-works", label: "How it works" },
     { href: "/membership", label: "Membership" },
@@ -205,13 +318,64 @@ export const footer = {
 
 export const services = {
   label: "Services",
-  title: "Fixed-price services.",
-  intro: "Pick a service, pay on a secure checkout, and a cleared contractor is booked for you.",
+  title: "Everything your home needs.",
+  intro:
+    "Fixed prices you see before you book. Pay on a secure checkout and a cleared, insured contractor is booked for you. Bigger jobs are quoted in writing.",
   empty: "No services are listed yet. Please WhatsApp us and we will help.",
   unavailable: "Services cannot be loaded right now. Please try again shortly.",
   book: "Book this service",
+  bookingFeeNote: "Plus a R 99 booking fee. Members pay no booking fee.",
+  quote: "Ask for a quote",
+  join: "Join this plan",
   notForSale: "Not available to book right now",
   included: "What is included",
   afterBooking: "After you pay, you get a private link to add photos and a preferred time.",
   back: "All services",
 } as const;
+
+/**
+ * Home page hero: the scroll film (Cinematic Scroll kit). Frames are built by
+ * scripts/hero-frames/build.py from the film stills and the geyser clip; the beat timings follow
+ * the scene spans in public/hero/manifest.json (hook, message, cleared, fixed, done).
+ */
+export const heroFilm = {
+  title: "Never chase a contractor again.",
+  description:
+    "One WhatsApp. A vetted, insured pro, cleared at your gate. Fixed prices, paid up front and held until you sign off the work.",
+  primary: "WhatsApp a photo",
+  secondary: "Book a service",
+  ticks: ["Insured pros", "Gate-registered", "Held until sign-off"],
+  beats: [
+    {
+      title: "06:12. Water through the kitchen light.",
+      description: "It never happens at a good time.",
+      in: [0, 0],
+      out: [0.11, 0.15],
+    },
+    {
+      title: "One message.",
+      description: "A photo on WhatsApp is all we need to start.",
+      in: [0.17, 0.21],
+      out: [0.3, 0.34],
+    },
+    {
+      title: "Cleared at your gate.",
+      description: "An insured, vetted pro, already registered with your estate.",
+      in: [0.35, 0.39],
+      out: [0.48, 0.52],
+    },
+    {
+      title: "Fixed, at a fixed price.",
+      description: "Before and after photos go on your home's record.",
+      in: [0.54, 0.58],
+      out: [0.77, 0.81],
+    },
+    {
+      title: "Never chase a contractor again.",
+      description:
+        "Paid up front, held until you sign off, and guaranteed. One number for everything your home needs.",
+      in: [0.84, 0.9],
+    },
+  ],
+} as const;
+

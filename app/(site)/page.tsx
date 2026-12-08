@@ -1,42 +1,53 @@
-import Link from "next/link";
-import { Hero } from "@/components/site/home/hero";
-import { Promises } from "@/components/site/home/promises";
-import { Statement } from "@/components/site/home/statement";
-import { Story } from "@/components/site/home/story";
-import { PlanCards } from "@/components/site/plan-cards";
-import { home } from "@/content/site";
+import { CinematicHero, type HeroBeat } from "@/components/cinematic-hero/CinematicHero";
+import type { HeroMedia } from "@/components/cinematic-hero/hero-scroll";
+import { Faq } from "@/components/iw/faq";
+import { FinalCta } from "@/components/iw/final-cta";
+import { Formats } from "@/components/iw/formats";
+import { Pricing } from "@/components/iw/pricing";
+import { Proof } from "@/components/iw/proof";
+import { Repairs } from "@/components/iw/repairs";
+import { Testimonials } from "@/components/iw/testimonials";
+import { Variations } from "@/components/iw/variations";
+import { whatsappHref } from "@/components/site/whatsapp";
+import { heroFilm } from "@/content/site";
+import manifest from "@/public/hero/manifest.json";
 
+// Module scope keeps these stable, so the scroll controller is not rebuilt on every render.
+const media: HeroMedia = {
+  type: "frames",
+  urls: Array.from({ length: manifest.count }, (_, i) => `/hero/frames/frame-${String(i).padStart(4, "0")}.webp`),
+  cacheSize: 14,
+  concurrency: 3,
+};
+const beats: readonly HeroBeat[] = heroFilm.beats;
+
+/** Home page: the scroll-film hero, then the Imageworks sections with our content. */
 export default function HomePage() {
-  const m = home.membershipTeaser;
+  const wa = whatsappHref();
   return (
     <>
-      <Hero />
-      <Story />
-      <Statement text={home.statement} />
-      <Promises />
-      <section
-        aria-labelledby="membership-title"
-        className="bg-surface-warm px-6 py-[72px] md:py-[120px]"
-      >
-        <div className="mx-auto max-w-6xl">
-          <p className="t-label text-ink-muted">{m.label}</p>
-          <h2 id="membership-title" className="t-h2 mt-3">
-            {m.title}
-          </h2>
-          <p data-reveal className="measure mt-4 text-ink-muted">
-            {m.body}
-          </p>
-          <div className="mt-10">
-            <PlanCards compact />
-          </div>
-          <Link
-            href={m.link.href}
-            className="mt-8 inline-block font-medium text-accent underline-offset-4 hover:underline"
-          >
-            {m.link.label}
-          </Link>
-        </div>
-      </section>
+      <CinematicHero
+        title={heroFilm.title}
+        description={heroFilm.description}
+        poster="/hero/poster.webp"
+        media={media}
+        beats={beats}
+        primary={{ label: heroFilm.primary, href: wa ?? "/contact" }}
+        secondary={{ label: heroFilm.secondary, href: "/services" }}
+        ticks={heroFilm.ticks}
+        skipTo="after-hero"
+        focalPoint={{ x: 0.58, y: 0.5 }}
+      />
+      <div id="after-hero" tabIndex={-1} className="scroll-mt-24 outline-none">
+        <Variations />
+      </div>
+      <Proof />
+      <Repairs />
+      <Formats />
+      <Pricing />
+      <Testimonials />
+      <Faq />
+      <FinalCta whatsapp={wa} />
     </>
   );
 }

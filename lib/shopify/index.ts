@@ -1,4 +1,5 @@
 import "server-only";
+import { fixturesEnabled, storeDomain } from "./config";
 import fixture from "./fixtures/products.json";
 import { toServiceCard, type ServiceCard } from "./map";
 import { ProductResponseSchema, ProductsResponseSchema, type StorefrontProduct } from "./schema";
@@ -8,21 +9,6 @@ import { ProductResponseSchema, ProductsResponseSchema, type StorefrontProduct }
  * set SHOPIFY_USE_FIXTURES=1; it is refused whenever a real store domain is configured.
  */
 const API_VERSION = "2025-01";
-const DUMMY_DOMAINS = new Set(["", "test-store.myshopify.com"]);
-
-function storeDomain(): string {
-  return process.env.SHOPIFY_STORE_DOMAIN ?? "";
-}
-
-function fixturesEnabled(): boolean {
-  if (process.env.SHOPIFY_USE_FIXTURES !== "1") return false;
-  if (!DUMMY_DOMAINS.has(storeDomain())) {
-    throw new Error(
-      "SHOPIFY_USE_FIXTURES is set but a real store domain is configured. Remove one of them.",
-    );
-  }
-  return true;
-}
 
 const PRODUCT_FIELDS = `
   id handle title description productType tags
@@ -82,4 +68,29 @@ export async function getService(handle: string): Promise<ServiceCard | null> {
       ).product;
   if (!product || !isService(product)) return null;
   return toServiceCard(product, storeDomain() || "test-store.myshopify.com");
+}
+
+export type CheckoutLink = { checkoutUrl: string | null; priceCents: number };
+
+/**
+ * Checkout links for every product we sell (services, memberships and seats), by handle.
+ * The website's wording and photos come from content/catalogue.ts; Shopify supplies the
+ * live price and the checkout. A product missing from Shopify simply has no Book button.
+ */
+export async function listCheckoutLinks(): Promise<Map<string, CheckoutLink>> {
+  const products = fixturesEnabled()
+    ? fixtureProducts()
+    : ProductsResponseSchema.parse(
+        await storefront(
+          `query Sellable { products(first: 250, query: "tag:service OR tag:membership OR tag:event OR tag:fee") { nodes { ${PRODUCT_FIELDS} } } }`,
+          {},
+        ),
+      ).products.nodes;
+  const domain = storeDomain() || "test-store.myshopify.com";
+  return new Map(
+    products.map((p) => {
+      const card = toServiceCard(p, domain);
+      return [p.handle, { checkoutUrl: card.checkoutUrl, priceCents: card.priceCents }];
+    }),
+  );
 }

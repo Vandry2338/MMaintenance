@@ -5,28 +5,53 @@
  * (bg-surface, text-ink, rounded-md, shadow-lg ...) and never raw values.
  */
 
+/*
+ * "Amber": Apple-style neutrals (#f5f5f7, #1d1d1f, black stages) with a gold-to-burnt-amber
+ * gradient (owner's direction, 8 Dec 2026: "Apple-like", "IBM", "better colours", and the
+ * dark amber look of the SiteScape reference). Layout and motion follow React Bits Imageworks.
+ */
 :root {
-  --bg: #f5f5f4;
+  --bg: #f5f5f7;
   --surface: #ffffff;
-  --surface-warm: #f0eee8;
-  --ink: #1a1c1e;
-  --ink-muted: #66686d;
-  --night: #111315;
-  --night-ink: #f5f5f4;
-  --line: rgba(26, 28, 30, 0.13);
-  --accent: #0f6e5a;
+  --surface-warm: #ebebef;
+  --ink: #1d1d1f;
+  --ink-muted: #5e5e63;
+  --night: #000000;
+  --night-ink: #f5f5f7;
+  --line: rgba(29, 29, 31, 0.1);
+  --accent: #a85400;
   --accent-ink: #ffffff;
-  --good: #1b7a48;
-  --warn: #b45309;
-  --bad: #b3261e;
+  --good: #1e7a3c;
+  --warn: #a85400;
+  --bad: #c0281d;
+
+  /* Gold to burnt-amber gradient family. Used on the primary call to action, the accent word in
+     a headline and one glow per stage; never as a page background. */
+  --ember-1: #ffd27a;
+  --ember-2: #f7a531;
+  --ember-3: #e07818;
+  --ember-4: #a8450c;
+  --ember: linear-gradient(135deg, var(--ember-1) 0%, var(--ember-2) 45%, var(--ember-3) 100%);
+  --ember-text: linear-gradient(100deg, #d9730f 0%, #b85a0a 55%, #8a3c06 100%);
+  --ember-glow: radial-gradient(45% 50% at 50% 50%, rgba(247, 165, 49, 0.3) 0%, rgba(224, 120, 24, 0.1) 45%, transparent 72%);
+  --cta-ink: #1d1d1f;
+  --dot: rgba(29, 29, 31, 0.14);
+  --shadow-cta: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 14px 34px -14px rgba(224, 120, 24, 0.55);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.2);
+  --shadow-float: 0 12px 36px -14px rgba(0, 0, 0, 0.4);
+  --shadow-panel: 0 24px 70px -24px rgba(0, 0, 0, 0.55);
+  --shadow-lift: 0 24px 48px -12px rgba(0, 0, 0, 0.4);
+  --shadow-tile: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
+  --shadow-deep: 0 28px 60px -32px rgba(0, 0, 0, 0.26);
+  --shadow-hair: 0 1px 2px rgba(0, 0, 0, 0.08);
 
   --r-sm: 8px;
-  --r-md: 16px;
-  --r-lg: 24px;
+  --r-md: 12px;
+  --r-lg: 16px;
   --r-pill: 999px;
 
-  --shadow-sm: 0 12px 32px -24px rgba(26, 28, 30, 0.12);
-  --shadow-lg: 0 24px 60px -36px rgba(26, 28, 30, 0.18);
+  --shadow-sm: 0 12px 32px -24px rgba(0, 0, 0, 0.14);
+  --shadow-lg: 0 24px 60px -36px rgba(0, 0, 0, 0.22);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -35,32 +60,63 @@
   --dur-reveal: 600ms;
   --dur-hero: 800ms;
 
-  /* Liquid glass (DESIGN.md section 4). Dark glass is 0.62, not 0.5: at 0.5 white text over a
-     white background measures 3.5:1, below AA. 0.62 gives 5.2:1 in the worst case. */
-  --glass-light-bg: rgba(255, 255, 255, 0.55);
+  --glass-light-bg: rgba(255, 255, 255, 0.6);
   --glass-light-border: rgba(255, 255, 255, 0.6);
-  --glass-dark-bg: rgba(17, 19, 21, 0.62);
+  --glass-dark-bg: rgba(0, 0, 0, 0.62);
   --glass-dark-border: rgba(255, 255, 255, 0.1);
-  --glass-blur: blur(24px) saturate(180%);
+  --glass-blur: blur(24px) saturate(160%);
+
+  /* Names the React Bits components use, mapped onto the tokens above. */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --muted: var(--surface-warm);
+  --muted-foreground: var(--ink-muted);
+  --border: var(--line);
+  --ring: var(--accent);
 }
 
 /* App screens follow the device setting. The public website's dark sections are fixed. */
 @media (prefers-color-scheme: dark) {
   [data-app] {
-    --bg: #111315;
-    --surface: #1a1c1e;
-    --surface-warm: #202326;
-    --ink: #f5f5f4;
-    --ink-muted: #a3a5aa;
-    --line: rgba(245, 245, 244, 0.14);
-    --accent: #3fb79a;
-    --accent-ink: #0b0d0e;
-    --good: #4cc38a;
+    --bg: #000000;
+    --surface: #161618;
+    --surface-warm: #1f1f22;
+    --ink: #f5f5f7;
+    --ink-muted: #a1a1a6;
+    --line: rgba(245, 245, 247, 0.14);
+    --accent: #f7a531;
+    --accent-ink: #1d1d1f;
+    --good: #5cc48a;
     --warn: #f0a04b;
     --bad: #f2867f;
     --shadow-sm: 0 12px 32px -24px rgba(0, 0, 0, 0.6);
     --shadow-lg: 0 24px 60px -36px rgba(0, 0, 0, 0.7);
   }
+}
+
+/*
+ * Black stage, Apple style: a section with this class turns its own tokens dark, so the
+ * template components inside it need no colour changes.
+ */
+.stage-dark {
+  --bg: #000000;
+  --surface: #161618;
+  --surface-warm: #1c1c1e;
+  --ink: #f5f5f7;
+  --ink-muted: #a1a1a6;
+  --line: rgba(245, 245, 247, 0.14);
+  --accent: #f7a531;
+  --accent-ink: #1d1d1f;
+  --dot: rgba(245, 245, 247, 0.16);
+  --ember-text: linear-gradient(100deg, var(--ember-1) 0%, var(--ember-2) 50%, var(--ember-3) 100%);
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --muted: var(--surface-warm);
+  --muted-foreground: var(--ink-muted);
+  --border: var(--line);
+  --ring: var(--accent);
+  background: var(--bg);
+  color: var(--ink);
 }
 
 @theme inline {
@@ -78,8 +134,20 @@
   --color-warn: var(--warn);
   --color-bad: var(--bad);
 
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-ember-1: var(--ember-1);
+  --color-ember-2: var(--ember-2);
+  --color-ember-3: var(--ember-3);
+  --color-ember-4: var(--ember-4);
+
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   --radius-sm: var(--r-sm);
@@ -118,31 +186,41 @@
 }
 
 @layer components {
+  /* Headlines: IBM Plex Sans semibold with tight tracking. Utilities (font-medium...) still win. */
+  .font-serif,
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  em.ember-text {
+    font-style: normal;
+  }
+
   /* Type scale (DESIGN.md section 3). Phone size first, desktop from 768px. */
   .t-display {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 44px;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
   }
   .t-h1 {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 34px;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
   }
   .t-h2 {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 28px;
+    font-weight: 600;
+    font-size: 34px;
     line-height: 1.1;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.025em;
   }
   .t-h3 {
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-weight: 600;
     font-size: 20px;
     line-height: 1.25;
     letter-spacing: -0.01em;
@@ -165,13 +243,13 @@
   }
   @media (min-width: 768px) {
     .t-display {
-      font-size: 72px;
+      font-size: 88px;
     }
     .t-h1 {
-      font-size: 48px;
+      font-size: 60px;
     }
     .t-h2 {
-      font-size: 36px;
+      font-size: 48px;
     }
   }
   .measure {
@@ -330,71 +408,6 @@
     }
   }
 
-  /* Four-step story. Plain list by default; the motion controller adds .story--cinematic. */
-  .story-stage {
-    position: relative;
-  }
-  .story-rail {
-    display: none;
-  }
-  .story--cinematic .story-stage {
-    height: 100svh;
-    overflow: hidden;
-  }
-  .story--cinematic .story-steps {
-    position: absolute;
-    inset: 0;
-    max-width: none;
-    padding: 0;
-  }
-  .story--cinematic .story-step {
-    position: absolute;
-    inset: 0;
-    display: block;
-  }
-  .story--cinematic .story-frame {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
-    border-radius: 0;
-  }
-  .story--cinematic .story-caption {
-    position: absolute;
-    left: 1.5rem;
-    right: 1.5rem;
-    bottom: 6.5rem;
-    margin: 0;
-  }
-  .story--cinematic .story-rail {
-    display: block;
-    position: absolute;
-    right: 1.5rem;
-    top: 25%;
-    height: 50%;
-    width: 2px;
-    border-radius: var(--r-pill);
-    background: color-mix(in srgb, var(--night-ink) 25%, transparent);
-  }
-  .story-rail-fill {
-    display: block;
-    height: 100%;
-    width: 100%;
-    border-radius: inherit;
-    background: var(--night-ink);
-    transform-origin: top;
-  }
-  @media (min-width: 768px) {
-    .story--cinematic .story-caption {
-      left: max(2rem, calc((100vw - 72rem) / 2 + 1.5rem));
-      right: auto;
-      bottom: 3rem;
-      width: 28rem;
-    }
-    .story--cinematic .story-rail {
-      right: 2.5rem;
-    }
-  }
-
   /* Bento details: loop only while on screen. */
   .bento-pulse::after {
     content: "";
@@ -451,4 +464,260 @@
 /* Soft crossfade on full page loads where the browser supports it. */
 @view-transition {
   navigation: auto;
+}
+
+@layer components {
+  .film-cta-primary {
+    display: inline-flex;
+    height: 3rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 0 1.5rem;
+    font-weight: 600;
+  }
+  .film-cta-secondary {
+    display: inline-flex;
+    height: 3rem;
+    align-items: center;
+    border-radius: var(--r-pill);
+    padding: 0 1.5rem;
+    font-weight: 500;
+  }
+}
+
+/*
+ * Home page scroll film. Outside the layers on purpose: unlayered rules beat Tailwind
+ * utilities, so the pinned layout can override the plain-column layout.
+ * Plain (no JS, reduced motion): a column of full-screen scenes.
+ * Cinematic (.film--cinematic, added by site-motion.tsx): one pinned screen, scenes stacked.
+ */
+.film-stage {
+  position: relative;
+}
+.film-scene {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+}
+.film-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--night) 55%, transparent), transparent 30%),
+    linear-gradient(to top, color-mix(in srgb, var(--night) 80%, transparent), transparent 45%);
+}
+.film-scrim--hook {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--night) 92%, transparent) 0%,
+    color-mix(in srgb, var(--night) 55%, transparent) 50%,
+    transparent 75%
+  );
+}
+.film-hook {
+  position: relative;
+  min-height: 100svh;
+  padding-top: 7rem;
+  padding-bottom: 7.5rem;
+}
+.film-content {
+  position: relative;
+  min-height: 100svh;
+}
+.film-word {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  top: 6.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 60px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.film-card {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 6.5rem;
+  display: flex;
+  justify-content: center;
+}
+.film-rail {
+  display: none;
+}
+@media (min-width: 768px) {
+  .film-scrim {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--night) 70%, transparent) 0%, transparent 55%),
+      linear-gradient(to top, color-mix(in srgb, var(--night) 55%, transparent), transparent 40%);
+  }
+  .film-scrim--hook {
+    background:
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--night) 85%, transparent) 0%,
+        color-mix(in srgb, var(--night) 55%, transparent) 38%,
+        transparent 65%
+      ),
+      linear-gradient(to top, color-mix(in srgb, var(--night) 55%, transparent), transparent 40%);
+  }
+  .film-hook {
+    padding-bottom: 12vh;
+  }
+  .film-word {
+    top: auto;
+    bottom: 12vh;
+    font-size: 120px;
+  }
+  .film-card {
+    left: auto;
+    right: 1.5rem;
+    top: 22vh;
+    bottom: auto;
+    width: 23rem;
+    justify-content: flex-end;
+  }
+}
+
+/* Cinematic: a tall track, a sticky stage, scenes stacked. FilmController sets opacity per scene. */
+.film--cinematic {
+  height: calc(var(--film-n, 5) * 90svh + 10svh);
+}
+.film--cinematic .film-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.film--cinematic .film-scene {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  opacity: 0;
+  will-change: opacity;
+}
+.film--cinematic .film-scene:first-child {
+  opacity: 1;
+}
+.film--cinematic [data-film-media],
+.film--cinematic .film-word,
+.film--cinematic .film-card,
+.film--cinematic .film-hook {
+  will-change: transform;
+}
+.film-count,
+.film-hint {
+  display: none;
+}
+.film--cinematic .film-count {
+  display: block;
+  position: absolute;
+  right: 1.5rem;
+  top: 5.5rem;
+  z-index: 3;
+  color: var(--night-ink);
+  opacity: 0.75;
+}
+.film--cinematic .film-hint {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 3;
+  transform: translateX(-50%);
+  color: var(--night-ink);
+  opacity: 0.6;
+  animation: film-hint 2.4s var(--ease-out, ease-out) infinite;
+}
+@keyframes film-hint {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+.film--cinematic .film-rail {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  right: 1rem;
+  top: 30%;
+  height: 40%;
+  width: 2px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--night-ink) 25%, transparent);
+}
+.film-rail-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--night-ink);
+  transform-origin: top;
+}
+
+/* Amber gradient utilities: the only places the gradient is allowed (see :root). */
+.ember-text {
+  background: var(--ember-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ember-bg {
+  background: var(--ember);
+}
+.ember-cta {
+  background: var(--ember);
+  background-size: 160% 160%;
+  background-position: 30% 50%;
+  color: var(--cta-ink);
+  box-shadow: var(--shadow-cta);
+  transition: background-position 600ms var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.ember-cta:hover {
+  background-position: 80% 50%;
+}
+.ember-glow {
+  background: var(--ember-glow);
+}
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+/* Inner-page header: keeps the headline legible over any photograph. */
+.page-intro-scrim {
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--night) 92%, transparent) 0%, color-mix(in srgb, var(--night) 55%, transparent) 45%, color-mix(in srgb, var(--night) 25%, transparent) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--night) 60%, transparent) 0%, transparent 70%);
+}
+
+/* Cloudlight final call to action: a dot grid that fades out from the centre. */
+.wave-cta-dots {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 14%, transparent) 1.2px, transparent 1.8px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 45% 55% at 50% 70%, black 0%, transparent 100%);
+}
+
+/* Cloudlight capability cards: soft tinted grounds with film grain. Amber family only. */
+.tint-amber {
+  background: radial-gradient(140% 120% at 10% 0%, #fff7ea 0%, #ffe2b0 55%, #fcc977 100%);
+}
+.tint-sand {
+  background: radial-gradient(140% 120% at 90% 0%, #fbfaf7 0%, #efe9dc 55%, #e2d8c3 100%);
+}
+.tint-stone {
+  background: radial-gradient(140% 120% at 10% 0%, #fafafa 0%, #ececee 55%, #dcdce0 100%);
+}
+.grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url(/grain.svg);
+  background-size: 180px 180px;
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
 }

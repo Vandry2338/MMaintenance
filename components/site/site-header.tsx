@@ -32,7 +32,7 @@ export function SiteHeader() {
       )}
     >
       <div className="glass-dark flex w-full max-w-5xl items-center justify-between gap-4 rounded-pill py-2 pl-5 pr-2">
-        <Link href="/" className="font-display text-[17px] font-extrabold tracking-[-0.02em]">
+        <Link href="/" className="font-display text-[22px] tracking-[-0.01em]">
           {site.brand}
         </Link>
         <nav aria-label="Main" className="hidden md:block">
