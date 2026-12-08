@@ -1,4 +1,5 @@
 import "server-only";
+import { fixturesEnabled, storeDomain } from "./config";
 import fixture from "./fixtures/products.json";
 import { toServiceCard, type ServiceCard } from "./map";
 import { ProductResponseSchema, ProductsResponseSchema, type StorefrontProduct } from "./schema";
@@ -8,21 +9,6 @@ import { ProductResponseSchema, ProductsResponseSchema, type StorefrontProduct }
  * set SHOPIFY_USE_FIXTURES=1; it is refused whenever a real store domain is configured.
  */
 const API_VERSION = "2025-01";
-const DUMMY_DOMAINS = new Set(["", "test-store.myshopify.com"]);
-
-function storeDomain(): string {
-  return process.env.SHOPIFY_STORE_DOMAIN ?? "";
-}
-
-function fixturesEnabled(): boolean {
-  if (process.env.SHOPIFY_USE_FIXTURES !== "1") return false;
-  if (!DUMMY_DOMAINS.has(storeDomain())) {
-    throw new Error(
-      "SHOPIFY_USE_FIXTURES is set but a real store domain is configured. Remove one of them.",
-    );
-  }
-  return true;
-}
 
 const PRODUCT_FIELDS = `
   id handle title description productType tags
