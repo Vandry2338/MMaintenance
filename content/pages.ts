@@ -100,6 +100,35 @@ export const familiesPage = {
     "Hot-water temperature at the tap",
     "Gate and garage safety beams",
   ],
+  // Cloudlight template cards on /families. The report is an example, labelled as one.
+  cardsTitle: "Checked, fixed, and checked again.",
+  cardsIntro:
+    "A child-safe home isn't a product you buy once. It's a list, honest findings and a fixed price for each fix, then a fresh look every year as your children grow.",
+  cards: [
+    {
+      chip: "Child-safe home check · 60 minutes",
+      lead: "A written checklist.",
+      body: "We walk the house and garden against the same list every time, so nothing depends on memory.",
+    },
+    {
+      chip: "Example report",
+      lead: "What we found, priced.",
+      body: "You see what passed, what didn't, and a fixed price for each fix before anything is done.",
+    },
+    {
+      chip: "Included in the Family plan",
+      lead: "Looked at again every year.",
+      body: "Children climb higher and reach further. The Family plan books the check again every year.",
+    },
+  ],
+  report: [
+    { item: "Pool gate closes and latches", ok: true },
+    { item: "Sockets within reach in the lounge", ok: false },
+    { item: "TV and bookcase not anchored", ok: false },
+    { item: "Hot water at the tap", ok: true },
+  ],
+  reportFixHandle: "child-safe-fit-out",
+  productsTitle: "For families",
   safeguardsTitle: "For anything involving children",
   safeguards: [
     "Every adult who works with children is screened as the law requires.",
@@ -139,6 +168,52 @@ export const contractorsPage = {
       body: "When the resident signs off, the amount owed to you appears in your earnings, commission already shown.",
     },
   ],
+  // The pinned phone walk-through (React Bits AI App template). Screen labels mirror the real
+  // contractor app in app/contractor; the job and photos are illustrations.
+  appTitle: "The whole job, in one app.",
+  appIntro:
+    "No paperwork, no calls to chase. Every job you take moves through the same four screens on your phone.",
+  appSteps: [
+    {
+      title: "Accept the job",
+      body: "New jobs arrive already paid for, with the trade, the scope and the resident's preferred time. The address is shown once you accept.",
+      aside: "Paid on checkout before it reaches you",
+      chip: "Offered to you",
+    },
+    {
+      title: "Check in at the gate",
+      body: "Your technician is already registered at the estate gate. On site, one tap checks in and tells the resident you're there.",
+      aside: "Gate registration checked for this technician",
+      chip: "Cleared at the gate",
+    },
+    {
+      title: "Before and after photos",
+      body: "Photos go straight onto the home's record. A job can't be marked complete without an after photo.",
+      aside: "Saved to the home's record",
+      chip: "After photo required",
+    },
+    {
+      title: "Paid on sign-off",
+      body: "When the resident signs off, the job appears in your earnings as owed to you: the job price less the commission you agreed.",
+      aside: "Commission shown on every job",
+      chip: "Owed to you",
+    },
+  ],
+  appScreens: {
+    trade: "Plumbing and geysers",
+    when: "Tuesday, 10:00 to 12:00",
+    estate: "Midstream Estate",
+    addressHidden: "Shown once you accept",
+    technician: "Your technician",
+    jobHandle: "geyser-element-thermostat",
+    earnings: [
+      { handle: "geyser-element-thermostat", state: "Owed" },
+      { handle: "gate-motor-service", state: "Owed" },
+      { handle: "blocked-drain-cleared", state: "Paid" },
+      { handle: "plug-point-repair", state: "Paid" },
+    ],
+  },
+  whyTitle: "Why contractors join",
   needTitle: "What you need to join",
   need: [
     "Public liability insurance",
@@ -176,6 +251,32 @@ export const estatesPage = {
     },
   ],
   cta: "Talk to us about your estate",
+  // Cloudlight template sections on /estates. Scene labels mirror the staff console.
+  panelsTitle: "Checked at every step, not once.",
+  panelsIntro:
+    "The rules your estate sets are checked by the platform on every job, technician by technician. A staff member can't override them.",
+  scenes: {
+    assignTitle: "Assign job",
+    assign: [
+      { who: "Technician 1 · Plumbing", ok: true, note: "Eligible" },
+      { who: "Technician 2 · Plumbing", ok: false, note: "Gate registration expired" },
+      { who: "Technician 3 · Plumbing", ok: false, note: "Insurance expired" },
+    ],
+    hoursTitle: "Book a time",
+    hours: [
+      { slot: "Inside the estate's contractor hours", ok: true },
+      { slot: "A day the estate doesn't allow", ok: false },
+      { slot: "Later than contractor hours end", ok: false },
+    ],
+    recordTitle: "Home record",
+    record: ["Contractor and technician", "Checked in at the gate", "Before and after photos", "Signed off by the resident"],
+    workshopTitle: "Clubhouse workshops",
+  },
+  manifestoLabel: "Why estates work with us",
+  manifesto:
+    "Every contractor at your gate was checked against their papers on the day of the job. Every visit leaves a record: who came, when, the photos and the resident's sign-off. Fewer strangers at the gate, and a record anyone on the HOA can check.",
+  ctaTitle: "Bring Estate Home Care to your estate.",
+  ctaBody: "We start with a conversation with the HOA: your gate rules, your contractor hours and the workshops residents want.",
 } as const;
 
 export const myHomePage = {

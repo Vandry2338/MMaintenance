@@ -692,3 +692,32 @@
     linear-gradient(to top, color-mix(in srgb, var(--night) 92%, transparent) 0%, color-mix(in srgb, var(--night) 55%, transparent) 45%, color-mix(in srgb, var(--night) 25%, transparent) 100%),
     linear-gradient(90deg, color-mix(in srgb, var(--night) 60%, transparent) 0%, transparent 70%);
 }
+
+/* Cloudlight final call to action: a dot grid that fades out from the centre. */
+.wave-cta-dots {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 14%, transparent) 1.2px, transparent 1.8px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 45% 55% at 50% 70%, black 0%, transparent 100%);
+}
+
+/* Cloudlight capability cards: soft tinted grounds with film grain. Amber family only. */
+.tint-amber {
+  background: radial-gradient(140% 120% at 10% 0%, #fff7ea 0%, #ffe2b0 55%, #fcc977 100%);
+}
+.tint-sand {
+  background: radial-gradient(140% 120% at 90% 0%, #fbfaf7 0%, #efe9dc 55%, #e2d8c3 100%);
+}
+.tint-stone {
+  background: radial-gradient(140% 120% at 10% 0%, #fafafa 0%, #ececee 55%, #dcdce0 100%);
+}
+.grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url(/grain.svg);
+  background-size: 180px 180px;
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+}

@@ -1,9 +1,11 @@
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import { SubmitButton } from "@/components/app/submit-button";
-import { MediaImage } from "@/components/site/media";
 import { PageIntro } from "@/components/site/page-intro";
-import { offers } from "@/content/catalogue";
+import { AppShowcase } from "@/components/templates/app-showcase";
+import { FeatureRows } from "@/components/templates/feature-rows";
+import { offerByHandle, offers, priceLabel } from "@/content/catalogue";
+import type { PhotoId } from "@/lib/iw/photos";
 import { contractorsPage as c } from "@/content/pages";
 import { applyAsContractor } from "./actions";
 
@@ -12,6 +14,8 @@ export const metadata: Metadata = { title: "Join as a contractor", description: 
 const TRADES = Array.from(
   new Set(offers.filter((o) => o.kind === "service").map((o) => o.trade)),
 ).sort();
+const job = offerByHandle(c.appScreens.jobHandle);
+const WHY_PHOTOS: PhotoId[] = ["film-2-message", "step-2-arrive", "film-1-hook", "film-5-done"];
 const input =
   "h-12 rounded-sm border border-line bg-bg px-3 outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30";
 
@@ -24,33 +28,29 @@ export default async function ContractorsPage({ searchParams }: Props) {
   return (
     <>
       <PageIntro label={c.label} title={c.title} intro={c.intro} image={{ file: "step-3-work.png", alt: "A technician at work in a Midstream home" }} />
-      <section className="bg-bg px-6 py-[72px] md:py-[120px]">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {c.why.map((w) => (
-              <li key={w.title} className="rounded-lg border border-line bg-surface p-5">
-                <h2 className="t-h3">{w.title}</h2>
-                <p className="mt-2 text-ink-muted">{w.body}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-night">
-            <MediaImage
-              file="step-2-arrive.png"
-              alt="A technician unloading a toolbox from a bakkie in a Midstream driveway"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-            />
-          </div>
-        </div>
-      </section>
+      <AppShowcase
+        id="app"
+        title={c.appTitle}
+        intro={c.appIntro}
+        steps={c.appSteps}
+        screens={{
+          ...c.appScreens,
+          job: job?.title ?? "",
+          earnings: c.appScreens.earnings.map((e) => {
+            const o = offerByHandle(e.handle);
+            return { job: o?.title ?? e.handle, price: o ? priceLabel(o.price) : "", state: e.state };
+          }),
+        }}
+      />
+      <FeatureRows id="why" title={c.whyTitle} rows={c.why.map((w, i) => ({ ...w, photo: WHY_PHOTOS[i] ?? "step-3-work" }))} />
       <section
         id="apply"
         aria-labelledby="apply-title"
-        className="scroll-mt-24 bg-surface-warm px-6 py-[72px] md:py-[120px]"
+        className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32 lg:px-10"
       >
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.4fr]">
+        <div className="mx-auto grid max-w-[1440px] gap-10 rounded-[28px] bg-muted p-6 sm:p-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:p-14">
           <div>
-            <h2 id="apply-title" className="t-h2">
+            <h2 id="apply-title" className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] text-balance">
               {c.formTitle}
             </h2>
             <p className="mt-3 text-ink-muted">{c.formIntro}</p>
@@ -67,14 +67,14 @@ export default async function ContractorsPage({ searchParams }: Props) {
           {sent ? (
             <p
               role="status"
-              className="self-start rounded-lg border border-good/30 bg-good/10 p-6 text-lg text-good"
+              className="self-start rounded-2xl border border-good/30 bg-good/10 p-6 text-lg text-good"
             >
               {c.thanks}
             </p>
           ) : (
             <form
               action={applyAsContractor}
-              className="grid gap-4 rounded-lg border border-line bg-surface p-6 sm:grid-cols-2"
+              className="grid gap-4 rounded-2xl bg-surface p-6 shadow-card sm:grid-cols-2 sm:p-8"
             >
               {error ? (
                 <p
@@ -155,7 +155,7 @@ export default async function ContractorsPage({ searchParams }: Props) {
               </label>
               <div className="sm:col-span-2">
                 <SubmitButton
-                  className="inline-flex h-12 items-center rounded-pill bg-accent px-6 font-medium text-accent-ink"
+                  className="ember-cta inline-flex h-12 items-center rounded-xl px-6 font-semibold"
                   pendingLabel="Sending…"
                 >
                   Send application
