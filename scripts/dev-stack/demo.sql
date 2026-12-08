@@ -22,7 +22,8 @@ insert into public.jobs (id, home_id, estate_id, trade, title, price_cents, stat
 update public.homes set access_notes = 'Two friendly dogs. Ring the side gate.' where id = '00000000-0000-4000-8000-0000000000b1';
 update public.jobs set attention_reason = 'The order did not say which estate.' where id = '00000000-0000-4000-8000-00000000d002';
 update public.jobs set contractor_id = '00000000-0000-4000-8000-0000000000c1', technician_id = '00000000-0000-4000-8000-0000000000a1',
-  slot_start = date_trunc('day', now() + interval '1 day') + interval '7 hours', slot_end = date_trunc('day', now() + interval '1 day') + interval '9 hours'
+  slot_start = (date_trunc('day', now() at time zone 'Africa/Johannesburg') + interval '1 day 9 hours') at time zone 'Africa/Johannesburg',
+  slot_end = (date_trunc('day', now() at time zone 'Africa/Johannesburg') + interval '1 day 11 hours') at time zone 'Africa/Johannesburg'
   where id in ('00000000-0000-4000-8000-00000000d003', '00000000-0000-4000-8000-00000000d004', '00000000-0000-4000-8000-00000000d005');
 update public.jobs set accepted_at = now() - interval '1 day' where id = '00000000-0000-4000-8000-00000000d004';
 update public.jobs set accepted_at = now() - interval '19 days', checked_in_at = now() - interval '18 days', completed_at = now() - interval '18 days',
