@@ -15,3 +15,7 @@ next-env.d.ts
 supabase/.temp
 supabase/.branches
 .DS_Store
+
+# Licensed templates and other reference material (see reference/README.md)
+/reference/*
+!/reference/README.md
