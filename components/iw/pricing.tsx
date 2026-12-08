@@ -42,7 +42,7 @@ const TIERS: Tier[] = [
     allowance: { images: "1 home check a year", note: "Written report with a price for each fix" },
     features: [
       "Your home record",
-      "No service fee on jobs",
+      "No booking fee on jobs",
       "6-month workmanship guarantee",
       "Priority booking",
       "Two workshop seats",
@@ -75,7 +75,6 @@ const TIERS: Tier[] = [
     allowance: { images: "2 home checks a year", note: "And any two service plans" },
     features: [
       "Everything in Family",
-      "12-month workmanship guarantee",
       "Same-day booking where possible",
       "Two weeks of holiday home watch",
       "Unlimited adult workshop seats",
@@ -380,7 +379,7 @@ export function Pricing(): ReactNode {
               A home that&rsquo;s <em className="ember-text">looked after,</em> not just fixed.
             </>
           }
-          description="Every plan includes your home record and no service fee on jobs. Paid once a year at launch: two months free against monthly."
+          description="Every plan includes your home record and no booking fee on jobs. Paid once a year at launch: two months free against monthly."
           aside={
             <Segmented
               label="Billing period"

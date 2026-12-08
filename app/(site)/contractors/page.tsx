@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SubmitButton } from "@/components/app/submit-button";
 import { PageIntro } from "@/components/site/page-intro";
 import { AppShowcase } from "@/components/templates/app-showcase";
@@ -148,6 +149,21 @@ export default async function ContractorsPage({ searchParams }: Props) {
                   name="note"
                   className="min-h-24 rounded-sm border border-line bg-bg px-3 py-2"
                 />
+              </label>
+              <label className="flex items-start gap-3 sm:col-span-2">
+                <input
+                  type="checkbox"
+                  name="agreement"
+                  value="yes"
+                  required
+                  className="mt-1 size-4 shrink-0 accent-[var(--accent)]"
+                />
+                <span>
+                  {c.agreementLabel}{" "}
+                  <Link href="/contractors/agreement" className="font-medium text-accent underline underline-offset-4">
+                    {c.agreementLink}
+                  </Link>
+                </span>
               </label>
               <label aria-hidden className="absolute -left-[9999px]">
                 Website

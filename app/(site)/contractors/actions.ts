@@ -14,6 +14,7 @@ const Application = z.object({
   insurance: z.enum(["yes", "no"]),
   technicians: z.string().trim().max(10).optional(),
   note: z.string().trim().max(2000).optional(),
+  agreement: z.literal("yes", { message: "Accept the contractor agreement" }),
 });
 
 /** A contractor applies from the website. Saved as status "applied" for staff to check and approve. */
@@ -30,6 +31,7 @@ export async function applyAsContractor(form: FormData) {
     insurance: form.get("insurance"),
     technicians: form.get("technicians") ?? undefined,
     note: form.get("note") ?? undefined,
+    agreement: form.get("agreement"),
   });
   if (!p.success) {
     const missing = p.error.issues.map((i) => i.message).join(", ");
@@ -54,6 +56,7 @@ export async function applyAsContractor(form: FormData) {
     trades: a.trades,
     status: "applied",
     applied_note: note,
+    agreement_accepted_at: new Date().toISOString(),
   });
   if (error)
     redirect(

@@ -19,7 +19,7 @@ export const homeSections = {
   membership: {
     label: "04 / Membership",
     title: "A home that is looked after, not just fixed.",
-    body: "A yearly home check that tells you what needs doing before it breaks, a record of every job with photos, priority booking and no service fee.",
+    body: "A yearly home check that tells you what needs doing before it breaks, a record of every job with photos, priority booking and no booking fee.",
     link: { href: "/membership", label: "Compare the plans" },
   },
   families: {
@@ -221,6 +221,9 @@ export const contractorsPage = {
     "Each technician registered at the estate gate",
     "Bank details for payment",
   ],
+  agreementLabel:
+    "I accept the contractor agreement, including working with our residents only through Estate Home Care.",
+  agreementLink: "Read the agreement",
   formTitle: "Apply to join",
   formIntro: "Tell us about your business. We'll call you to check your documents.",
   thanks:

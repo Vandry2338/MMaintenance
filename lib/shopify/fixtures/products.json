@@ -626,7 +626,7 @@
         "id": "gid://shopify/Product/9000000028",
         "handle": "home-care-membership",
         "title": "Home Care membership",
-        "description": "For most households: a yearly home check, your home record and no service fee. Includes: One home check a year; Home record; No service fee on jobs; 6-month workmanship guarantee; Priority booking; Two workshop seats.",
+        "description": "For most households: a yearly home check, your home record and no booking fee. Includes: One home check a year; Home record; No booking fee on jobs; 6-month workmanship guarantee; Priority booking; Two workshop seats.",
         "productType": "Membership",
         "tags": [
           "membership"
@@ -672,7 +672,7 @@
         "id": "gid://shopify/Product/9000000030",
         "handle": "premium-membership",
         "title": "Premium membership",
-        "description": "For owners who travel and larger homes: looked after without you thinking about it. Includes: Two home checks a year; Any two service plans; 12-month workmanship guarantee; Same-day booking where possible; Two weeks of holiday home watch; Home manual.",
+        "description": "For owners who travel and larger homes: looked after without you thinking about it. Includes: Two home checks a year; Any two service plans; Same-day booking where possible; Two weeks of holiday home watch; Home manual.",
         "productType": "Membership",
         "tags": [
           "membership"
@@ -1145,6 +1145,167 @@
               "availableForSale": true,
               "price": {
                 "amount": "1500.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000051",
+        "handle": "assessment-visit",
+        "title": "Assessment visit for a quote",
+        "description": "For work that can't be priced from a photo: a visit, measurements and a written fixed quote. The fee comes off the job if you go ahead. Includes: Visit and measurements; Written fixed quote; Fee credited to the job.",
+        "productType": "Home checks",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000051",
+              "availableForSale": true,
+              "price": {
+                "amount": "450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000052",
+        "handle": "family-command-centre",
+        "title": "Family command centre",
+        "description": "One place for the family's week: a calendar screen or board mounted where everyone passes, set up with school, sport and chores. Includes: Mounting and hidden cables; Set up with the family's calendars; Charging shelf and school-bag hooks.",
+        "productType": "Family fit-out",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000052",
+              "availableForSale": true,
+              "price": {
+                "amount": "1450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000053",
+        "handle": "growing-up-room-refresh",
+        "title": "Growing-up room refresh",
+        "description": "Once a year the room catches up with the child: furniture re-anchored, lighting, storage and blinds changed for their age. Includes: Furniture re-anchored to the wall; Lighting and blinds for sleep and study; Storage moved to their height.",
+        "productType": "Family fit-out",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000053",
+              "availableForSale": true,
+              "price": {
+                "amount": "2450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000054",
+        "handle": "water-backup-service",
+        "title": "Water backup service",
+        "description": "Tank, pump and filter looked after once a year, so the backup works on the day you need it. Includes: Tank and inlet cleaned; Pump and pressure checked; Filter changed.",
+        "productType": "Water",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000054",
+              "availableForSale": true,
+              "price": {
+                "amount": "950.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000055",
+        "handle": "backup-power-check",
+        "title": "Backup power check",
+        "description": "Inverter, batteries and changeover tested, with a written finding and a price for anything that needs fixing. Includes: Battery health test; Changeover tested under load; Written finding.",
+        "productType": "Solar, inverters and batteries",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000055",
+              "availableForSale": true,
+              "price": {
+                "amount": "1250.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000056",
+        "handle": "smart-home-setup",
+        "title": "Smart home set-up",
+        "description": "Cameras, smart plugs and Wi-Fi that reaches every room, installed, connected and explained to the whole family. Includes: Wi-Fi coverage checked room by room; Devices mounted and connected; Shown how to use them.",
+        "productType": "Handyman",
+        "tags": [
+          "service"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000056",
+              "availableForSale": true,
+              "price": {
+                "amount": "1450.00",
+                "currencyCode": "ZAR"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gid://shopify/Product/9000000057",
+        "handle": "booking-fee",
+        "title": "Booking fee",
+        "description": "Booking fee for one job. Members pay no booking fee. Includes: Booking, gate registration and scheduling; Your job on your home record.",
+        "productType": "Booking fee",
+        "tags": [
+          "fee"
+        ],
+        "featuredImage": null,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/4900000057",
+              "availableForSale": true,
+              "price": {
+                "amount": "99.00",
                 "currencyCode": "ZAR"
               }
             }

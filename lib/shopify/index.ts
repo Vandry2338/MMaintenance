@@ -82,7 +82,7 @@ export async function listCheckoutLinks(): Promise<Map<string, CheckoutLink>> {
     ? fixtureProducts()
     : ProductsResponseSchema.parse(
         await storefront(
-          `query Sellable { products(first: 250, query: "tag:service OR tag:membership OR tag:event") { nodes { ${PRODUCT_FIELDS} } } }`,
+          `query Sellable { products(first: 250, query: "tag:service OR tag:membership OR tag:event OR tag:fee") { nodes { ${PRODUCT_FIELDS} } } }`,
           {},
         ),
       ).products.nodes;

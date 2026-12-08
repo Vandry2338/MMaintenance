@@ -66,7 +66,7 @@ export default async function ContractorJobPage({ params, searchParams }: Props)
   const { data: job } = await supabase
     .from("jobs")
     .select(
-      "id, ref, title, trade, scope, status, slot_start, slot_end, customer_notes, preferred_time, price_cents, homes(address, stand_number, access_notes, customer_name, customer_phone), estates(name), technicians(full_name)",
+      "id, ref, title, trade, scope, status, slot_start, slot_end, customer_notes, preferred_time, price_cents, homes(address, stand_number, access_notes, customer_name), estates(name), technicians(full_name)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -77,7 +77,6 @@ export default async function ContractorJobPage({ params, searchParams }: Props)
     stand_number: string | null;
     access_notes: string | null;
     customer_name: string | null;
-    customer_phone: string | null;
   } | null;
   const photos = await photoLinks(createAdminClient(), [id]).catch(() => []);
   const count = (k: string) => photos.filter((p) => p.kind === k).length;
@@ -126,7 +125,10 @@ export default async function ContractorJobPage({ params, searchParams }: Props)
             ["Access", showCustomer ? home?.access_notes : "—"],
             [
               "Customer",
-              showCustomer ? `${home?.customer_name ?? ""} ${home?.customer_phone ?? ""}` : "—",
+              // First name only: residents are contacted through Estate Home Care, never directly.
+              showCustomer
+                ? `${(home?.customer_name ?? "").split(" ")[0] || "Resident"} · contact through Estate Home Care`
+                : "—",
             ],
           ]}
         />

@@ -46,7 +46,7 @@ export function Hero({ whatsapp }: { whatsapp: string | null }): ReactNode {
         <Reveal when={arcSettled} y={10} scale={0.75} duration={1.1}>
           <p className="max-w-[30rem] text-[15px] leading-6 text-pretty text-foreground/80 sm:text-base sm:leading-7">
             <span className="text-foreground">One WhatsApp.</span> A vetted, insured pro, cleared at
-            your gate. Fixed prices, before and after photos, and you pay only when it&rsquo;s done.
+            your gate. Fixed prices, paid up front and held until you sign off the work.
           </p>
         </Reveal>
         <Reveal when={arcSettled} delay={0.1} y={10} scale={0.75} duration={1.1} className="mt-7">
@@ -70,7 +70,7 @@ export function Hero({ whatsapp }: { whatsapp: string | null }): ReactNode {
         </Reveal>
         <Reveal when={arcSettled} delay={0.18} y={8} duration={1.1} className="mt-6">
           <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-muted-foreground">
-            {["Insured pros", "Gate-registered", "Pay on sign-off"].map((t) => (
+            {["Insured pros", "Gate-registered", "Held until sign-off"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Check className="h-3.5 w-3.5 text-accent" strokeWidth={2.5} aria-hidden />
                 {t}

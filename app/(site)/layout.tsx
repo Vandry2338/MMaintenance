@@ -14,7 +14,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </a>
       {/* Without JavaScript, reveal animations never run: show their content as it is. */}
       <noscript>
-        <style>{`[style*="opacity"]{opacity:1!important;transform:none!important}`}</style>
+        <style>{`[style*="opacity"]{opacity:1!important;transform:none!important}.js-only{display:none!important}`}</style>
       </noscript>
       <Nav />
       <main id="main">{children}</main>

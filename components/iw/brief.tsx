@@ -13,7 +13,7 @@ import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
 
 const BRIEF =
-  "\u201CWater\u2019s coming through the kitchen light.\u201D One photo on WhatsApp, and an insured pro who is registered at your gate is on the way. You pay only when it\u2019s done.";
+  "\u201CWater\u2019s coming through the kitchen light.\u201D One photo on WhatsApp, and an insured pro who is registered at your gate is on the way. You pay up front and we hold it until you sign off.";
 const WORDS = BRIEF.split(" ");
 const SRC = photoSrc("film-2-message");
 const ALT = "A hand photographing water dripping from a kitchen ceiling light into a glass bowl";

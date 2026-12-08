@@ -25,6 +25,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = f
 );
 
 const LEGAL = [
+  { label: "Terms", href: "/terms" },
   { label: "Contact", href: "/contact" },
   { label: "Staff sign-in", href: "/sign-in?next=/staff" },
 ];

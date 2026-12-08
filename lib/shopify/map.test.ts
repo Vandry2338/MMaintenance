@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import fixture from "./fixtures/products.json";
-import { amountToCents, checkoutUrlFor, formatRand, toServiceCard } from "./map";
+import { amountToCents, checkoutUrlFor, formatRand, toServiceCard, withBookingFee } from "./map";
 import { ProductsResponseSchema } from "./schema";
 
 const products = ProductsResponseSchema.parse(fixture).products.nodes;
@@ -65,5 +65,20 @@ describe("money", () => {
   });
   it("refuses an odd variant id in a checkout link", () => {
     expect(() => checkoutUrlFor("s.myshopify.com", "gid://shopify/ProductVariant/abc")).toThrow();
+  });
+});
+
+describe("withBookingFee", () => {
+  const job = "https://s.myshopify.com/cart/4900000001:1";
+  it("adds the fee as a second line on the same checkout", () => {
+    expect(withBookingFee(job, "https://s.myshopify.com/cart/4900000099:1")).toBe(
+      "https://s.myshopify.com/cart/4900000001:1,4900000099:1",
+    );
+  });
+  it("leaves the link alone when there is no fee product", () => {
+    expect(withBookingFee(job, null)).toBe(job);
+  });
+  it("never mixes two stores", () => {
+    expect(withBookingFee(job, "https://other.myshopify.com/cart/4900000099:1")).toBe(job);
   });
 });

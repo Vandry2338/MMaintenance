@@ -5,6 +5,8 @@ const PAGES = [
   { path: "/how-it-works", heading: "From a WhatsApp to a finished job." },
   { path: "/membership", heading: "Plans for every kind of home." },
   { path: "/contact", heading: "Talk to us." },
+  { path: "/terms", heading: "Terms for residents" },
+  { path: "/contractors/agreement", heading: "Contractor agreement" },
 ];
 
 for (const p of PAGES) {

@@ -8,6 +8,7 @@ insert into public.contractors (id, company_name, trades, phone, email, bank_nam
   ('00000000-0000-4000-8000-0000000000c1', 'Reliable Plumbing (test)', '{Plumbing,Plumbing and geysers}', '+27 82 000 0001', 'plumbing@example.test', 'Test Bank', '0000000001', '000001', 'active'),
   ('00000000-0000-4000-8000-0000000000c2', 'Spark Electrical (test)', '{Electrical}', '+27 82 000 0002', 'electrical@example.test', 'Test Bank', '0000000002', '000001', 'active'),
   ('00000000-0000-4000-8000-0000000000c3', 'Gate Motors Co (test)', '{Gate and garage motors}', '+27 82 000 0003', 'gates@example.test', 'Test Bank', '0000000003', '000001', 'active');
+update public.contractors set agreement_accepted_at = now() where status = 'active';
 
 insert into public.technicians (id, contractor_id, full_name, phone, active) values
   ('00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-0000000000c1', 'Test Technician One', '+27 82 000 1001', true),

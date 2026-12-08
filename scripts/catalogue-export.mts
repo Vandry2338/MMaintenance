@@ -5,7 +5,7 @@
  * Run: node --experimental-strip-types scripts/catalogue-export.mts
  */
 import { writeFileSync } from "node:fs";
-import { isBuyable, offers, type Offer } from "../content/catalogue.ts";
+import { bookingFee, isBuyable, offers, type Offer } from "../content/catalogue.ts";
 
 const buyable = offers.filter(isBuyable);
 
@@ -16,10 +16,31 @@ const ordered: Offer[] = [
   ...buyable.filter((o) => !firstHandles.includes(o.handle)),
 ];
 
+// The booking fee is sold only alongside a job: last, tagged `fee`, never shown as a service.
+const fee: Offer = {
+  handle: bookingFee.handle,
+  title: bookingFee.title,
+  category: "repairs",
+  trade: "Booking fee",
+  kind: "info",
+  summary: "Booking fee for one job. Members pay no booking fee.",
+  includes: ["Booking, gate registration and scheduling", "Your job on your home record"],
+  price: { kind: "fixed", cents: bookingFee.cents },
+  image: "",
+  wave: 1,
+};
+ordered.push(fee);
+
 const amount = (o: Offer) =>
   o.price.kind === "fixed" || o.price.kind === "from" ? (o.price.cents / 100).toFixed(2) : "0.00";
 const tag = (o: Offer) =>
-  o.kind === "membership" ? "membership" : o.kind === "event" ? "event" : "service";
+  o.handle === bookingFee.handle
+    ? "fee"
+    : o.kind === "membership"
+      ? "membership"
+      : o.kind === "event"
+        ? "event"
+        : "service";
 const describe = (o: Offer) => `${o.summary} Includes: ${o.includes.join("; ")}.`;
 
 const fixture = {
@@ -67,7 +88,7 @@ const rows = ordered.map((o) => [
   `<p>${o.summary}</p><ul>${o.includes.map((x) => `<li>${x}</li>`).join("")}</ul>`,
   "Estate Home Care",
   o.trade,
-  [tag(o), o.category, `wave-${o.wave}`].join(", "),
+  o.handle === bookingFee.handle ? "fee" : [tag(o), o.category, `wave-${o.wave}`].join(", "),
   "TRUE",
   amount(o),
   "FALSE",

@@ -40,10 +40,10 @@ export const home = {
       label: "Home maintenance · Midstream",
       headline: "Never chase a contractor again.",
       intro:
-        "One WhatsApp. A vetted, insured pro, cleared at your gate. You pay only when it's done.",
+        "One WhatsApp. A vetted, insured pro, cleared at your gate. Paid up front, held until you sign off.",
       primary: { label: "WhatsApp a photo" },
       secondary: { href: "/services", label: "Book a service" },
-      trust: ["Insured pros", "Gate-registered", "Pay on sign-off"],
+      trust: ["Insured pros", "Gate-registered", "Held until sign-off"],
       image: {
         file: "film-1-hook.png",
         focus: "62% 50%",
@@ -189,7 +189,7 @@ export const home = {
   membershipTeaser: {
     label: "02 / Membership",
     title: "Looked after all year.",
-    body: "A yearly plan with a home check and no service fee on jobs.",
+    body: "A yearly plan with a home check and no booking fee on jobs.",
     link: { href: "/membership", label: "Compare plans" },
   },
 } as const;
@@ -198,7 +198,7 @@ export const membership = {
   label: "Membership",
   title: "Plans for every kind of home.",
   intro:
-    "Paid once a year, two months free compared with monthly. Every plan includes your home record and no service fee on jobs.",
+    "Paid once a year, two months free compared with monthly. Every plan includes your home record and no booking fee on jobs.",
   plans: [
     {
       name: "Home Care",
@@ -208,7 +208,7 @@ export const membership = {
       features: [
         "A yearly home check",
         "Your home record",
-        "No service fee on jobs",
+        "No booking fee on jobs",
         "Priority booking",
       ],
     },
@@ -282,12 +282,14 @@ export const footer = {
         { href: "/families", label: "Families and kids" },
         { href: "/workshops", label: "Workshops" },
         { href: "/my-home", label: "My home record" },
+        { href: "/terms", label: "Terms" },
       ],
     },
     {
       title: "Partners",
       links: [
         { href: "/contractors", label: "Join as a contractor" },
+        { href: "/contractors/agreement", label: "Contractor agreement" },
         { href: "/estates", label: "For estates and HOAs" },
         { href: "/how-it-works", label: "How it works" },
         { href: "/contact", label: "Contact" },
@@ -317,6 +319,7 @@ export const services = {
   empty: "No services are listed yet. Please WhatsApp us and we will help.",
   unavailable: "Services cannot be loaded right now. Please try again shortly.",
   book: "Book this service",
+  bookingFeeNote: "Plus a R 99 booking fee. Members pay no booking fee.",
   quote: "Ask for a quote",
   join: "Join this plan",
   notForSale: "Not available to book right now",

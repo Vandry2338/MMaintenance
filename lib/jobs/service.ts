@@ -4,6 +4,7 @@ import { readConfig } from "@/lib/config";
 import {
   canTransition,
   computePayout,
+  guaranteeDays,
   guaranteeUntil,
   isEligible,
   todaySast,
@@ -31,7 +32,7 @@ export async function transitionJob(
 ): Promise<Result> {
   const { data: job, error } = await db
     .from("jobs")
-    .select("id, ref, status, price_cents, contractor_id")
+    .select("id, ref, status, price_cents, contractor_id, homes(member_until)")
     .eq("id", jobId)
     .maybeSingle();
   if (error || !job) return { ok: false, reason: "Job not found" };
@@ -69,7 +70,16 @@ export async function transitionJob(
   }
   if (to === "signed_off") {
     patch.signed_off_at = now.toISOString();
-    patch.guarantee_until = guaranteeUntil(now, readConfig().GUARANTEE_DAYS);
+    const cfg = readConfig();
+    const home = (Array.isArray(job.homes) ? job.homes[0] : job.homes) as
+      | { member_until: string | null }
+      | null
+      | undefined;
+    const days = guaranteeDays(home?.member_until ?? null, todaySast(now), {
+      base: cfg.GUARANTEE_DAYS,
+      member: cfg.MEMBER_GUARANTEE_DAYS,
+    });
+    patch.guarantee_until = guaranteeUntil(now, days);
   }
 
   // Only moves the job if nobody else moved it first.

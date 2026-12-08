@@ -198,6 +198,19 @@ export function guaranteeUntil(signedOffAt: Date, days: number): string {
   return local.toISOString().slice(0, 10);
 }
 
+/**
+ * Workmanship guarantee length. Every job gets the base guarantee (at least the 3 months the
+ * Consumer Protection Act s57 requires); a home whose membership covers the sign-off date gets
+ * the member guarantee instead (6 months on every plan, owner's decision 9 Dec 2026).
+ */
+export function guaranteeDays(
+  memberUntil: string | null,
+  signOffDate: string,
+  days: { base: number; member: number },
+): number {
+  return memberUntil && memberUntil >= signOffDate ? days.member : days.base;
+}
+
 /** Today as YYYY-MM-DD in Johannesburg. */
 export function todaySast(now: Date = new Date()): string {
   return new Date(now.getTime() + 2 * 3_600_000).toISOString().slice(0, 10);

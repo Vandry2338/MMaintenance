@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MediaImage } from "@/components/site/media";
+import { BookWithTerms } from "@/components/site/book-with-terms";
 import { OfferCard } from "@/components/site/offer-card";
 import { whatsappHref } from "@/components/site/whatsapp";
 import { categories, offerByHandle, offersIn } from "@/content/catalogue";
 import { services as copy } from "@/content/site";
+import { checkoutTerms, membershipCheckoutPoints } from "@/content/terms";
 import { loadOffer } from "@/lib/offer";
 
 // Rendered per request so a failed checkout lookup is never baked in; the Shopify fetch itself is cached for 5 minutes.
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const AFTER = [
-  "Pay on the secure checkout.",
+  "Pay on the secure checkout. We hold the payment until you sign off.",
   "You get a private link: add photos, a preferred time and access notes.",
   "We send a contractor whose insurance and gate registration we have checked.",
   "Before and after photos, then you sign off. Only then is the contractor paid.",
@@ -55,7 +57,12 @@ export default async function ServicePage({ params }: Props) {
             <p className="t-label text-ink-muted">{offer.trade}</p>
             <h1 className="t-h1">{offer.title}</h1>
             <p className="measure text-[17px] text-ink-muted md:text-[19px]">{offer.summary}</p>
-            <p className="t-num text-4xl">{offer.label}</p>
+            <div>
+              <p className="t-num text-4xl">{offer.label}</p>
+              {offer.bookingFee ? (
+                <p className="mt-1 text-[15px] text-ink-muted">{copy.bookingFeeNote}</p>
+              ) : null}
+            </div>
             <div>
               <h2 className="t-h3">{copy.included}</h2>
               <ul className="mt-3 flex flex-col gap-2">
@@ -73,13 +80,20 @@ export default async function ServicePage({ params }: Props) {
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
               {offer.checkoutUrl ? (
-                <a
+                <BookWithTerms
                   href={offer.checkoutUrl}
-                  data-magnetic
-                  className="ember-cta inline-flex h-12 w-full items-center justify-center rounded-xl px-6 font-medium sm:w-auto"
-                >
-                  {isMembership ? copy.join : copy.book}
-                </a>
+                  label={isMembership ? copy.join : copy.book}
+                  title={checkoutTerms.title}
+                  points={
+                    isMembership
+                      ? membershipCheckoutPoints
+                      : checkoutTerms.points.filter(
+                          (p) => offer.bookingFee || !p.includes("booking fee"),
+                        )
+                  }
+                  agree={checkoutTerms.agree}
+                  termsLink={checkoutTerms.termsLink}
+                />
               ) : null}
               <a
                 href={quoteHref}

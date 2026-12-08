@@ -16,7 +16,14 @@ export type Price =
   | { kind: "free" };
 
 export type CategoryKey =
-  "repairs" | "plans" | "membership" | "family" | "learn" | "packs" | "projects";
+  | "repairs"
+  | "plans"
+  | "membership"
+  | "family"
+  | "resilience"
+  | "learn"
+  | "packs"
+  | "projects";
 
 /** What the paid Shopify line becomes: a job, a membership, or a seat (no job). */
 export type ProductKind = "service" | "membership" | "event" | "info";
@@ -37,6 +44,8 @@ export type Offer = {
   wave: 1 | 2 | 3;
   /** One of the six to sell first. */
   lead?: boolean;
+  /** Booked without the booking fee (assessment visits, which are credited to the job). */
+  noBookingFee?: true;
 };
 
 export const categories: Record<
@@ -60,7 +69,7 @@ export const categories: Record<
   membership: {
     title: "Membership",
     short: "Membership",
-    intro: "A yearly home check, a record of everything done, priority booking and no service fee.",
+    intro: "A yearly home check, a record of everything done, priority booking and no booking fee.",
     image: "home-exterior.png",
   },
   family: {
@@ -84,6 +93,13 @@ export const categories: Record<
       "Before the rains, before winter, before a holiday, a move or a sale: one visit that covers the list.",
     image: "services/holiday-watch.png",
   },
+  resilience: {
+    title: "Power, water and smart home",
+    short: "Power and water",
+    intro:
+      "Backup water, backup power and smart-home kit, installed properly and looked after every year, so the house keeps working through an outage.",
+    image: "services/water.png",
+  },
   projects: {
     title: "Projects with architects",
     short: "Projects",
@@ -97,6 +113,7 @@ export const categoryOrder: CategoryKey[] = [
   "repairs",
   "membership",
   "family",
+  "resilience",
   "plans",
   "packs",
   "learn",
@@ -472,11 +489,11 @@ export const offers: Offer[] = [
     category: "membership",
     trade: "Membership",
     kind: "membership",
-    summary: "For most households: a yearly home check, your home record and no service fee.",
+    summary: "For most households: a yearly home check, your home record and no booking fee.",
     includes: [
       "One home check a year",
       "Home record",
-      "No service fee on jobs",
+      "No booking fee on jobs",
       "6-month workmanship guarantee",
       "Priority booking",
       "Two workshop seats",
@@ -514,7 +531,6 @@ export const offers: Offer[] = [
     includes: [
       "Two home checks a year",
       "Any two service plans",
-      "12-month workmanship guarantee",
       "Same-day booking where possible",
       "Two weeks of holiday home watch",
       "Home manual",
@@ -907,6 +923,107 @@ export const offers: Offer[] = [
     image: "services/standard-designs.png",
     wave: 3,
   },
+
+  // ── Added 9 Dec 2026 from the business model review. PROPOSED prices, like the repairs above:
+  // the owner confirms them from contractor rate cards before launch.
+  {
+    handle: "assessment-visit",
+    title: "Assessment visit for a quote",
+    category: "projects",
+    trade: "Home checks",
+    kind: "service",
+    summary:
+      "For work that can't be priced from a photo: a visit, measurements and a written fixed quote. The fee comes off the job if you go ahead.",
+    includes: ["Visit and measurements", "Written fixed quote", "Fee credited to the job"],
+    price: { kind: "fixed", cents: R(450) },
+    image: "services/handyman.png",
+    wave: 1,
+    noBookingFee: true,
+  },
+  {
+    handle: "family-command-centre",
+    title: "Family command centre",
+    category: "family",
+    trade: "Family fit-out",
+    kind: "service",
+    summary:
+      "One place for the family's week: a calendar screen or board mounted where everyone passes, set up with school, sport and chores.",
+    includes: [
+      "Mounting and hidden cables",
+      "Set up with the family's calendars",
+      "Charging shelf and school-bag hooks",
+    ],
+    price: { kind: "from", cents: R(1450) },
+    image: "services/home-manual.png",
+    wave: 1,
+  },
+  {
+    handle: "growing-up-room-refresh",
+    title: "Growing-up room refresh",
+    category: "family",
+    trade: "Family fit-out",
+    kind: "service",
+    summary:
+      "Once a year the room catches up with the child: furniture re-anchored, lighting, storage and blinds changed for their age.",
+    includes: [
+      "Furniture re-anchored to the wall",
+      "Lighting and blinds for sleep and study",
+      "Storage moved to their height",
+    ],
+    price: { kind: "from", cents: R(2450) },
+    image: "services/study-corner.png",
+    wave: 2,
+  },
+  {
+    handle: "water-backup-system",
+    title: "Water backup system",
+    category: "resilience",
+    trade: "Water",
+    kind: "info",
+    summary:
+      "A tank, pump and filter sized to your home, so taps and toilets keep working when the municipal supply stops.",
+    includes: ["Sized to your household", "HOA rules checked first", "Pump and changeover fitted"],
+    price: { kind: "quote" },
+    image: "services/water.png",
+    wave: 1,
+  },
+  {
+    handle: "water-backup-service",
+    title: "Water backup service",
+    category: "resilience",
+    trade: "Water",
+    kind: "service",
+    summary: "Tank, pump and filter looked after once a year, so the backup works on the day you need it.",
+    includes: ["Tank and inlet cleaned", "Pump and pressure checked", "Filter changed"],
+    price: { kind: "fixed", cents: R(950), unit: "a year" },
+    image: "services/water.png",
+    wave: 1,
+  },
+  {
+    handle: "backup-power-check",
+    title: "Backup power check",
+    category: "resilience",
+    trade: "Solar, inverters and batteries",
+    kind: "service",
+    summary: "Inverter, batteries and changeover tested, with a written finding and a price for anything that needs fixing.",
+    includes: ["Battery health test", "Changeover tested under load", "Written finding"],
+    price: { kind: "fixed", cents: R(1250) },
+    image: "services/solar.png",
+    wave: 1,
+  },
+  {
+    handle: "smart-home-setup",
+    title: "Smart home set-up",
+    category: "resilience",
+    trade: "Handyman",
+    kind: "service",
+    summary:
+      "Cameras, smart plugs and Wi-Fi that reaches every room, installed, connected and explained to the whole family.",
+    includes: ["Wi-Fi coverage checked room by room", "Devices mounted and connected", "Shown how to use them"],
+    price: { kind: "from", cents: R(1450) },
+    image: "services/handyman.png",
+    wave: 2,
+  },
 ];
 
 export function offerByHandle(handle: string): Offer | undefined {
@@ -923,6 +1040,18 @@ export function isBuyable(o: Offer): boolean {
     (o.kind === "service" || o.kind === "membership" || o.kind === "event") &&
     (o.price.kind === "fixed" || o.price.kind === "from")
   );
+}
+
+/**
+ * The booking fee added to every job booked by a non-member (business model review, 9 Dec 2026).
+ * Members pay none: a members-only Shopify discount takes it off at checkout. PROPOSED amount.
+ * It is its own Shopify product tagged `fee`, so the paid-order webhook never makes a job from it.
+ */
+export const bookingFee = { handle: "booking-fee", title: "Booking fee", cents: R(99) } as const;
+
+/** Jobs that carry the booking fee: bookable one-off services, not plans, packs of plans or seats. */
+export function takesBookingFee(o: Offer): boolean {
+  return o.kind === "service" && isBuyable(o) && o.category !== "plans" && !o.noBookingFee;
 }
 
 /** "R 1 450", "From R 1 950", "R 450 a week", "Quote", "Free". */

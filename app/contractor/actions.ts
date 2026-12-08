@@ -40,10 +40,33 @@ const MOVES = {
   },
 } as const;
 
+/** The contractor business accepts the contractor agreement once, before its first job. */
+export async function acceptAgreement() {
+  const viewer = await requireRole("contractor", "/contractor");
+  if (!viewer.contractorId) redirect("/contractor");
+  const db = createAdminClient();
+  await db
+    .from("contractors")
+    .update({ agreement_accepted_at: new Date().toISOString() })
+    .eq("id", viewer.contractorId)
+    .is("agreement_accepted_at", null);
+  revalidatePath("/contractor");
+  redirect(`/contractor?done=${encodeURIComponent("Thank you. The agreement is accepted.")}`);
+}
+
 export async function contractorMove(form: FormData) {
   const { viewer, db, job } = await ownJob(form);
   const move = z.enum(["accept", "decline", "checkin", "complete"]).safeParse(form.get("move"));
   if (!move.success) back(job.id, "error", "Unknown action");
+  if (move.data === "accept") {
+    const { data: firm } = await db
+      .from("contractors")
+      .select("agreement_accepted_at")
+      .eq("id", job.contractor_id)
+      .maybeSingle();
+    if (!firm?.agreement_accepted_at)
+      back(job.id, "error", "Accept the contractor agreement on your jobs page first");
+  }
   const m = MOVES[move.data!];
   const r = await transitionJob(
     db,

@@ -38,6 +38,19 @@ export function checkoutUrlFor(storeDomain: string, variantGid: string): string 
   return `https://${storeDomain}/cart/${numericId(variantGid)}:1`;
 }
 
+/**
+ * Adds one booking fee to a checkout link: Shopify cart permalinks take several
+ * "variant:quantity" pairs, so the resident sees the job and the fee as two lines.
+ * Both links must be cart permalinks on the same store; otherwise the job link is returned as is.
+ */
+export function withBookingFee(checkoutUrl: string, feeUrl: string | null): string {
+  if (!feeUrl) return checkoutUrl;
+  const job = /^(https:\/\/[^/]+\/cart\/)(\d+:\d+)$/.exec(checkoutUrl);
+  const fee = /^(https:\/\/[^/]+\/cart\/)(\d+:\d+)$/.exec(feeUrl);
+  if (!job || !fee || job[1] !== fee[1]) return checkoutUrl;
+  return `${job[1]}${job[2]},${fee[2]}`;
+}
+
 /** Fallback photographs from ASSETS.md, by trade (the product type in Shopify). */
 const TRADE_IMAGES: Record<string, string> = {
   plumbing: "plumbing-geysers.png",

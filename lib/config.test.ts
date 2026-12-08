@@ -6,6 +6,7 @@ describe("readConfig", () => {
     expect(readConfig({})).toEqual({
       COMMISSION_RATE: 0.14,
       GUARANTEE_DAYS: 90,
+      MEMBER_GUARANTEE_DAYS: 180,
       AUTO_SIGNOFF_HOURS: 48,
     });
   });
@@ -16,6 +17,7 @@ describe("readConfig", () => {
     ).toEqual({
       COMMISSION_RATE: 0.12,
       GUARANTEE_DAYS: 180,
+      MEMBER_GUARANTEE_DAYS: 180,
       AUTO_SIGNOFF_HOURS: 24,
     });
   });

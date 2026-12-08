@@ -1,8 +1,9 @@
 import "server-only";
-import { isBuyable, offers, priceLabel, type Offer } from "@/content/catalogue";
+import { bookingFee, isBuyable, offers, priceLabel, takesBookingFee, type Offer } from "@/content/catalogue";
 import { listCheckoutLinks, type CheckoutLink } from "@/lib/shopify";
+import { withBookingFee } from "@/lib/shopify/map";
 
-export type OfferView = Offer & { label: string; checkoutUrl: string | null };
+export type OfferView = Offer & { label: string; checkoutUrl: string | null; bookingFee: boolean };
 
 /**
  * The catalogue with live Shopify checkout links merged in by handle.
@@ -21,7 +22,14 @@ export async function loadOffers(): Promise<{ items: OfferView[]; shopifyOk: boo
     shopifyOk,
     items: offers.map((o) => {
       const link = isBuyable(o) ? links.get(o.handle) : undefined;
-      return { ...o, label: priceLabel(o.price), checkoutUrl: link?.checkoutUrl ?? null };
+      const fee = takesBookingFee(o) ? (links.get(bookingFee.handle)?.checkoutUrl ?? null) : null;
+      const url = link?.checkoutUrl ?? null;
+      return {
+        ...o,
+        label: priceLabel(o.price),
+        checkoutUrl: url ? withBookingFee(url, fee) : null,
+        bookingFee: Boolean(url && fee),
+      };
     }),
   };
 }

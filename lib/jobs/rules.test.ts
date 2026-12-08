@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  guaranteeDays,
   JOB_STATUSES,
   TRANSITIONS,
   canTransition,
@@ -210,5 +211,19 @@ describe("payoutsCsv", () => {
     expect(lines[0]).toBe("Contractor,Bank,Account,Branch,Amount (R),Job references");
     expect(lines[1]).toBe('"Smith, ""Pipes"" & Co",FNB,123,250655,1247.00,HC-1001 HC-1002');
     expect(lines[2]).toBe("'=HYPERLINK(1),,,,0.05,");
+  });
+});
+
+describe("guaranteeDays", () => {
+  const days = { base: 90, member: 180 };
+  it("gives the base guarantee to a home with no membership", () => {
+    expect(guaranteeDays(null, "2026-12-09", days)).toBe(90);
+  });
+  it("gives the member guarantee when the membership covers the sign-off date", () => {
+    expect(guaranteeDays("2027-03-01", "2026-12-09", days)).toBe(180);
+    expect(guaranteeDays("2026-12-09", "2026-12-09", days)).toBe(180);
+  });
+  it("gives the base guarantee when the membership ran out before sign-off", () => {
+    expect(guaranteeDays("2026-12-08", "2026-12-09", days)).toBe(90);
   });
 });
