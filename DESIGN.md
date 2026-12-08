@@ -4,6 +4,9 @@ This file is the source of truth for how the platform looks and moves. Agents mu
 
 ## 1. The feel in one sentence
 
+> **Update, 8 December 2026.** On the home page, the living hero and the pinned four-step story are now one **scroll film** (`components/site/home/film.tsx`). Scene 0 is the hook and must sell before any scroll: the dawn-kitchen photo, "Never chase a contractor again.", the WhatsApp and Book buttons, and three trust ticks. Then four fast cuts, each with one word ("One message.", "Cleared.", "Fixed.", "Done.") and a real HTML card over the photo: a WhatsApp chat, the checks list, the before-and-after note and the job card with Sign off. Text never goes into generated images or video. Each scene takes a short silent clip later (`ASSETS.md`).
+
+
 Cinematic, tactile and calm: a dark, film-lit public website that tells the story as you scroll, with Apple-style liquid glass floating over it, carried into a light, fast and easy app for customers, contractors and staff.
 
 ### Signature moments

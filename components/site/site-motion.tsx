@@ -40,13 +40,7 @@ export function SiteMotion() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const cleanups = [
-          setupHero(),
-          setupStory(),
-          setupStatement(),
-          setupBento(),
-          setupReveals(),
-        ];
+        const cleanups = [setupFilm(), setupStatement(), setupBento(), setupReveals()];
         return () => cleanups.forEach((fn) => fn?.());
       });
       mm.add(`${MOTION_OK} and (min-width: 768px)`, () => setupStack());
@@ -62,52 +56,63 @@ export function SiteMotion() {
 
 type Cleanup = (() => void) | undefined;
 
-function setupHero(): Cleanup {
-  const hero = document.querySelector<HTMLElement>("[data-hero]");
-  if (!hero) return;
-  const lines = hero.querySelectorAll("[data-mask-line] > span");
-  gsap.from(lines, { yPercent: 100, duration: 0.9, ease: EASE_OUT, stagger: 0.08 });
-  gsap
-    .timeline({
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
-    })
-    .to("[data-hero-media]", { scale: 0.92, borderRadius: 24, ease: "none" }, 0)
-    .to("[data-hero-shade]", { opacity: 0.3, ease: "none" }, 0)
-    .to("[data-hero-copy]", { y: -60, opacity: 0, ease: "none" }, 0);
-  return undefined;
-}
+/**
+ * Home page scroll film: pins one screen and cuts between the scenes as you scroll,
+ * fast like a phone video. Each scene's photo slowly settles (Ken Burns), its word and
+ * card slide in, and chat bubbles or check marks arrive one after another.
+ */
+function setupFilm(): Cleanup {
+  const film = document.querySelector<HTMLElement>("[data-film]");
+  if (!film) return;
+  const stage = film.querySelector<HTMLElement>("[data-film-stage]");
+  const scenes = gsap.utils.toArray<HTMLElement>("[data-film-scene]", film);
+  const rail = film.querySelector<HTMLElement>("[data-film-rail]");
+  if (!stage || scenes.length === 0) return;
 
-function setupStory(): Cleanup {
-  const story = document.querySelector<HTMLElement>("[data-story]");
-  if (!story) return;
-  const stage = story.querySelector<HTMLElement>("[data-story-stage]");
-  const steps = gsap.utils.toArray<HTMLElement>("[data-story-step]", story);
-  const rail = story.querySelector<HTMLElement>("[data-story-rail]");
-  if (!stage || steps.length === 0) return;
-
-  story.classList.add("story--cinematic");
-  gsap.set(steps.slice(1), { autoAlpha: 0 });
-  gsap.set(gsap.utils.toArray("[data-story-img]", story), { scale: 1.08 });
-  if (rail) gsap.set(rail, { scaleY: 1 / steps.length, transformOrigin: "top" });
+  film.classList.add("film--cinematic");
+  gsap.from(film.querySelectorAll("[data-mask-line] > span"), {
+    yPercent: 100,
+    duration: 0.9,
+    ease: EASE_OUT,
+    stagger: 0.08,
+  });
+  gsap.set(scenes.slice(1), { autoAlpha: 0 });
+  gsap.set(gsap.utils.toArray("[data-film-media]", film), { scale: 1.1 });
+  if (rail) gsap.set(rail, { scaleY: 1 / scenes.length, transformOrigin: "top" });
 
   const tl = gsap.timeline({
-    scrollTrigger: { trigger: stage, start: "top top", end: "+=300%", pin: true, scrub: 0.6 },
+    scrollTrigger: {
+      trigger: stage,
+      start: "top top",
+      end: `+=${scenes.length * 60}%`,
+      pin: true,
+      scrub: 0.4,
+    },
   });
-  steps.forEach((step, i) => {
-    const img = step.querySelector("[data-story-img]");
-    if (img) tl.to(img, { scale: 1, duration: 1, ease: "none" }, i);
-    const prev = steps[i - 1];
-    if (prev) {
-      tl.to(prev, { autoAlpha: 0, duration: 0.25 }, i - 0.15).to(
-        step,
-        { autoAlpha: 1, duration: 0.25 },
-        i - 0.15,
-      );
-      if (rail)
-        tl.to(rail, { scaleY: (i + 1) / steps.length, duration: 0.25, ease: "none" }, i - 0.15);
+  scenes.forEach((scene, i) => {
+    const media = scene.querySelector("[data-film-media]");
+    if (media) tl.to(media, { scale: 1, duration: 1, ease: "none" }, i);
+    if (i === 0) {
+      const copy = scene.querySelector("[data-film-copy]");
+      if (copy) tl.to(copy, { y: -40, autoAlpha: 0, duration: 0.3 }, 0.45);
+      return;
     }
+    const at = i - 0.25;
+    tl.to(scenes[i - 1]!, { autoAlpha: 0, duration: 0.2 }, at).to(
+      scene,
+      { autoAlpha: 1, duration: 0.2 },
+      at,
+    );
+    const word = scene.querySelector("[data-film-word]");
+    const card = scene.querySelector("[data-film-card]");
+    const bubbles = scene.querySelectorAll("[data-film-bubble]");
+    if (word) tl.from(word, { yPercent: 40, autoAlpha: 0, duration: 0.25 }, at + 0.05);
+    if (card) tl.from(card, { y: 30, autoAlpha: 0, duration: 0.25 }, at + 0.15);
+    if (bubbles.length)
+      tl.from(bubbles, { y: 12, autoAlpha: 0, duration: 0.15, stagger: 0.1 }, at + 0.25);
+    if (rail) tl.to(rail, { scaleY: (i + 1) / scenes.length, duration: 0.2, ease: "none" }, at);
   });
-  return () => story.classList.remove("story--cinematic");
+  return () => film.classList.remove("film--cinematic");
 }
 
 function setupStatement(): Cleanup {

@@ -330,71 +330,6 @@
     }
   }
 
-  /* Four-step story. Plain list by default; the motion controller adds .story--cinematic. */
-  .story-stage {
-    position: relative;
-  }
-  .story-rail {
-    display: none;
-  }
-  .story--cinematic .story-stage {
-    height: 100svh;
-    overflow: hidden;
-  }
-  .story--cinematic .story-steps {
-    position: absolute;
-    inset: 0;
-    max-width: none;
-    padding: 0;
-  }
-  .story--cinematic .story-step {
-    position: absolute;
-    inset: 0;
-    display: block;
-  }
-  .story--cinematic .story-frame {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
-    border-radius: 0;
-  }
-  .story--cinematic .story-caption {
-    position: absolute;
-    left: 1.5rem;
-    right: 1.5rem;
-    bottom: 6.5rem;
-    margin: 0;
-  }
-  .story--cinematic .story-rail {
-    display: block;
-    position: absolute;
-    right: 1.5rem;
-    top: 25%;
-    height: 50%;
-    width: 2px;
-    border-radius: var(--r-pill);
-    background: color-mix(in srgb, var(--night-ink) 25%, transparent);
-  }
-  .story-rail-fill {
-    display: block;
-    height: 100%;
-    width: 100%;
-    border-radius: inherit;
-    background: var(--night-ink);
-    transform-origin: top;
-  }
-  @media (min-width: 768px) {
-    .story--cinematic .story-caption {
-      left: max(2rem, calc((100vw - 72rem) / 2 + 1.5rem));
-      right: auto;
-      bottom: 3rem;
-      width: 28rem;
-    }
-    .story--cinematic .story-rail {
-      right: 2.5rem;
-    }
-  }
-
   /* Bento details: loop only while on screen. */
   .bento-pulse::after {
     content: "";
@@ -451,4 +386,150 @@
 /* Soft crossfade on full page loads where the browser supports it. */
 @view-transition {
   navigation: auto;
+}
+
+@layer components {
+  .film-cta-primary {
+    display: inline-flex;
+    height: 3rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 0 1.5rem;
+    font-weight: 600;
+  }
+  .film-cta-secondary {
+    display: inline-flex;
+    height: 3rem;
+    align-items: center;
+    border-radius: var(--r-pill);
+    padding: 0 1.5rem;
+    font-weight: 500;
+  }
+}
+
+/*
+ * Home page scroll film. Outside the layers on purpose: unlayered rules beat Tailwind
+ * utilities, so the pinned layout can override the plain-column layout.
+ * Plain (no JS, reduced motion): a column of full-screen scenes.
+ * Cinematic (.film--cinematic, added by site-motion.tsx): one pinned screen, scenes stacked.
+ */
+.film-stage {
+  position: relative;
+}
+.film-scene {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+}
+.film-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--night) 55%, transparent), transparent 30%),
+    linear-gradient(to top, color-mix(in srgb, var(--night) 80%, transparent), transparent 45%);
+}
+.film-scrim--hook {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--night) 92%, transparent) 0%,
+    color-mix(in srgb, var(--night) 55%, transparent) 50%,
+    transparent 75%
+  );
+}
+.film-hook {
+  position: relative;
+  min-height: 100svh;
+  padding-top: 7rem;
+  padding-bottom: 7.5rem;
+}
+.film-content {
+  position: relative;
+  min-height: 100svh;
+}
+.film-word {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  top: 6.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.film-card {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 6.5rem;
+  display: flex;
+  justify-content: center;
+}
+.film-rail {
+  display: none;
+}
+@media (min-width: 768px) {
+  .film-scrim {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--night) 70%, transparent) 0%, transparent 55%),
+      linear-gradient(to top, color-mix(in srgb, var(--night) 55%, transparent), transparent 40%);
+  }
+  .film-scrim--hook {
+    background:
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--night) 85%, transparent) 0%,
+        color-mix(in srgb, var(--night) 55%, transparent) 38%,
+        transparent 65%
+      ),
+      linear-gradient(to top, color-mix(in srgb, var(--night) 55%, transparent), transparent 40%);
+  }
+  .film-hook {
+    padding-bottom: 12vh;
+  }
+  .film-word {
+    top: auto;
+    bottom: 12vh;
+    font-size: 96px;
+  }
+  .film-card {
+    left: auto;
+    right: 1.5rem;
+    top: 22vh;
+    bottom: auto;
+    width: 23rem;
+    justify-content: flex-end;
+  }
+}
+
+.film--cinematic .film-stage {
+  height: 100svh;
+  overflow: hidden;
+}
+.film--cinematic .film-scene {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+.film--cinematic .film-rail {
+  display: block;
+  position: absolute;
+  right: 1rem;
+  top: 30%;
+  height: 40%;
+  width: 2px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--night-ink) 25%, transparent);
+}
+.film-rail-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--night-ink);
+  transform-origin: top;
 }

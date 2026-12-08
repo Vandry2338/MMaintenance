@@ -4,9 +4,21 @@ import { join } from "node:path";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
+/**
+ * The file actually present in public/media for a name from ASSETS.md, or null.
+ * A ".png" name also matches a web-sized ".jpg" or ".webp" copy with the same name,
+ * so photos can be committed compressed without renaming them everywhere.
+ */
+export function resolveMedia(file: string): string | null {
+  const candidates = /\.png$/i.test(file)
+    ? [file, file.replace(/\.png$/i, ".jpg"), file.replace(/\.png$/i, ".webp")]
+    : [file];
+  return candidates.find((c) => existsSync(join(process.cwd(), "public", "media", c))) ?? null;
+}
+
 /** True when the owner has added the file to public/media (TASKS.md H4c). Checked at build time. */
 export function hasMedia(file: string): boolean {
-  return existsSync(join(process.cwd(), "public", "media", file));
+  return resolveMedia(file) !== null;
 }
 
 /**
@@ -19,22 +31,27 @@ export function MediaImage({
   sizes,
   priority = false,
   className,
+  objectPosition,
 }: {
   file: string;
   alt: string;
   sizes: string;
   priority?: boolean;
   className?: string;
+  /** Keeps the subject in frame when a wide photo is cropped for a phone, e.g. "60% 50%". */
+  objectPosition?: string;
 }) {
-  if (hasMedia(file)) {
+  const resolved = resolveMedia(file);
+  if (resolved) {
     return (
       <Image
-        src={`/media/${file}`}
+        src={`/media/${resolved}`}
         alt={alt}
         fill
         sizes={sizes}
         priority={priority}
         className={cn("object-cover", className)}
+        style={objectPosition ? { objectPosition } : undefined}
       />
     );
   }
@@ -44,7 +61,9 @@ export function MediaImage({
       aria-label={alt}
       className={cn("media-placeholder absolute inset-0", className)}
     >
-      <span className="t-label absolute left-4 right-4 top-4 text-right opacity-50">Photo to come: {file}</span>
+      <span className="t-label absolute left-4 right-4 top-4 text-right opacity-50">
+        Photo to come: {file}
+      </span>
     </div>
   );
 }
