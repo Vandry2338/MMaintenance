@@ -34,11 +34,10 @@ const easeOut = (t: number): number => 1 - Math.pow(1 - t, 3);
 const smooth = (t: number): number => t * t * (3 - 2 * t);
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 
-function readTheme(): { color: string; alpha: number } {
-  const root = document.documentElement;
-  const color =
-    getComputedStyle(root).getPropertyValue("--foreground").trim() || "black";
-  const dark = root.classList.contains("dark");
+// Reads the colour where the field is drawn, so a field inside a black stage draws light dots.
+function readTheme(el: HTMLElement): { color: string; alpha: number } {
+  const color = getComputedStyle(el).getPropertyValue("--foreground").trim() || "black";
+  const dark = el.closest(".stage-dark") !== null;
   return { color, alpha: dark ? ALPHA_DARK : ALPHA_LIGHT };
 }
 
@@ -58,7 +57,7 @@ function createField(
   let cx = 0;
   let cy = 0;
   let fieldR = 1;
-  let theme = readTheme();
+  let theme = readTheme(canvas);
 
   let px = 0;
   let py = 0;
@@ -153,7 +152,7 @@ function createField(
   ro.observe(stage);
 
   const mo = new MutationObserver(() => {
-    theme = readTheme();
+    theme = readTheme(canvas);
     if (reducedMotion) draw(0);
   });
   mo.observe(document.documentElement, {

@@ -10,7 +10,7 @@ export function FinalCta({ whatsapp }: { whatsapp: string | null }): ReactNode {
   return (
     <section
       aria-labelledby="cta-heading"
-      className="relative overflow-hidden pt-[14rem] pb-32 sm:pt-[25rem] sm:pb-40"
+      className="stage-dark relative overflow-hidden pt-[14rem] pb-32 sm:pt-[25rem] sm:pb-40"
     >
       <DotField stageId="cta-copy" alpha={0.6} />
       <ImageHelix stageId="cta-heading" />

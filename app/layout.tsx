@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { mono, sans, serif } from "./fonts";
+import { mono, sans } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZA" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en-ZA" className={`${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -382,7 +382,7 @@ export function Nav(): ReactNode {
               >
                 <Link
                   href={SIGN_IN_URL}
-                  className="mr-2 inline-flex h-11 items-center rounded-xl bg-background/70 px-4 text-sm font-medium whitespace-nowrap text-foreground backdrop-blur transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="mr-2 inline-flex h-11 items-center rounded-xl bg-foreground px-4 text-sm font-medium whitespace-nowrap text-background/85 shadow-[var(--shadow-float)] transition-colors hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {SIGN_IN_LABEL}
                 </Link>

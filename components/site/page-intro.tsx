@@ -1,8 +1,9 @@
 import { MediaImage } from "./media";
 
 /**
- * Inner-page header in the Imageworks style: mono eyebrow, large serif title, and the page's own
- * photograph in a rounded panel, so every page opens differently while staying one brand.
+ * Inner-page header: the page's own photograph full-bleed on a black stage, a dark scrim for
+ * legibility, an amber mono eyebrow and a large headline. Without a photograph it is a plain
+ * black stage with the amber glow.
  */
 export function PageIntro({
   label,
@@ -16,26 +17,29 @@ export function PageIntro({
   image?: { file: string; alt: string };
 }) {
   return (
-    <section className="relative overflow-hidden bg-bg px-6 pb-16 pt-28 md:pb-24 md:pt-36">
-      <div aria-hidden className="ember-glow pointer-events-none absolute -left-1/4 -top-56 h-[40rem] w-[90%]" />
-      <div
-        className={`relative mx-auto grid max-w-6xl gap-10 ${image ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end" : ""}`}
-      >
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">{label}</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-[clamp(2.75rem,6vw,5.25rem)] leading-[1] tracking-[-0.025em] text-balance">
-            {title}
-          </h1>
-          {intro ? (
-            <p className="mt-6 max-w-xl text-[17px] leading-7 text-pretty text-ink-muted md:text-[19px] md:leading-8">
-              {intro}
-            </p>
-          ) : null}
-        </div>
-        {image ? (
-          <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-surface-warm shadow-card">
-            <MediaImage file={image.file} alt={image.alt} sizes="(min-width: 1024px) 50vw, 100vw" priority />
+    <section className="stage-dark relative isolate flex min-h-[72svh] items-end overflow-hidden px-6 pb-14 pt-32 md:min-h-[78svh] md:pb-20">
+      {image ? (
+        <>
+          <div className="absolute inset-0 -z-10">
+            <MediaImage file={image.file} alt={image.alt} sizes="100vw" priority />
           </div>
+          <div aria-hidden className="page-intro-scrim absolute inset-0 -z-10" />
+        </>
+      ) : (
+        <div aria-hidden className="ember-glow pointer-events-none absolute -left-1/4 -top-56 -z-10 h-[40rem] w-[90%]" />
+      )}
+      <div className="mx-auto w-full max-w-6xl">
+        <p className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-accent">
+          <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+          {label}
+        </p>
+        <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.75rem,6.4vw,5.75rem)] leading-[0.98] text-balance">
+          {title}
+        </h1>
+        {intro ? (
+          <p className="mt-6 max-w-xl text-[17px] leading-7 text-pretty text-ink-muted md:text-[19px] md:leading-8">
+            {intro}
+          </p>
         ) : null}
       </div>
     </section>

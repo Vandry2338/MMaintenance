@@ -20,7 +20,7 @@ export function Hero({ whatsapp }: { whatsapp: string | null }): ReactNode {
     <section
       id="hero"
       aria-label="Hero"
-      className="relative grid min-h-[100dvh] grid-rows-[1fr_auto_calc(var(--u)*12)_auto_1fr] [overflow-x:clip] [--u:2.2vw] sm:[--u:1.5vw] lg:[--u:min(1vw,16px)]"
+      className="stage-dark relative grid min-h-[100dvh] grid-rows-[1fr_auto_calc(var(--u)*12)_auto_1fr] [overflow-x:clip] [--u:2.2vw] sm:[--u:1.5vw] lg:[--u:min(1vw,16px)]"
     >
       <DotField stageId="hero-stage" />
       <ImageArc stageId="hero-stage" onSettled={onSettled} />

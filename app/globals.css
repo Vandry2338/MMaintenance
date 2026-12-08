@@ -6,50 +6,52 @@
  */
 
 /*
- * "Ember": warm bone and espresso with burnt-orange gradients (owner's direction, 8 Dec 2026).
- * Layout, type pairing and motion follow the React Bits Imageworks template.
+ * "Amber": Apple-style neutrals (#f5f5f7, #1d1d1f, black stages) with a gold-to-burnt-amber
+ * gradient (owner's direction, 8 Dec 2026: "Apple-like", "IBM", "better colours", and the
+ * dark amber look of the SiteScape reference). Layout and motion follow React Bits Imageworks.
  */
 :root {
-  --bg: #f5f1eb;
-  --surface: #fffdfa;
-  --surface-warm: #ece4d9;
-  --ink: #1b1512;
-  --ink-muted: #6b5f57;
-  --night: #15100d;
-  --night-ink: #f7f1ea;
-  --line: rgba(27, 21, 18, 0.12);
-  --accent: #b4471a;
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-warm: #ebebef;
+  --ink: #1d1d1f;
+  --ink-muted: #5e5e63;
+  --night: #000000;
+  --night-ink: #f5f5f7;
+  --line: rgba(29, 29, 31, 0.1);
+  --accent: #a85400;
   --accent-ink: #ffffff;
-  --good: #2f7a4a;
-  --warn: #a8500a;
-  --bad: #b3261e;
+  --good: #1e7a3c;
+  --warn: #a85400;
+  --bad: #c0281d;
 
-  /* Burnt-orange gradient family. Used on the primary call to action, one glow per dark
-     section and the italic accent word in headlines; never as a page background. */
-  --ember-1: #f6b27a;
-  --ember-2: #e8763a;
-  --ember-3: #b4471a;
-  --ember-4: #5e1e0b;
-  --ember: linear-gradient(135deg, var(--ember-1) 0%, var(--ember-2) 38%, var(--ember-3) 72%, var(--ember-4) 100%);
-  --ember-text: linear-gradient(100deg, var(--ember-2) 0%, var(--ember-3) 55%, var(--ember-4) 100%);
-  --ember-glow: radial-gradient(45% 50% at 50% 50%, rgba(232, 118, 58, 0.32) 0%, rgba(180, 71, 26, 0.12) 45%, transparent 72%);
-  --dot: rgba(27, 21, 18, 0.16);
-  --shadow-cta: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 14px 34px -14px rgba(180, 71, 26, 0.55);
-  --shadow-card: 0 1px 2px rgba(27, 21, 18, 0.04), 0 18px 40px -24px rgba(27, 21, 18, 0.22);
-  --shadow-float: 0 12px 36px -14px rgba(27, 21, 18, 0.45);
-  --shadow-panel: 0 24px 70px -24px rgba(27, 21, 18, 0.6);
-  --shadow-lift: 0 24px 48px -12px rgba(27, 21, 18, 0.45);
-  --shadow-tile: 0 18px 40px -18px rgba(27, 21, 18, 0.7);
-  --shadow-deep: 0 28px 60px -32px rgba(27, 21, 18, 0.28);
-  --shadow-hair: 0 1px 2px rgba(27, 21, 18, 0.08);
+  /* Gold to burnt-amber gradient family. Used on the primary call to action, the accent word in
+     a headline and one glow per stage; never as a page background. */
+  --ember-1: #ffd27a;
+  --ember-2: #f7a531;
+  --ember-3: #e07818;
+  --ember-4: #a8450c;
+  --ember: linear-gradient(135deg, var(--ember-1) 0%, var(--ember-2) 45%, var(--ember-3) 100%);
+  --ember-text: linear-gradient(100deg, #d9730f 0%, #b85a0a 55%, #8a3c06 100%);
+  --ember-glow: radial-gradient(45% 50% at 50% 50%, rgba(247, 165, 49, 0.3) 0%, rgba(224, 120, 24, 0.1) 45%, transparent 72%);
+  --cta-ink: #1d1d1f;
+  --dot: rgba(29, 29, 31, 0.14);
+  --shadow-cta: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 14px 34px -14px rgba(224, 120, 24, 0.55);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.2);
+  --shadow-float: 0 12px 36px -14px rgba(0, 0, 0, 0.4);
+  --shadow-panel: 0 24px 70px -24px rgba(0, 0, 0, 0.55);
+  --shadow-lift: 0 24px 48px -12px rgba(0, 0, 0, 0.4);
+  --shadow-tile: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
+  --shadow-deep: 0 28px 60px -32px rgba(0, 0, 0, 0.26);
+  --shadow-hair: 0 1px 2px rgba(0, 0, 0, 0.08);
 
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 16px;
   --r-pill: 999px;
 
-  --shadow-sm: 0 12px 32px -24px rgba(27, 21, 18, 0.14);
-  --shadow-lg: 0 24px 60px -36px rgba(27, 21, 18, 0.22);
+  --shadow-sm: 0 12px 32px -24px rgba(0, 0, 0, 0.14);
+  --shadow-lg: 0 24px 60px -36px rgba(0, 0, 0, 0.22);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -58,9 +60,9 @@
   --dur-reveal: 600ms;
   --dur-hero: 800ms;
 
-  --glass-light-bg: rgba(255, 253, 250, 0.6);
+  --glass-light-bg: rgba(255, 255, 255, 0.6);
   --glass-light-border: rgba(255, 255, 255, 0.6);
-  --glass-dark-bg: rgba(21, 16, 13, 0.62);
+  --glass-dark-bg: rgba(0, 0, 0, 0.62);
   --glass-dark-border: rgba(255, 255, 255, 0.1);
   --glass-blur: blur(24px) saturate(160%);
 
@@ -76,20 +78,45 @@
 /* App screens follow the device setting. The public website's dark sections are fixed. */
 @media (prefers-color-scheme: dark) {
   [data-app] {
-    --bg: #15100d;
-    --surface: #1e1814;
-    --surface-warm: #261e19;
-    --ink: #f7f1ea;
-    --ink-muted: #b3a79e;
-    --line: rgba(247, 241, 234, 0.14);
-    --accent: #f08a4b;
-    --accent-ink: #1b1512;
+    --bg: #000000;
+    --surface: #161618;
+    --surface-warm: #1f1f22;
+    --ink: #f5f5f7;
+    --ink-muted: #a1a1a6;
+    --line: rgba(245, 245, 247, 0.14);
+    --accent: #f7a531;
+    --accent-ink: #1d1d1f;
     --good: #5cc48a;
     --warn: #f0a04b;
     --bad: #f2867f;
     --shadow-sm: 0 12px 32px -24px rgba(0, 0, 0, 0.6);
     --shadow-lg: 0 24px 60px -36px rgba(0, 0, 0, 0.7);
   }
+}
+
+/*
+ * Black stage, Apple style: a section with this class turns its own tokens dark, so the
+ * template components inside it need no colour changes.
+ */
+.stage-dark {
+  --bg: #000000;
+  --surface: #161618;
+  --surface-warm: #1c1c1e;
+  --ink: #f5f5f7;
+  --ink-muted: #a1a1a6;
+  --line: rgba(245, 245, 247, 0.14);
+  --accent: #f7a531;
+  --accent-ink: #1d1d1f;
+  --dot: rgba(245, 245, 247, 0.16);
+  --ember-text: linear-gradient(100deg, var(--ember-1) 0%, var(--ember-2) 50%, var(--ember-3) 100%);
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --muted: var(--surface-warm);
+  --muted-foreground: var(--ink-muted);
+  --border: var(--line);
+  --ring: var(--accent);
+  background: var(--bg);
+  color: var(--ink);
 }
 
 @theme inline {
@@ -118,10 +145,10 @@
   --color-ember-3: var(--ember-3);
   --color-ember-4: var(--ember-4);
 
-  --font-display: var(--font-instrument-serif), Georgia, serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);
@@ -159,27 +186,37 @@
 }
 
 @layer components {
+  /* Headlines: IBM Plex Sans semibold with tight tracking. Utilities (font-medium...) still win. */
+  .font-serif,
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  em.ember-text {
+    font-style: normal;
+  }
+
   /* Type scale (DESIGN.md section 3). Phone size first, desktop from 768px. */
   .t-display {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 50px;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
   }
   .t-h1 {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 42px;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
   }
   .t-h2 {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 36px;
+    font-weight: 600;
+    font-size: 34px;
     line-height: 1.1;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.025em;
   }
   .t-h3 {
     font-family: var(--font-sans);
@@ -206,13 +243,13 @@
   }
   @media (min-width: 768px) {
     .t-display {
-      font-size: 92px;
+      font-size: 88px;
     }
     .t-h1 {
-      font-size: 64px;
+      font-size: 60px;
     }
     .t-h2 {
-      font-size: 52px;
+      font-size: 48px;
     }
   }
   .measure {
@@ -497,8 +534,7 @@
   right: 1.5rem;
   top: 6.5rem;
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
+  font-weight: 600;
   font-size: 60px;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -622,7 +658,7 @@
   transform-origin: top;
 }
 
-/* Ember utilities: the only places the gradient is allowed (see :root). */
+/* Amber gradient utilities: the only places the gradient is allowed (see :root). */
 .ember-text {
   background: var(--ember-text);
   -webkit-background-clip: text;
@@ -636,7 +672,7 @@
   background: var(--ember);
   background-size: 160% 160%;
   background-position: 30% 50%;
-  color: var(--accent-ink);
+  color: var(--cta-ink);
   box-shadow: var(--shadow-cta);
   transition: background-position 600ms var(--ease-out), transform var(--dur-press) var(--ease-out);
 }
@@ -648,4 +684,11 @@
 }
 .shadow-card {
   box-shadow: var(--shadow-card);
+}
+
+/* Inner-page header: keeps the headline legible over any photograph. */
+.page-intro-scrim {
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--night) 92%, transparent) 0%, color-mix(in srgb, var(--night) 55%, transparent) 45%, color-mix(in srgb, var(--night) 25%, transparent) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--night) 60%, transparent) 0%, transparent 70%);
 }

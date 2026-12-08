@@ -173,7 +173,7 @@ export function Footer(): ReactNode {
     <footer
       ref={ref}
       aria-labelledby="footer-heading"
-      className="relative overflow-hidden bg-background text-foreground"
+      className="stage-dark relative overflow-hidden bg-background text-foreground"
     >
       <h2 id="footer-heading" className="sr-only">
         Footer
