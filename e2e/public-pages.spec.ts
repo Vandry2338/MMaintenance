@@ -32,7 +32,7 @@ for (const p of PAGES) {
 
 const HOME_SECTIONS = [
   "Never chase a contractor again.",
-  "One message. We handle the rest.",
+  "One message.",
   "Twelve trades. One number.",
   "Checked before anyone is sent.",
   "Public liability insurance",
@@ -89,22 +89,31 @@ test.describe("with JavaScript turned off", () => {
   }
 });
 
-test("with motion on, the story holds on screen while the photo grows to full size", async ({
+test("with motion on, the hero film pins and moves through its scenes as you scroll", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Never chase a contractor again.");
   await expect(page.getByRole("link", { name: "WhatsApp a photo" })).toBeVisible();
-  const story = page.getByRole("region", { name: "How it starts" });
-  await story.scrollIntoViewIfNeeded();
-  const top = await story.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-  const height = await story.evaluate((el) => el.getBoundingClientRect().height);
-  // Halfway through the tall section the sticky stage is still pinned to the top of the screen.
-  await page.evaluate((y) => window.scrollTo(0, y), Math.round(top + height * 0.5));
-  await page.waitForTimeout(400);
-  const stage = await story.locator("> div").first().boundingBox();
+  const hero = page.locator("#hero");
+  // The first frame is drawn on the canvas before the film counts as ready.
+  await expect(hero).toHaveAttribute("data-state", "ready", { timeout: 15000 });
+  const travel = await hero.evaluate((el) => el.getBoundingClientRect().height - window.innerHeight);
+  expect(travel).toBeGreaterThan(0);
+  const beatOpacity = (text: string) =>
+    page
+      .locator(".ch-beat", { hasText: text })
+      .evaluate((el) => Number(getComputedStyle(el).opacity));
+  expect(await beatOpacity("06:12. Water through the kitchen light.")).toBeGreaterThan(0.9);
+  // About 43% of the way through, the stage is pinned and the "cleared" scene has taken over.
+  await page.evaluate((y) => window.scrollTo(0, y), Math.round(travel * 0.43));
+  await expect.poll(() => beatOpacity("Cleared at your gate."), { timeout: 10000 }).toBeGreaterThan(0.9);
+  expect(await beatOpacity("06:12. Water through the kitchen light.")).toBeLessThan(0.1);
+  const stage = await hero.locator("[data-hero-stage]").boundingBox();
   expect(Math.abs(stage?.y ?? 99)).toBeLessThan(2);
-  // Near the end the photo fills the screen and its caption is shown.
-  await page.evaluate((y) => window.scrollTo(0, y), Math.round(top + height * 0.9));
-  await expect(page.getByText("One message. We handle the rest.").first()).toBeVisible();
+  // Scrolling back brings the opening scene back: the film runs in reverse too.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect
+    .poll(() => beatOpacity("06:12. Water through the kitchen light."), { timeout: 10000 })
+    .toBeGreaterThan(0.9);
 });

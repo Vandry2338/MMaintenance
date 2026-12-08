@@ -1,0 +1,317 @@
+/*
+ * Cinematic Scroll kit styles (owner-supplied, 9 Dec 2026), on the site's tokens.
+ * Keep the hero's ancestors free of overflow, transform and containment, or sticky breaks.
+ */
+.ch-hero {
+  --ch-gutter: clamp(1.25rem, 5vw, 6rem);
+  position: relative;
+  background: var(--night);
+  color: var(--night-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.ch-hero,
+.ch-hero * {
+  box-sizing: border-box;
+}
+.ch-hero [hidden] {
+  display: none !important;
+}
+.ch-hero[data-initialized="true"]:not([data-static="true"]) {
+  height: 340vh;
+  height: 340svh;
+}
+.ch-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.ch-hero[data-initialized="true"]:not([data-static="true"]) .ch-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+.ch-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.ch-poster,
+.ch-media,
+.ch-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ch-poster,
+.ch-video {
+  object-fit: cover;
+}
+.ch-poster {
+  display: block;
+}
+.ch-media {
+  display: none;
+  opacity: 0;
+}
+.ch-hero[data-initialized="true"]:not([data-static="true"])[data-media="frames"] .ch-canvas,
+.ch-hero[data-initialized="true"]:not([data-static="true"])[data-media="video"] .ch-video {
+  display: block;
+}
+.ch-hero[data-enhanced="true"]:not([data-static="true"]) .ch-media {
+  opacity: 1;
+}
+.ch-shade {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--night) 72%, transparent),
+      color-mix(in srgb, var(--night) 30%, transparent) 70%,
+      color-mix(in srgb, var(--night) 10%, transparent)
+    ),
+    linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--night) 85%, transparent),
+      transparent 45%,
+      color-mix(in srgb, var(--night) 35%, transparent)
+    );
+}
+.ch-copy {
+  display: grid;
+  align-self: center;
+  width: 100%;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding: clamp(6rem, 17vh, 11rem) var(--ch-gutter) 2rem;
+  padding: clamp(6rem, 17svh, 11rem) var(--ch-gutter) 2rem;
+}
+.ch-summary,
+.ch-beats,
+.ch-beat {
+  grid-area: 1 / 1;
+}
+.ch-summary {
+  max-width: 70rem;
+}
+.ch-summary h1,
+.ch-beat-title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6.4vw, 6.75rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.ch-summary > p,
+.ch-beat-description {
+  max-width: 36rem;
+  margin: 1.4rem 0 0;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--night-ink) 90%, transparent);
+  text-wrap: pretty;
+}
+.ch-transcript {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2.5rem;
+  max-width: 54rem;
+  margin: 1.5rem 0 0;
+  padding-left: 1.25rem;
+}
+.ch-transcript li {
+  min-width: 0;
+  padding-left: 0.2rem;
+}
+.ch-transcript li::marker {
+  font-size: 0.75rem;
+}
+.ch-transcript h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ch-transcript p {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--night-ink) 85%, transparent);
+}
+.ch-beats {
+  display: none;
+}
+.ch-beat {
+  align-self: center;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.ch-hero[data-enhanced="true"]:not([data-static="true"]) .ch-beats {
+  display: grid;
+}
+.ch-hero[data-enhanced="true"]:not([data-static="true"]) .ch-summary,
+.ch-hero[data-initialized="true"]:not([data-static="true"]) .ch-transcript,
+.ch-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.ch-footer {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  width: 100%;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding: 0 var(--ch-gutter) max(2rem, env(safe-area-inset-bottom));
+}
+.ch-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 2rem);
+}
+.ch-skip,
+.ch-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.65rem 0;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--night-ink) 85%, transparent);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ch-skip:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.ch-toggle {
+  border: 0;
+  background: none;
+}
+.ch-toggle::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.ch-toggle[aria-pressed="true"]::before {
+  background: currentColor;
+}
+.ch-hero a:focus-visible,
+.ch-hero button:focus-visible {
+  outline: 3px solid var(--night-ink);
+  outline-offset: 5px;
+}
+
+@media (max-width: 640px) {
+  .ch-hero[data-initialized="true"]:not([data-static="true"]) {
+    height: 280vh;
+    height: 280svh;
+  }
+  .ch-copy {
+    padding-top: max(6.25rem, calc(env(safe-area-inset-top) + 5rem));
+    padding-bottom: 1.5rem;
+  }
+  .ch-summary h1,
+  .ch-beat-title {
+    font-size: clamp(2.35rem, 10.3vw, 4rem);
+  }
+  .ch-summary > p,
+  .ch-beat-description {
+    margin-top: 1.1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .ch-transcript {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .ch-footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .ch-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 1rem;
+  }
+  .ch-toggle {
+    justify-self: end;
+  }
+}
+@media (max-height: 600px) and (min-width: 641px) {
+  .ch-copy {
+    padding-top: 5.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .ch-summary h1,
+  .ch-beat-title {
+    font-size: clamp(2.5rem, 8vh, 4rem);
+    font-size: clamp(2.5rem, 8svh, 4rem);
+    max-width: 21ch;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-hero[data-initialized="true"]:not([data-static="true"]) {
+    height: auto;
+  }
+  .ch-hero[data-initialized="true"]:not([data-static="true"]) .ch-stage {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .ch-hero .ch-media,
+  .ch-hero .ch-beats {
+    display: none !important;
+  }
+  .ch-hero[data-enhanced="true"]:not([data-static="true"]) .ch-summary {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+  .ch-hero[data-initialized="true"]:not([data-static="true"]) .ch-transcript {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0 0 0 1.25rem;
+    margin: 1.5rem 0 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+}

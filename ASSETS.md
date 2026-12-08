@@ -108,3 +108,13 @@ natural light, no text or logos. Add the file, then set `photo` on the products 
 | `services/smart-geyser.png` | Smart geyser controller | A smart controller beside a geyser, with a phone showing a schedule |
 | `services/roof-wash.png` | Roof wash | A cleaner washing a tiled roof with a soft-wash pole |
 | `services/kids-room.png` | Growing-up room refresh, Homework Corner | A bright child's room with a desk lamp, shelving and blinds |
+
+## Home page scroll film (9 December 2026)
+
+The home hero scrubs an image sequence as you scroll (Cinematic Scroll kit, `components/cinematic-hero`).
+`public/hero/frames/` (164 WebP frames, 8.6 MB, loaded a few at a time) and `public/hero/poster.webp`
+are built by `python3 scripts/hero-frames/build.py` from the film stills above and the geyser clip
+`public/media/film/fixed.mp4` (Higgsfield video 67556d45-fea2-4bef-96fa-f80e645f2e65; a second take
+is kept as `fixed-alt.mp4`). Re-run the script after replacing any still or clip; it also rewrites
+`public/hero/manifest.json`, whose scene spans set the headline timings in `content/site.ts`
+(`heroFilm`). Clips made later for the other scenes can replace their stills in the script.

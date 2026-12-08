@@ -332,3 +332,50 @@ export const services = {
   afterBooking: "After you pay, you get a private link to add photos and a preferred time.",
   back: "All services",
 } as const;
+
+/**
+ * Home page hero: the scroll film (Cinematic Scroll kit). Frames are built by
+ * scripts/hero-frames/build.py from the film stills and the geyser clip; the beat timings follow
+ * the scene spans in public/hero/manifest.json (hook, message, cleared, fixed, done).
+ */
+export const heroFilm = {
+  title: "Never chase a contractor again.",
+  description:
+    "One WhatsApp. A vetted, insured pro, cleared at your gate. Fixed prices, paid up front and held until you sign off the work.",
+  primary: "WhatsApp a photo",
+  secondary: "Book a service",
+  ticks: ["Insured pros", "Gate-registered", "Held until sign-off"],
+  beats: [
+    {
+      title: "06:12. Water through the kitchen light.",
+      description: "It never happens at a good time.",
+      in: [0, 0],
+      out: [0.11, 0.15],
+    },
+    {
+      title: "One message.",
+      description: "A photo on WhatsApp is all we need to start.",
+      in: [0.17, 0.21],
+      out: [0.3, 0.34],
+    },
+    {
+      title: "Cleared at your gate.",
+      description: "An insured, vetted pro, already registered with your estate.",
+      in: [0.35, 0.39],
+      out: [0.48, 0.52],
+    },
+    {
+      title: "Fixed, at a fixed price.",
+      description: "Before and after photos go on your home's record.",
+      in: [0.54, 0.58],
+      out: [0.77, 0.81],
+    },
+    {
+      title: "Never chase a contractor again.",
+      description:
+        "Paid up front, held until you sign off, and guaranteed. One number for everything your home needs.",
+      in: [0.84, 0.9],
+    },
+  ],
+} as const;
+
